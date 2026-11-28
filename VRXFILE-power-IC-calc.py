@@ -30,7 +30,7 @@ class TPS54561CalculatorApp:
         self.translations = self.build_translations()
 
         self.root.title(self.translations[self.lang]["window_title"].format(ic="TPS54561DPR (DC-DC)"))
-        self.root.geometry("1260x920")
+        self.root.geometry("1260x920+10+10")
         # 1. Standard Windows window, disable maximize and resizing
         self.root.resizable(False, False)
         self.root.configure(bg="#000000")
@@ -814,6 +814,222 @@ class TPS54561CalculatorApp:
                 "mode_note_en": "Isolated 1500 VDC, 5 W fixed 5 V SIP-8 module, 600 kHz",
                 "mode_note_ru": "Изолир. 1500 В DC, 5 Вт фиксир. 5 В SIP-8 модуль, 600 кГц"
             },
+            "TPSM33606S3QRDNRQ1": {
+                "regulator_type": "DC-DC",
+                "is_ldo": False,
+                "fixed_vout": False,
+                "v_dropout": 0.0,
+                "ss_nf_per_ms": 0.0,
+                "vin_min_lim": 3.0,
+                "vin_max_lim": 36.0,
+                "vout_min_lim": 1.0,
+                "vout_max_lim": 7.0,
+                "iout_min_lim": 0.05,
+                "iout_max_lim": 0.6,
+                "fsw_min_lim": 2200.0,
+                "fsw_max_lim": 2200.0,
+                "tss_min_lim": 3.5,
+                "tss_max_lim": 3.5,
+                "def_vin_min": 4.5,
+                "def_vin_nom": 12.0,
+                "def_vin_max": 36.0,
+                "def_vout": 3.3,
+                "def_iout": 0.6,
+                "def_fsw": 2200.0,
+                "def_tss": 3.5,
+                "vref": 1.0,
+                "r_ls": 10.0,
+                "has_integrated_inductor": True,
+                "l_int_uh": 3.3,
+                "is_synchronous": True,
+                "fixed_fsw": True,
+                "internal_ss": True,
+                "rds_on": 0.132,
+                "rds_ls": 0.075,
+                "q_g": 1.2e-9,
+                "i_q": 1.2e-6,
+                "r_dcr": 0.08,
+                "t_rise_slope": 0.05,
+                "t_rise_base": 1.5,
+                "cin_min_floor": 4.7,
+                "cout_min_floor": 22.0,
+                "i_sat_floor": 1.5,
+                "base_area_ref": 400.0,
+                "pd_ref": 0.8,
+                "r_theta_base": 42.0,
+                "cff_vout_thresh": 0.0,
+                "c_vcc_uf": 1.0,
+                "ldo_aux_bypass_note": "C_VCC=1.0 uF (16 V X7R, VCC to GND)",
+                "mode_note_en": "Auto Sync Buck Module, 3.3 uH int. L, 3.3 V / 1-7 V, 0.6 A, 2.2 MHz",
+                "mode_note_ru": "Автом. Синхр. Buck модуль, встр. L 3.3 мкГн, 3.3 В / 1-7 В, 0.6 А, 2.2 МГц"
+            },
+            "VDN5V09": {
+                "regulator_type": "DC-DC",
+                "is_ldo": False,
+                "fixed_vout": True,
+                "v_dropout": 0.0,
+                "ss_nf_per_ms": 0.0,
+                "vin_min_lim": 18.0,
+                "vin_max_lim": 40.0,
+                "vout_min_lim": 9.0,
+                "vout_max_lim": 9.0,
+                "iout_min_lim": 0.05,
+                "iout_max_lim": 0.56,
+                "fsw_min_lim": 600.0,
+                "fsw_max_lim": 600.0,
+                "tss_min_lim": 100.0,
+                "tss_max_lim": 100.0,
+                "def_vin_min": 18.0,
+                "def_vin_nom": 24.0,
+                "def_vin_max": 40.0,
+                "def_vout": 9.0,
+                "def_iout": 0.56,
+                "def_fsw": 600.0,
+                "def_tss": 100.0,
+                "vref": 9.0,
+                "r_ls": 0.0,
+                "has_integrated_inductor": False,
+                "l_int_uh": 0.0,
+                "is_synchronous": False,
+                "fixed_fsw": True,
+                "internal_ss": True,
+                "rds_on": 0.0,
+                "rds_ls": 0.0,
+                "q_g": 0.0,
+                "i_q": 0.010,
+                "r_dcr": 0.0,
+                "t_rise_slope": 0.0,
+                "t_rise_base": 0.0,
+                "cin_min_floor": 14.7,
+                "cout_min_floor": 14.7,
+                "i_sat_floor": 0.0,
+                "base_area_ref": 420.0,
+                "pd_ref": 1.1,
+                "r_theta_base": 42.0,
+                "cff_vout_thresh": 0.0,
+                "is_isolated_module": True,
+                "isolation_vdc": 1500,
+                "iso_k_lin": 0.125,
+                "iso_r_eq": 0.40,
+                "cin_iso_note": "10 uF tant. || 4.7 uF MLCC",
+                "cout_iso_note": "10 uF tant. || 4.7 uF MLCC (1700 uF max)",
+                "iso_pins": {"vin_pos": "+IN", "vin_neg": "-IN", "ctrl": "ON/OFF", "vout_pos": "+OUT", "vout_neg": "-OUT"},
+                "mode_note_en": "Isolated 1500 VDC, 5 W fixed 9 V SIP-8 module, 600 kHz",
+                "mode_note_ru": "Изолир. 1500 В DC, 5 Вт фиксир. 9 В SIP-8 модуль, 600 кГц"
+            },
+            "VDR250V09": {
+                "regulator_type": "DC-DC",
+                "is_ldo": False,
+                "fixed_vout": True,
+                "v_dropout": 0.0,
+                "ss_nf_per_ms": 0.0,
+                "vin_min_lim": 17.0,
+                "vin_max_lim": 36.0,
+                "vout_min_lim": 9.0,
+                "vout_max_lim": 9.0,
+                "iout_min_lim": 0.5,
+                "iout_max_lim": 27.7,
+                "fsw_min_lim": 400.0,
+                "fsw_max_lim": 400.0,
+                "tss_min_lim": 100.0,
+                "tss_max_lim": 100.0,
+                "def_vin_min": 17.0,
+                "def_vin_nom": 28.0,
+                "def_vin_max": 36.0,
+                "def_vout": 9.0,
+                "def_iout": 27.7,
+                "def_fsw": 400.0,
+                "def_tss": 100.0,
+                "vref": 9.0,
+                "r_ls": 0.0,
+                "has_integrated_inductor": False,
+                "l_int_uh": 0.0,
+                "is_synchronous": False,
+                "fixed_fsw": True,
+                "internal_ss": True,
+                "rds_on": 0.0,
+                "rds_ls": 0.0,
+                "q_g": 0.0,
+                "i_q": 0.14,
+                "r_dcr": 0.0,
+                "t_rise_slope": 0.0,
+                "t_rise_base": 0.0,
+                "cin_min_floor": 215.0,
+                "cout_min_floor": 600.0,
+                "i_sat_floor": 0.0,
+                "base_area_ref": 1200.0,
+                "pd_ref": 25.0,
+                "r_theta_base": 5.3,
+                "cff_vout_thresh": 0.0,
+                "is_isolated_module": True,
+                "isolation_vdc": 750,
+                "iso_k_lin": 0.075,
+                "iso_r_eq": 0.012,
+                "y_cap_nf": 10.0,
+                "cin_iso_note": "200 uF tant. || 15 uF MLCC (+2 mH CM)",
+                "cout_iso_note": "600 uF tant. (9-15 V out)",
+                "iso_pins": {"vin_pos": "+IN", "vin_neg": "-IN", "ctrl": "ON/OFF", "vout_pos": "+OUT", "vout_neg": "-OUT"},
+                "mode_note_en": "Isolated 750 VDC, 250 W 9 V (+/-5% trim) copper-flange module, 400 kHz",
+                "mode_note_ru": "Изолир. 750 В DC, 250 Вт 9 В (+/-5% подстр.) фланц. модуль, 400 кГц"
+            },
+            "VDV50-1E12": {
+                "regulator_type": "DC-DC",
+                "is_ldo": False,
+                "fixed_vout": False,
+                "v_dropout": 0.0,
+                "ss_nf_per_ms": 0.0,
+                "vin_min_lim": 9.0,
+                "vin_max_lim": 70.0,
+                "vout_min_lim": 11.4,
+                "vout_max_lim": 12.6,
+                "iout_min_lim": 0.2,
+                "iout_max_lim": 4.16,
+                "fsw_min_lim": 300.0,
+                "fsw_max_lim": 300.0,
+                "tss_min_lim": 100.0,
+                "tss_max_lim": 100.0,
+                "def_vin_min": 9.0,
+                "def_vin_nom": 28.0,
+                "def_vin_max": 70.0,
+                "def_vout": 12.0,
+                "def_iout": 4.16,
+                "def_fsw": 300.0,
+                "def_tss": 100.0,
+                "vref": 12.0,
+                "r_ls": 0.0,
+                "has_integrated_inductor": False,
+                "l_int_uh": 0.0,
+                "is_synchronous": False,
+                "fixed_fsw": True,
+                "internal_ss": True,
+                "rds_on": 0.0,
+                "rds_ls": 0.0,
+                "q_g": 0.0,
+                "i_q": 0.06,
+                "r_dcr": 0.0,
+                "t_rise_slope": 0.0,
+                "t_rise_base": 0.0,
+                "cin_min_floor": 66.0,
+                "cout_min_floor": 85.0,
+                "i_sat_floor": 0.0,
+                "base_area_ref": 900.0,
+                "pd_ref": 10.0,
+                "r_theta_base": 7.8,
+                "cff_vout_thresh": 0.0,
+                "is_isolated_module": True,
+                "isolation_vdc": 500,
+                "isolation_unit": "VAC",
+                "trim_mode": "vdv",
+                "vout_nom": 12.0,
+                "iso_k_lin": 0.145,
+                "iso_r_eq": 0.08,
+                "y_cap_nf": 4.7,
+                "cin_iso_note": "33-100 uF MLCC + 33-100 uF/100V tant. (+1 mH CM)",
+                "cout_iso_note": "85 uF tant. (250 uF max @ 12 V)",
+                "iso_pins": {"vin_pos": "+IN", "vin_neg": "-IN", "ctrl": "ON/OFF", "vout_pos": "+OUT", "vout_neg": "-OUT"},
+                "mode_note_en": "Isolated 500 VAC, 50 W 9-70 V, TRIM 11.4-12.6 V (nom 12 V), 300 kHz",
+                "mode_note_ru": "Изолир. 500 В AC, 50 Вт 9-70 В, TRIM 11.4-12.6 В (ном. 12 В), 300 кГц"
+            },
             "ADM7150ACPZ-3.3": {
                 "regulator_type": "LDO",
                 "is_ldo": True,
@@ -1296,7 +1512,7 @@ class TPS54561CalculatorApp:
                 "l_ldo": "   • Not required (linear LDO regulator)",
                 "ldo_vdo": "   • Typ. dropout (Vdo):       {:.3f} V (at max. Iout)",
                 "l_iso": "   • Isolation stage:          Internal isolated transformer",
-                "iso_vdc": "   • Galvanic isolation:       {} VDC",
+                "iso_vdc": "   • Galvanic isolation:       {} {}",
                 "xfmr_ext": "   • External transformer:     Center-tapped push-pull (T1)",
                 "xfmr_ratio": "   • Turns ratio (1 : N):      1 : {:.2f}",
                 "xfmr_vt": "   • Min. volt-sec (Vt_min):   >= {:.1f} V*us",
@@ -1311,7 +1527,7 @@ class TPS54561CalculatorApp:
                 "sec9": "4. OUTPUT CAPACITOR (Cout):",
                 "cout_cap": "   • Min. capacitance:         {:.2f} uF",
                 "cout_iso": "   • Min. capacitance:         {:.2f} uF ({})",
-                "y_cap_line": "   • EMI common-mode Y-cap:    {:.0f} nF (>= {} VDC, GI-Go)",
+                "y_cap_line": "   • EMI common-mode Y-cap:    {} nF (>= {} {}, GI-Go)",
                 "aux_bypass_line": "   • Aux bypass caps:          {}",
                 "cout1_cap": "   • CH1 (Cout1):              {:.2f} uF, >= {} V",
                 "cout2_cap": "   • CH2 (Cout2):              {:.2f} uF, >= {} V",
@@ -1347,7 +1563,7 @@ class TPS54561CalculatorApp:
                 "plot_iin_ylabel": "I_in (A)",
                 "plot_pd_ylabel": "Power Loss (W)",
                 "author_title": "Author Information",
-                "author_body": "VRXFILE-power-IC-calc.py — Power IC External Components Calculator\nSupported ICs (DC-DC): 51028500-S, MGDS-10-J-C, MPM3551CGQWE-AEC1, MPM3551GQWE-AEC1, RPL-10-T, RPX-1.5Q, RPX-4.0-R, RSDW08F-03, RSK-2412SRUW/H3/ADJ, SN6507DGQR, TPS54561DPR, TPSM5601R5HEXTRDAR, TPSM5601R5HRDAR, VDMC25B05, VDN5V05\nSupported ICs (LDO): ADM7150ACPZ-3.3, ADM7172ACPZ-3.3-R7, BD33HC5VEFJ-ME2, HX1118D-5033RG, LT3030HUFD, NCV8187AMLE330TCG, TLE4473GV53AUMA2, TPS70936QDBVRQ1\n\nAuthor: {author}\nEmail: {emails}\nVersion: {version}",
+                "author_body": "VRXFILE-power-IC-calc.py — Power IC External Components Calculator\nSupported ICs (DC-DC): 51028500-S, MGDS-10-J-C, MPM3551CGQWE-AEC1, MPM3551GQWE-AEC1, RPL-10-T, RPX-1.5Q, RPX-4.0-R, RSDW08F-03, RSK-2412SRUW/H3/ADJ, SN6507DGQR, TPS54561DPR, TPSM33606S3QRDNRQ1, TPSM5601R5HEXTRDAR, TPSM5601R5HRDAR, VDMC25B05, VDN5V05, VDN5V09, VDR250V09, VDV50-1E12\nSupported ICs (LDO): ADM7150ACPZ-3.3, ADM7172ACPZ-3.3-R7, BD33HC5VEFJ-ME2, HX1118D-5033RG, LT3030HUFD, NCV8187AMLE330TCG, TLE4473GV53AUMA2, TPS70936QDBVRQ1\n\nAuthor: {author}\nEmail: {emails}\nVersion: {version}",
                 "pdf_dialog_title": "Save PDF Report",
                 "pdf_report_title": "{ic} Power IC Calculation Report",
                 "pdf_meta_line": "Author: {author} | Email: {emails} | Version: {version} | Date: {date}",
@@ -1463,7 +1679,7 @@ class TPS54561CalculatorApp:
                 "l_ldo": "   • Не требуется (линейный стабилизатор LDO)",
                 "ldo_vdo": "   • Тип. падение (Vdo):       {:.3f} В (при макс. Iout)",
                 "l_iso": "   • Развязка:                 Встроенный изолир. трансформатор",
-                "iso_vdc": "   • Напряжение изоляции:      {} В DC",
+                "iso_vdc": "   • Напряжение изоляции:      {} {}",
                 "xfmr_ext": "   • Внешний трансформатор:    Двухтактный с отводом (T1)",
                 "xfmr_ratio": "   • Коэфф. трансформации:     1 : {:.2f}",
                 "xfmr_vt": "   • Мин. вольт-сек. (Vt_min): >= {:.1f} В*мкс",
@@ -1478,7 +1694,7 @@ class TPS54561CalculatorApp:
                 "sec9": "4. ВЫХОДНОЙ КОНДЕНСАТОР (Cout):",
                 "cout_cap": "   • Мин. емкость:             {:.2f} мкФ",
                 "cout_iso": "   • Мин. емкость:             {:.2f} мкФ ({})",
-                "y_cap_line": "   • Синфазный Y-конд. ЭМС:    {:.0f} нФ (>= {} В DC, GI-Go)",
+                "y_cap_line": "   • Синфазный Y-конд. ЭМС:    {} нФ (>= {} {}, GI-Go)",
                 "aux_bypass_line": "   • Доп. фильтрующие конд.:   {}",
                 "cout1_cap": "   • CH1 (Cout1):              {:.2f} мкФ, >= {} В",
                 "cout2_cap": "   • CH2 (Cout2):              {:.2f} мкФ, >= {} В",
@@ -1514,7 +1730,7 @@ class TPS54561CalculatorApp:
                 "plot_iin_ylabel": "I_in (А)",
                 "plot_pd_ylabel": "Мощность потерь (Вт)",
                 "author_title": "Информация об авторе",
-                "author_body": "VRXFILE-power-IC-calc.py — Калькулятор обвязки ИС питания\nПоддерживаемые ИС (DC-DC): 51028500-S, MGDS-10-J-C, MPM3551CGQWE-AEC1, MPM3551GQWE-AEC1, RPL-10-T, RPX-1.5Q, RPX-4.0-R, RSDW08F-03, RSK-2412SRUW/H3/ADJ, SN6507DGQR, TPS54561DPR, TPSM5601R5HEXTRDAR, TPSM5601R5HRDAR, VDMC25B05, VDN5V05\nПоддерживаемые ИС (LDO): ADM7150ACPZ-3.3, ADM7172ACPZ-3.3-R7, BD33HC5VEFJ-ME2, HX1118D-5033RG, LT3030HUFD, NCV8187AMLE330TCG, TLE4473GV53AUMA2, TPS70936QDBVRQ1\n\nАвтор: {author}\nEmail: {emails}\nВерсия: {version}",
+                "author_body": "VRXFILE-power-IC-calc.py — Калькулятор обвязки ИС питания\nПоддерживаемые ИС (DC-DC): 51028500-S, MGDS-10-J-C, MPM3551CGQWE-AEC1, MPM3551GQWE-AEC1, RPL-10-T, RPX-1.5Q, RPX-4.0-R, RSDW08F-03, RSK-2412SRUW/H3/ADJ, SN6507DGQR, TPS54561DPR, TPSM33606S3QRDNRQ1, TPSM5601R5HEXTRDAR, TPSM5601R5HRDAR, VDMC25B05, VDN5V05, VDN5V09, VDR250V09, VDV50-1E12\nПоддерживаемые ИС (LDO): ADM7150ACPZ-3.3, ADM7172ACPZ-3.3-R7, BD33HC5VEFJ-ME2, HX1118D-5033RG, LT3030HUFD, NCV8187AMLE330TCG, TLE4473GV53AUMA2, TPS70936QDBVRQ1\n\nАвтор: {author}\nEmail: {emails}\nВерсия: {version}",
                 "pdf_dialog_title": "Сохранить отчет PDF",
                 "pdf_report_title": "Отчет по расчету ИС питания {ic}",
                 "pdf_meta_line": "Автор: {author} | Email: {emails} | Версия: {version} | Дата: {date}",
@@ -1761,7 +1977,7 @@ class TPS54561CalculatorApp:
         btn_exit.pack(side=tk.LEFT, expand=True, fill=tk.X, padx=(4, 0))
         self.btn_exit = btn_exit
 
-        # Secondary control buttons (Language switch, Author info, PDF report) - Blue color
+        # Secondary control buttons (Language switch - blue, Author info - blue, PDF report - Lime)
         btn_frame_extra = tk.Frame(left_panel, bg=self.bg_color)
         btn_frame_extra.pack(fill=tk.X, pady=(0, 8))
 
@@ -1777,8 +1993,8 @@ class TPS54561CalculatorApp:
                                     command=self.show_author_info)
         self.btn_author.pack(side=tk.LEFT, expand=True, fill=tk.X, padx=4)
 
-        self.btn_pdf = tk.Button(btn_frame_extra, text=t["btn_pdf"], bg=self.blue_color, fg=self.fg_color,
-                                 activebackground=self.blue_active, activeforeground=self.fg_color,
+        self.btn_pdf = tk.Button(btn_frame_extra, text=t["btn_pdf"], bg="#00FF00", fg="#000000",
+                                 activebackground="#32CD32", activeforeground="#000000",
                                  font=("Segoe UI", 9, "bold"), bd=0, pady=6, cursor="hand2",
                                  command=self.export_pdf_report)
         self.btn_pdf.pack(side=tk.LEFT, expand=True, fill=tk.X, padx=(4, 0))
@@ -2372,6 +2588,16 @@ class TPS54561CalculatorApp:
             junction(x_en, y_rail, c_power)
             wire([(x_en, y_rail), (x_en, y_en), (ic_x, y_en)], c_wire, 1.7)
 
+            sync_left_pins = [("VIN", y_rail), ("EN", y_en)]
+            c_vcc_uf = ic_cfg.get("c_vcc_uf", 0.0)
+            if c_vcc_uf > 0.0:
+                y_vcc = 505
+                sync_left_pins.append(("VCC", y_vcc))
+                wire([(ic_x, y_vcc), (x_en, y_vcc)], c_wire, 1.8)
+                cap_v(x_en, y_vcc, y_gnd, "right", "C_VCC", f"{c_vcc_uf:.2f} {uuf}",
+                      f"16{uv} {t['sch_ceramic']}", 635)
+                gnd(x_en, y_gnd)
+
             wire([(x_gnd_ic, ic_y + ic_h), (x_gnd_ic, y_gnd)], c_wire, 1.9)
             gnd(x_gnd_ic, y_gnd)
 
@@ -2399,7 +2625,7 @@ class TPS54561CalculatorApp:
             wire([(x_fb, y_fb_node), (1245, y_fb_node), (1245, 660), (920, 660), (920, y_fb_pin), (ic_x + ic_w, y_fb_pin)], c_fb, 1.8)
 
             ic_box(ic_x, ic_y, ic_w, ic_h, ic_name, "DC-DC Power Module",
-                   [("VIN", y_rail), ("EN", y_en)],
+                   sync_left_pins,
                    [("VOUT", y_vout_pin), ("FB", y_fb_pin)],
                    [("GND / EPAD", x_gnd_ic)],
                    [f"{t['sch_int_l']}: {data['l_min_uh']:.1f} {uuh}",
@@ -2665,6 +2891,7 @@ class TPS54561CalculatorApp:
             x_iso = ic_x + ic_w / 2.0
             pins = ic_cfg.get("iso_pins", {"vin_pos": "+VIN", "vin_neg": "-VIN", "ctrl": "CTRL", "vout_pos": "+VOUT", "vout_neg": "-VOUT"})
             iso_vdc = ic_cfg.get("isolation_vdc", 1500)
+            iso_unit = ic_cfg.get("isolation_unit", "VDC")
 
             # Primary +VIN / -VIN ports and rails
             port(x_vin, y_pos, c_power)
@@ -2758,15 +2985,16 @@ class TPS54561CalculatorApp:
             if y_cap_nf > 0.0:
                 y_ycap = 735
                 x_y_l, x_y_r = 415, 1045
+                y_cap_str = f"{y_cap_nf:.0f}" if float(y_cap_nf).is_integer() else f"{y_cap_nf:.1f}"
                 junction(x_y_l, y_neg, c_wire)
                 junction(x_y_r, y_neg, c_wire)
                 wire([(x_y_l, y_neg), (x_y_l, y_ycap), (x_iso - 60, y_ycap)], c_wire, 1.7)
-                cap_h(x_iso - 60, x_iso + 60, y_ycap, "C_c (Y-Cap)", f"{y_cap_nf:.0f} {unf} / {iso_vdc} VDC")
+                cap_h(x_iso - 60, x_iso + 60, y_ycap, "C_c (Y-Cap)", f"{y_cap_str} {unf} / {iso_vdc} {iso_unit}")
                 wire([(x_iso + 60, y_ycap), (x_y_r, y_ycap), (x_y_r, y_neg)], c_wire, 1.7)
 
             # Isolated DC-DC module box + vertical galvanic isolation barrier
             iso_badges = [
-                f"ISO: {iso_vdc} VDC",
+                f"ISO: {iso_vdc} {iso_unit}",
                 f"fsw = {data['fsw_khz']:.0f} {ukhz}",
                 (f"{'OS' if is_frontgrade else 'TRIM'}: {ic_cfg['vout_min_lim']:.1f}-{ic_cfg['vout_max_lim']:.1f} {uv}"
                  if is_trim else f"{t['sch_fixed_vout']}: {data['vout']:.2f} {uv}"),
@@ -3108,6 +3336,15 @@ class TPS54561CalculatorApp:
                     rp_ohm = (vout * 200.0) / max(0.01, 1.01 * v_nom - vout)
                     ros_ohm = (20000.0 * rp_ohm) / max(1.0, 20000.0 - rp_ohm)
                     trim_resistor_kohm = ros_ohm / 1000.0
+            elif (not ic_cfg["fixed_vout"]) and trim_mode == "vdv":
+                v_nom = ic_cfg.get("vout_nom", 12.0)
+                if abs(vout - v_nom) >= 0.02:
+                    if vout > v_nom:
+                        trim_direction = "up"
+                        trim_resistor_kohm = max(1.0, 22.0 / (vout - v_nom) - 18.0)
+                    else:
+                        trim_direction = "down"
+                        trim_resistor_kohm = max(1.0, 115.0 / (v_nom - vout) - 70.0)
         elif is_push_pull:
             r_ls = 0.0
             r_hs = 0.0
@@ -3356,7 +3593,9 @@ class TPS54561CalculatorApp:
             output_lines.append(t["ldo_vdo"].format(ic_cfg["v_dropout"]))
         elif is_isolated:
             output_lines.append(t["l_iso"])
-            output_lines.append(t["iso_vdc"].format(ic_cfg.get("isolation_vdc", 1500)))
+            iso_unit_raw = ic_cfg.get("isolation_unit", "VDC")
+            iso_unit_disp = ("В AC" if iso_unit_raw == "VAC" else "В DC") if self.lang == "ru" else iso_unit_raw
+            output_lines.append(t["iso_vdc"].format(ic_cfg.get("isolation_vdc", 1500), iso_unit_disp))
         elif is_push_pull:
             output_lines.append(t["xfmr_ext"])
             output_lines.append(t["xfmr_ratio"].format(turns_ratio_n))
@@ -3400,7 +3639,11 @@ class TPS54561CalculatorApp:
                 t["diel_type"].format(cout_dielectric),
             ])
             if ic_cfg.get("y_cap_nf", 0.0) > 0.0:
-                output_lines.append(t["y_cap_line"].format(ic_cfg["y_cap_nf"], ic_cfg.get("isolation_vdc", 1500)))
+                y_val = ic_cfg["y_cap_nf"]
+                y_str = f"{y_val:.0f}" if float(y_val).is_integer() else f"{y_val:.1f}"
+                iso_unit_raw = ic_cfg.get("isolation_unit", "VDC")
+                iso_unit_disp = ("В AC" if iso_unit_raw == "VAC" else "В DC") if self.lang == "ru" else iso_unit_raw
+                output_lines.append(t["y_cap_line"].format(y_str, ic_cfg.get("isolation_vdc", 1500), iso_unit_disp))
             if ic_cfg.get("ldo_aux_bypass_note"):
                 output_lines.append(t["aux_bypass_line"].format(ic_cfg["ldo_aux_bypass_note"]))
         output_lines.extend(["", t["sec10"]])
