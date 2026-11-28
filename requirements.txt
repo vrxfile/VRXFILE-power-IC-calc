@@ -1,2 +1,16 @@
+# Third-party Python packages (installed via pip)
 matplotlib>=3.8.0
 numpy>=1.26.0
+pillow>=10.0.0
+contourpy>=1.2.0
+cycler>=0.12.0
+fonttools>=4.47.0
+kiwisolver>=1.4.5
+packaging>=23.2
+pyparsing>=3.1.0
+python-dateutil>=2.8.2
+
+# Built-in Python standard library modules (included with Python, no pip install needed):
+# - tkinter (tkinter, tkinter.ttk, tkinter.messagebox, tkinter.filedialog)
+# - math
+# - datetime

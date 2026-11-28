@@ -11,6 +11,7 @@ import numpy as np
 import matplotlib
 matplotlib.use("TkAgg")
 from matplotlib.figure import Figure
+import matplotlib.patches as patches
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 from matplotlib.backends.backend_pdf import PdfPages
 
@@ -24,6 +25,7 @@ class TPS54561CalculatorApp:
         self.is_cleared = False
         self.last_output_lines = []
         self.last_plot_data = None
+        self.last_schematic_data = None
         self.ic_profiles = self.build_ic_profiles()
         self.translations = self.build_translations()
 
@@ -376,6 +378,491 @@ class TPS54561CalculatorApp:
                 "mode_note_en": "Integrated 10.0 uH inductor, Sync Buck, HotRod QFN, 1 MHz",
                 "mode_note_ru": "Встроенный дроссель 10.0 мкГн, Синхр. Buck, HotRod QFN, 1 МГц"
             },
+            "TPSM5601R5HEXTRDAR": {
+                "regulator_type": "DC-DC",
+                "is_ldo": False,
+                "fixed_vout": False,
+                "v_dropout": 0.0,
+                "ss_nf_per_ms": 0.0,
+                "vin_min_lim": 4.2,
+                "vin_max_lim": 60.0,
+                "vout_min_lim": 1.0,
+                "vout_max_lim": 16.0,
+                "iout_min_lim": 0.1,
+                "iout_max_lim": 1.5,
+                "fsw_min_lim": 1000.0,
+                "fsw_max_lim": 1000.0,
+                "tss_min_lim": 4.5,
+                "tss_max_lim": 4.5,
+                "def_vin_min": 7.0,
+                "def_vin_nom": 24.0,
+                "def_vin_max": 60.0,
+                "def_vout": 5.0,
+                "def_iout": 1.5,
+                "def_fsw": 1000.0,
+                "def_tss": 4.5,
+                "vref": 1.0,
+                "r_ls": 10.0,
+                "has_integrated_inductor": True,
+                "l_int_uh": 15.0,
+                "is_synchronous": True,
+                "fixed_fsw": True,
+                "internal_ss": True,
+                "rds_on": 0.250,
+                "rds_ls": 0.145,
+                "q_g": 2.0e-9,
+                "i_q": 26e-6,
+                "r_dcr": 0.160,
+                "t_rise_slope": 0.22,
+                "t_rise_base": 3.0,
+                "cin_min_floor": 9.4,
+                "cout_min_floor": 47.0,
+                "i_sat_floor": 2.5,
+                "base_area_ref": 450.0,
+                "pd_ref": 1.0,
+                "r_theta_base": 36.3,
+                "cff_vout_thresh": 0.0,
+                "mode_note_en": "Integrated 15.0 uH inductor, Sync Buck, -55 to 125C, 1 MHz",
+                "mode_note_ru": "Встроенный дроссель 15.0 мкГн, Синхр. Buck, -55..125°C, 1 МГц"
+            },
+            "51028500-S": {
+                "regulator_type": "DC-DC",
+                "is_ldo": False,
+                "fixed_vout": False,
+                "v_dropout": 0.0,
+                "ss_nf_per_ms": 0.0,
+                "vin_min_lim": 21.0,
+                "vin_max_lim": 38.0,
+                "vout_min_lim": 4.0,
+                "vout_max_lim": 5.0,
+                "iout_min_lim": 0.1,
+                "iout_max_lim": 10.0,
+                "fsw_min_lim": 433.0,
+                "fsw_max_lim": 433.0,
+                "tss_min_lim": 2.1,
+                "tss_max_lim": 50.0,
+                "def_vin_min": 21.0,
+                "def_vin_nom": 28.0,
+                "def_vin_max": 38.0,
+                "def_vout": 5.0,
+                "def_iout": 10.0,
+                "def_fsw": 433.0,
+                "def_tss": 2.5,
+                "vref": 5.0,
+                "r_ls": 0.0,
+                "has_integrated_inductor": False,
+                "l_int_uh": 0.0,
+                "is_synchronous": False,
+                "fixed_fsw": True,
+                "internal_ss": False,
+                "rds_on": 0.0,
+                "rds_ls": 0.0,
+                "q_g": 0.0,
+                "i_q": 0.042,
+                "r_dcr": 0.0,
+                "t_rise_slope": 0.0,
+                "t_rise_base": 0.0,
+                "cin_min_floor": 22.0,
+                "cout_min_floor": 2000.0,
+                "i_sat_floor": 0.0,
+                "base_area_ref": 900.0,
+                "pd_ref": 3.7,
+                "r_theta_base": 8.0,
+                "cff_vout_thresh": 0.0,
+                "is_isolated_module": True,
+                "isolation_vdc": 200,
+                "trim_mode": "frontgrade",
+                "ss_mode": "frontgrade",
+                "vout_nom": 5.0,
+                "iso_k_lin": 0.026,
+                "iso_r_eq": 0.0125,
+                "cin_iso_note": "11 uF int. + ext. bulk / EMI",
+                "cout_iso_note": "2 mF typ. (0-4 mF max) low-ESR",
+                "iso_ctrl_active_low": True,
+                "iso_pins": {"vin_pos": "+VIN", "vin_neg": "-VIN", "ctrl": "EN", "vout_pos": "VOUT+", "vout_neg": "VOUT-"},
+                "mode_note_en": "Isolated 200 VDC, 50 W space-grade module, OS 4.0-5.0 V, ext. C_SS",
+                "mode_note_ru": "Изолир. 200 В DC, 50 Вт косм. модуль, OS 4.0-5.0 В, внешн. C_SS"
+            },
+            "RSDW08F-03": {
+                "regulator_type": "DC-DC",
+                "is_ldo": False,
+                "fixed_vout": True,
+                "v_dropout": 0.0,
+                "ss_nf_per_ms": 0.0,
+                "vin_min_lim": 9.0,
+                "vin_max_lim": 36.0,
+                "vout_min_lim": 3.3,
+                "vout_max_lim": 3.3,
+                "iout_min_lim": 0.05,
+                "iout_max_lim": 2.0,
+                "fsw_min_lim": 100.0,
+                "fsw_max_lim": 100.0,
+                "tss_min_lim": 5.0,
+                "tss_max_lim": 5.0,
+                "def_vin_min": 9.0,
+                "def_vin_nom": 24.0,
+                "def_vin_max": 36.0,
+                "def_vout": 3.3,
+                "def_iout": 2.0,
+                "def_fsw": 100.0,
+                "def_tss": 5.0,
+                "vref": 3.3,
+                "r_ls": 0.0,
+                "has_integrated_inductor": False,
+                "l_int_uh": 0.0,
+                "is_synchronous": False,
+                "fixed_fsw": True,
+                "internal_ss": True,
+                "rds_on": 0.0,
+                "rds_ls": 0.0,
+                "q_g": 0.0,
+                "i_q": 0.010,
+                "r_dcr": 0.0,
+                "t_rise_slope": 0.0,
+                "t_rise_base": 0.0,
+                "cin_min_floor": 20.0,
+                "cout_min_floor": 47.0,
+                "i_sat_floor": 0.0,
+                "base_area_ref": 350.0,
+                "pd_ref": 1.66,
+                "r_theta_base": 24.0,
+                "cff_vout_thresh": 0.0,
+                "is_isolated_module": True,
+                "isolation_vdc": 1500,
+                "iso_k_lin": 0.12,
+                "iso_r_eq": 0.156,
+                "cin_iso_note": "2 x 10 uF/50V MLCC (+3.3 uH EMI)",
+                "cout_iso_note": "47 uF || 0.1 uF (2000 uF max)",
+                "iso_pins": {"vin_pos": "+Vin", "vin_neg": "-Vin", "ctrl": "R.C.", "vout_pos": "+Vout", "vout_neg": "-Vout"},
+                "mode_note_en": "Isolated 1500 VDC, 8 W railway fixed 3.3 V SMD module, 100 kHz",
+                "mode_note_ru": "Изолир. 1500 В DC, 8 Вт ж/д фиксир. 3.3 В SMD модуль, 100 кГц"
+            },
+            "SN6507DGQR": {
+                "regulator_type": "DC-DC",
+                "is_ldo": False,
+                "fixed_vout": False,
+                "v_dropout": 0.0,
+                "ss_nf_per_ms": 0.0,
+                "vin_min_lim": 3.0,
+                "vin_max_lim": 36.0,
+                "vout_min_lim": 3.3,
+                "vout_max_lim": 30.0,
+                "iout_min_lim": 0.05,
+                "iout_max_lim": 0.5,
+                "fsw_min_lim": 100.0,
+                "fsw_max_lim": 2000.0,
+                "tss_min_lim": 0.5,
+                "tss_max_lim": 20.0,
+                "def_vin_min": 18.0,
+                "def_vin_nom": 24.0,
+                "def_vin_max": 30.0,
+                "def_vout": 15.0,
+                "def_iout": 0.2,
+                "def_fsw": 1000.0,
+                "def_tss": 2.0,
+                "vref": 0.0,
+                "r_ls": 0.0,
+                "has_integrated_inductor": False,
+                "l_int_uh": 0.0,
+                "is_synchronous": False,
+                "fixed_fsw": False,
+                "internal_ss": False,
+                "rds_on": 0.45,
+                "rds_ls": 0.0,
+                "q_g": 0.0,
+                "i_q": 0.002,
+                "r_dcr": 0.0,
+                "t_rise_slope": 0.0,
+                "t_rise_base": 0.0,
+                "cin_min_floor": 10.0,
+                "cout_min_floor": 1.0,
+                "i_sat_floor": 0.0,
+                "base_area_ref": 420.0,
+                "pd_ref": 0.8,
+                "r_theta_base": 48.2,
+                "cff_vout_thresh": 0.0,
+                "is_push_pull_driver": True,
+                "ss_mode": "sn6507",
+                "cin_iso_note": "10 uF || 0.1 uF MLCC",
+                "cout_iso_note": "1-10 uF MLCC (< 10 x C_SS)",
+                "mode_note_en": "36 V / 0.5 A isolated push-pull transformer driver, 100 kHz-2 MHz",
+                "mode_note_ru": "36 В / 0.5 А изолир. двухтактный драйвер трансформатора, 0.1-2 МГц"
+            },
+            "MGDS-10-J-C": {
+                "regulator_type": "DC-DC",
+                "is_ldo": False,
+                "fixed_vout": True,
+                "v_dropout": 0.0,
+                "ss_nf_per_ms": 0.0,
+                "vin_min_lim": 16.0,
+                "vin_max_lim": 40.0,
+                "vout_min_lim": 5.0,
+                "vout_max_lim": 5.0,
+                "iout_min_lim": 0.1,
+                "iout_max_lim": 2.0,
+                "fsw_min_lim": 480.0,
+                "fsw_max_lim": 480.0,
+                "tss_min_lim": 30.0,
+                "tss_max_lim": 30.0,
+                "def_vin_min": 16.0,
+                "def_vin_nom": 28.0,
+                "def_vin_max": 40.0,
+                "def_vout": 5.0,
+                "def_iout": 2.0,
+                "def_fsw": 480.0,
+                "def_tss": 30.0,
+                "vref": 5.0,
+                "r_ls": 0.0,
+                "has_integrated_inductor": False,
+                "l_int_uh": 0.0,
+                "is_synchronous": False,
+                "fixed_fsw": True,
+                "internal_ss": True,
+                "rds_on": 0.0,
+                "rds_ls": 0.0,
+                "q_g": 0.0,
+                "i_q": 0.020,
+                "r_dcr": 0.0,
+                "t_rise_slope": 0.0,
+                "t_rise_base": 0.0,
+                "cin_min_floor": 10.0,
+                "cout_min_floor": 22.0,
+                "i_sat_floor": 0.0,
+                "base_area_ref": 400.0,
+                "pd_ref": 2.0,
+                "r_theta_base": 12.0,
+                "cff_vout_thresh": 0.0,
+                "is_isolated_module": True,
+                "isolation_vdc": 1500,
+                "iso_k_lin": 0.09,
+                "iso_r_eq": 0.145,
+                "y_cap_nf": 10.0,
+                "cin_iso_note": "internal LC EMI filter",
+                "cout_iso_note": "mandatory tantalum/electrolytic",
+                "iso_pins": {"vin_pos": "+Vi", "vin_neg": "-Gi", "ctrl": "Gate", "vout_pos": "Vo", "vout_neg": "Go"},
+                "mode_note_en": "Isolated 1500 VDC, 10 W fixed 5 V module, 480 kHz",
+                "mode_note_ru": "Изолир. 1500 В DC, 10 Вт фиксир. 5 В модуль, 480 кГц"
+            },
+            "RSK-2412SRUW/H3/ADJ": {
+                "regulator_type": "DC-DC",
+                "is_ldo": False,
+                "fixed_vout": False,
+                "v_dropout": 0.0,
+                "ss_nf_per_ms": 0.0,
+                "vin_min_lim": 4.5,
+                "vin_max_lim": 36.0,
+                "vout_min_lim": 3.3,
+                "vout_max_lim": 17.0,
+                "iout_min_lim": 0.01,
+                "iout_max_lim": 0.17,
+                "fsw_min_lim": 250.0,
+                "fsw_max_lim": 250.0,
+                "tss_min_lim": 10.0,
+                "tss_max_lim": 10.0,
+                "def_vin_min": 4.5,
+                "def_vin_nom": 24.0,
+                "def_vin_max": 36.0,
+                "def_vout": 12.0,
+                "def_iout": 0.17,
+                "def_fsw": 250.0,
+                "def_tss": 10.0,
+                "vref": 0.596,
+                "r_ls": 0.0,
+                "has_integrated_inductor": False,
+                "l_int_uh": 0.0,
+                "is_synchronous": False,
+                "fixed_fsw": True,
+                "internal_ss": True,
+                "rds_on": 0.0,
+                "rds_ls": 0.0,
+                "q_g": 0.0,
+                "i_q": 0.0025,
+                "r_dcr": 0.0,
+                "t_rise_slope": 0.0,
+                "t_rise_base": 0.0,
+                "cin_min_floor": 10.0,
+                "cout_min_floor": 10.0,
+                "i_sat_floor": 0.0,
+                "base_area_ref": 300.0,
+                "pd_ref": 0.6,
+                "r_theta_base": 36.0,
+                "cff_vout_thresh": 0.0,
+                "is_isolated_module": True,
+                "isolation_vdc": 3000,
+                "trim_mode": "rsk",
+                "vout_nom": 12.0,
+                "trim_r1_kohm": 200.0,
+                "trim_r2_kohm": 10.5,
+                "iso_k_lin": 0.21,
+                "iso_r_eq": 3.0,
+                "cin_iso_note": "low-ESR MLCC",
+                "cout_iso_note": "10 uF || 0.1 uF MLCC",
+                "iso_pins": {"vin_pos": "+Vin", "vin_neg": "-Vin", "ctrl": "CTRL", "vout_pos": "+Vout", "vout_neg": "-Vout"},
+                "mode_note_en": "Isolated 3000 VDC, 2 W 8:1 SIP8 module, TRIM 3.3-17 V",
+                "mode_note_ru": "Изолир. 3000 В DC, 2 Вт 8:1 SIP8 модуль, TRIM 3.3-17 В"
+            },
+            "VDMC25B05": {
+                "regulator_type": "DC-DC",
+                "is_ldo": False,
+                "fixed_vout": False,
+                "v_dropout": 0.0,
+                "ss_nf_per_ms": 0.0,
+                "vin_min_lim": 9.0,
+                "vin_max_lim": 40.0,
+                "vout_min_lim": 4.0,
+                "vout_max_lim": 5.5,
+                "iout_min_lim": 0.1,
+                "iout_max_lim": 5.0,
+                "fsw_min_lim": 500.0,
+                "fsw_max_lim": 500.0,
+                "tss_min_lim": 30.0,
+                "tss_max_lim": 30.0,
+                "def_vin_min": 9.0,
+                "def_vin_nom": 28.0,
+                "def_vin_max": 40.0,
+                "def_vout": 5.0,
+                "def_iout": 5.0,
+                "def_fsw": 500.0,
+                "def_tss": 30.0,
+                "vref": 5.0,
+                "r_ls": 0.0,
+                "has_integrated_inductor": False,
+                "l_int_uh": 0.0,
+                "is_synchronous": False,
+                "fixed_fsw": True,
+                "internal_ss": True,
+                "rds_on": 0.0,
+                "rds_ls": 0.0,
+                "q_g": 0.0,
+                "i_q": 0.022,
+                "r_dcr": 0.0,
+                "t_rise_slope": 0.0,
+                "t_rise_base": 0.0,
+                "cin_min_floor": 51.7,
+                "cout_min_floor": 110.0,
+                "i_sat_floor": 0.0,
+                "base_area_ref": 700.0,
+                "pd_ref": 3.0,
+                "r_theta_base": 14.0,
+                "cff_vout_thresh": 0.0,
+                "is_isolated_module": True,
+                "isolation_vdc": 2000,
+                "trim_mode": "vdmc",
+                "vout_nom": 5.0,
+                "trim_k1": 3.83,
+                "trim_k2": 4.6,
+                "trim_k3": 7.87,
+                "iso_k_lin": 0.085,
+                "iso_r_eq": 0.052,
+                "cin_iso_note": "47 uF tant. || 4.7 uF MLCC",
+                "cout_iso_note": "100 uF poly. || 10 uF MLCC",
+                "iso_pins": {"vin_pos": "+IN", "vin_neg": "-IN", "ctrl": "ON/OFF", "vout_pos": "+OUT", "vout_neg": "-OUT"},
+                "mode_note_en": "Isolated 2000 VDC, 25 W 1/32 Brick module, TRIM 4.0-5.5 V",
+                "mode_note_ru": "Изолир. 2000 В DC, 25 Вт 1/32 Brick модуль, TRIM 4.0-5.5 В"
+            },
+            "VDN5V05": {
+                "regulator_type": "DC-DC",
+                "is_ldo": False,
+                "fixed_vout": True,
+                "v_dropout": 0.0,
+                "ss_nf_per_ms": 0.0,
+                "vin_min_lim": 18.0,
+                "vin_max_lim": 40.0,
+                "vout_min_lim": 5.0,
+                "vout_max_lim": 5.0,
+                "iout_min_lim": 0.05,
+                "iout_max_lim": 1.0,
+                "fsw_min_lim": 600.0,
+                "fsw_max_lim": 600.0,
+                "tss_min_lim": 100.0,
+                "tss_max_lim": 100.0,
+                "def_vin_min": 18.0,
+                "def_vin_nom": 24.0,
+                "def_vin_max": 40.0,
+                "def_vout": 5.0,
+                "def_iout": 1.0,
+                "def_fsw": 600.0,
+                "def_tss": 100.0,
+                "vref": 5.0,
+                "r_ls": 0.0,
+                "has_integrated_inductor": False,
+                "l_int_uh": 0.0,
+                "is_synchronous": False,
+                "fixed_fsw": True,
+                "internal_ss": True,
+                "rds_on": 0.0,
+                "rds_ls": 0.0,
+                "q_g": 0.0,
+                "i_q": 0.010,
+                "r_dcr": 0.0,
+                "t_rise_slope": 0.0,
+                "t_rise_base": 0.0,
+                "cin_min_floor": 14.7,
+                "cout_min_floor": 14.7,
+                "i_sat_floor": 0.0,
+                "base_area_ref": 420.0,
+                "pd_ref": 1.1,
+                "r_theta_base": 42.0,
+                "cff_vout_thresh": 0.0,
+                "is_isolated_module": True,
+                "isolation_vdc": 1500,
+                "iso_k_lin": 0.13,
+                "iso_r_eq": 0.21,
+                "cin_iso_note": "10 uF tant. || 4.7 uF MLCC",
+                "cout_iso_note": "10 uF tant. || 4.7 uF MLCC",
+                "iso_pins": {"vin_pos": "+IN", "vin_neg": "-IN", "ctrl": "ON/OFF", "vout_pos": "+OUT", "vout_neg": "-OUT"},
+                "mode_note_en": "Isolated 1500 VDC, 5 W fixed 5 V SIP-8 module, 600 kHz",
+                "mode_note_ru": "Изолир. 1500 В DC, 5 Вт фиксир. 5 В SIP-8 модуль, 600 кГц"
+            },
+            "ADM7150ACPZ-3.3": {
+                "regulator_type": "LDO",
+                "is_ldo": True,
+                "fixed_vout": True,
+                "v_dropout": 0.60,
+                "ss_nf_per_ms": 0.0,
+                "vin_min_lim": 4.5,
+                "vin_max_lim": 16.0,
+                "vout_min_lim": 3.3,
+                "vout_max_lim": 3.3,
+                "iout_min_lim": 0.05,
+                "iout_max_lim": 0.8,
+                "fsw_min_lim": 0.0,
+                "fsw_max_lim": 0.0,
+                "tss_min_lim": 2.8,
+                "tss_max_lim": 2.8,
+                "def_vin_min": 4.5,
+                "def_vin_nom": 5.0,
+                "def_vin_max": 16.0,
+                "def_vout": 3.3,
+                "def_iout": 0.8,
+                "def_fsw": 0.0,
+                "def_tss": 2.8,
+                "vref": 3.3,
+                "r_ls": 0.0,
+                "has_integrated_inductor": False,
+                "l_int_uh": 0.0,
+                "is_synchronous": False,
+                "fixed_fsw": True,
+                "internal_ss": True,
+                "rds_on": 0.0,
+                "rds_ls": 0.0,
+                "q_g": 0.0,
+                "i_q": 4.3e-3,
+                "r_dcr": 0.0,
+                "t_rise_slope": 0.0,
+                "t_rise_base": 0.0,
+                "cin_min_floor": 10.0,
+                "cout_min_floor": 10.0,
+                "i_sat_floor": 0.0,
+                "base_area_ref": 550.0,
+                "pd_ref": 1.0,
+                "r_theta_base": 51.0,
+                "cff_vout_thresh": 0.0,
+                "ldo_aux_bypass_caps": True,
+                "ldo_aux_bypass_note": "C_REG=10 uF (VREG), C_BYP=1 uF (BYP), C_REF=1 uF (REF)",
+                "mode_note_en": "Fixed 3.3 V, 800 mA ultra-low-noise RF LDO, Vdo=0.60 V, LFCSP-8",
+                "mode_note_ru": "Фиксир. 3.3 В, 800 мА сверхмалошум. ВЧ LDO, Vdo=0.60 В, LFCSP-8"
+            },
             "ADM7172ACPZ-3.3-R7": {
                 "regulator_type": "LDO",
                 "is_ldo": True,
@@ -470,6 +957,64 @@ class TPS54561CalculatorApp:
                 "mode_note_en": "Fixed 3.3 V, 1.5 A automotive LDO, Vdo=0.60 V, HTSOP-J8",
                 "mode_note_ru": "Фиксир. 3.3 В, 1.5 А автом. LDO, Vdo=0.60 В, HTSOP-J8"
             },
+            "HX1118D-5033RG": {
+                "regulator_type": "LDO",
+                "is_ldo": True,
+                "fixed_vout": True,
+                "v_dropout": 1.30,
+                "ss_nf_per_ms": 0.0,
+                "vin_min_lim": 6.5,
+                "vin_max_lim": 12.0,
+                "vout_min_lim": 5.0,
+                "vout_max_lim": 5.0,
+                "iout_min_lim": 0.05,
+                "iout_max_lim": 1.0,
+                "fsw_min_lim": 0.0,
+                "fsw_max_lim": 0.0,
+                "tss_min_lim": 0.5,
+                "tss_max_lim": 0.5,
+                "def_vin_min": 6.5,
+                "def_vin_nom": 9.0,
+                "def_vin_max": 12.0,
+                "def_vout": 5.0,
+                "def_iout": 0.8,
+                "def_fsw": 0.0,
+                "def_tss": 0.5,
+                "vref": 5.0,
+                "r_ls": 0.0,
+                "has_integrated_inductor": False,
+                "l_int_uh": 0.0,
+                "is_synchronous": False,
+                "fixed_fsw": True,
+                "internal_ss": True,
+                "rds_on": 0.0,
+                "rds_ls": 0.0,
+                "q_g": 0.0,
+                "i_q": 10e-3,
+                "r_dcr": 0.0,
+                "t_rise_slope": 0.0,
+                "t_rise_base": 0.0,
+                "cin_min_floor": 10.0,
+                "cout_min_floor": 10.0,
+                "i_sat_floor": 0.0,
+                "base_area_ref": 600.0,
+                "pd_ref": 1.0,
+                "r_theta_base": 50.0,
+                "cff_vout_thresh": 0.0,
+                "is_dual_output": True,
+                "vout2_min_lim": 3.3,
+                "vout2_max_lim": 3.3,
+                "iout2_min_lim": 0.05,
+                "iout2_max_lim": 1.0,
+                "def_vout2": 3.3,
+                "def_iout2": 0.8,
+                "r_ls2": 0.0,
+                "cout2_min_floor": 10.0,
+                "v_dropout2": 1.30,
+                "dual_no_enable": True,
+                "mode_note_en": "Dual fixed 5.0 V (1 A) / 3.3 V (1 A) LDO, Vdo=1.30 V, ESOP-8",
+                "mode_note_ru": "Двойной фиксир. 5.0 В (1 А) / 3.3 В (1 А) LDO, Vdo=1.30 В, ESOP-8"
+            },
             "LT3030HUFD": {
                 "regulator_type": "LDO",
                 "is_ldo": True,
@@ -514,8 +1059,66 @@ class TPS54561CalculatorApp:
                 "pd_ref": 1.0,
                 "r_theta_base": 34.0,
                 "cff_vout_thresh": 0.0,
+                "is_dual_output": True,
+                "vout2_min_lim": 1.22,
+                "vout2_max_lim": 19.5,
+                "iout2_min_lim": 0.05,
+                "iout2_max_lim": 0.25,
+                "def_vout2": 1.8,
+                "def_iout2": 0.25,
+                "r_ls2": 10.0,
+                "cout2_min_floor": 3.3,
+                "v_dropout2": 0.30,
                 "mode_note_en": "Dual adj. 750/250 mA low-noise LDO, Vref=1.22 V, Vdo=300 mV, QFN-28",
                 "mode_note_ru": "Двойной рег. 750/250 мА малошум. LDO, Vref=1.22 В, Vdo=300 мВ, QFN-28"
+            },
+            "NCV8187AMLE330TCG": {
+                "regulator_type": "LDO",
+                "is_ldo": True,
+                "fixed_vout": True,
+                "v_dropout": 0.135,
+                "ss_nf_per_ms": 0.0,
+                "vin_min_lim": 1.5,
+                "vin_max_lim": 5.5,
+                "vout_min_lim": 3.3,
+                "vout_max_lim": 3.3,
+                "iout_min_lim": 0.05,
+                "iout_max_lim": 1.0,
+                "fsw_min_lim": 0.0,
+                "fsw_max_lim": 0.0,
+                "tss_min_lim": 0.5,
+                "tss_max_lim": 0.5,
+                "def_vin_min": 3.8,
+                "def_vin_nom": 5.0,
+                "def_vin_max": 5.5,
+                "def_vout": 3.3,
+                "def_iout": 1.0,
+                "def_fsw": 0.0,
+                "def_tss": 0.5,
+                "vref": 3.3,
+                "r_ls": 0.0,
+                "has_integrated_inductor": False,
+                "l_int_uh": 0.0,
+                "is_synchronous": False,
+                "fixed_fsw": True,
+                "internal_ss": True,
+                "rds_on": 0.0,
+                "rds_ls": 0.0,
+                "q_g": 0.0,
+                "i_q": 30e-6,
+                "r_dcr": 0.0,
+                "t_rise_slope": 0.0,
+                "t_rise_base": 0.0,
+                "cin_min_floor": 1.0,
+                "cout_min_floor": 10.0,
+                "i_sat_floor": 0.0,
+                "base_area_ref": 520.0,
+                "pd_ref": 1.0,
+                "r_theta_base": 69.0,
+                "cff_vout_thresh": 0.0,
+                "ldo_pg_pin": True,
+                "mode_note_en": "Fixed 3.3 V, 1 A ultra-low-dropout auto LDO with PG, Vdo=135 mV, WDFNW8",
+                "mode_note_ru": "Фиксир. 3.3 В, 1 А сверхнизк. падения автом. LDO с PG, Vdo=135 мВ, WDFNW8"
             },
             "TLE4473GV53AUMA2": {
                 "regulator_type": "LDO",
@@ -561,8 +1164,68 @@ class TPS54561CalculatorApp:
                 "pd_ref": 1.0,
                 "r_theta_base": 65.0,
                 "cff_vout_thresh": 0.0,
+                "is_dual_output": True,
+                "vout2_min_lim": 5.0,
+                "vout2_max_lim": 5.0,
+                "iout2_min_lim": 0.02,
+                "iout2_max_lim": 0.18,
+                "def_vout2": 5.0,
+                "def_iout2": 0.18,
+                "r_ls2": 0.0,
+                "cout2_min_floor": 10.0,
+                "v_dropout2": 0.50,
                 "mode_note_en": "Dual fixed 3.3 V (300 mA) / 5 V (180 mA) auto LDO, Vdo=500 mV, DSO-12",
                 "mode_note_ru": "Двойной фиксир. 3.3 В (300 мА) / 5 В (180 мА) автом. LDO, DSO-12"
+            },
+            "TPS70936QDBVRQ1": {
+                "regulator_type": "LDO",
+                "is_ldo": True,
+                "fixed_vout": True,
+                "v_dropout": 0.93,
+                "ss_nf_per_ms": 0.0,
+                "vin_min_lim": 2.7,
+                "vin_max_lim": 30.0,
+                "vout_min_lim": 3.6,
+                "vout_max_lim": 3.6,
+                "iout_min_lim": 0.01,
+                "iout_max_lim": 0.15,
+                "fsw_min_lim": 0.0,
+                "fsw_max_lim": 0.0,
+                "tss_min_lim": 0.5,
+                "tss_max_lim": 0.5,
+                "def_vin_min": 4.8,
+                "def_vin_nom": 5.0,
+                "def_vin_max": 30.0,
+                "def_vout": 3.6,
+                "def_iout": 0.15,
+                "def_fsw": 0.0,
+                "def_tss": 0.5,
+                "vref": 3.6,
+                "r_ls": 0.0,
+                "has_integrated_inductor": False,
+                "l_int_uh": 0.0,
+                "is_synchronous": False,
+                "fixed_fsw": True,
+                "internal_ss": True,
+                "rds_on": 0.0,
+                "rds_ls": 0.0,
+                "q_g": 0.0,
+                "i_q": 1.4e-6,
+                "r_dcr": 0.0,
+                "t_rise_slope": 0.0,
+                "t_rise_base": 0.0,
+                "cin_min_floor": 1.0,
+                "cout_min_floor": 2.2,
+                "i_sat_floor": 0.0,
+                "base_area_ref": 750.0,
+                "pd_ref": 0.5,
+                "r_theta_base": 210.9,
+                "cff_vout_thresh": 0.0,
+                "ldo_en_floating": True,
+                "ldo_no_sense": True,
+                "ldo_no_epad": True,
+                "mode_note_en": "Fixed 3.6 V, 150 mA 30 V ultra-low-Iq (1.4 uA) auto LDO, SOT-23-5",
+                "mode_note_ru": "Фиксир. 3.6 В, 150 мА 30 В сверхмалый Iq (1.4 мкА) автом. LDO, SOT-23-5"
             }
         }
 
@@ -573,13 +1236,18 @@ class TPS54561CalculatorApp:
                 "ic_frame": " Power Regulator IC (DC-DC / LDO) ",
                 "ic_label": "Select IC:",
                 "input_frame": " Input Parameters ",
+                "ch2_frame": " Channel 2 Output (VOUT2) ",
                 "pcb_frame": " PCB Parameters ",
                 "res_frame": " Calculation Results ",
                 "vin_min": "Min. Input Voltage Vin_min (V):",
                 "vin_nom": "Nom. Input Voltage Vin_nom (V):",
                 "vin_max": "Max. Input Voltage Vin_max (V):",
                 "vout": "Output Voltage Vout (V):",
+                "vout1": "CH1 Output Voltage Vout1 (V):",
+                "vout2": "CH2 Output Voltage Vout2 (V):",
                 "iout": "Max. Output Current Iout_max (A):",
+                "iout1": "CH1 Max. Current Iout1_max (A):",
+                "iout2": "CH2 Max. Current Iout2_max (A):",
                 "fsw": "Switching Frequency fsw (kHz):",
                 "tss": "Soft-Start Time Tss (ms):",
                 "layers_label": "Number of Layers:",
@@ -595,6 +1263,7 @@ class TPS54561CalculatorApp:
                 "btn_lang": "LANG: RU",
                 "btn_author": "AUTHOR",
                 "btn_pdf": "PDF REPORT",
+                "btn_schematic": "SCHEMATIC (PNG)",
                 "cleared_msg": "Results and plots have been cleared.\nPress \"CALCULATE\" to run the calculation.",
                 "err_input_title": "Input Error",
                 "err_vin_range": "Minimum input voltage (Vin_min) cannot be greater than maximum input voltage (Vin_max)!",
@@ -605,30 +1274,58 @@ class TPS54561CalculatorApp:
                 "sec6": "1. FEEDBACK RESISTORS (FB):",
                 "r_ls": "   • Bottom resistor (R_LS):   {:.2f} kOhm",
                 "r_hs": "   • Top resistor (R_HS):      {:.2f} kOhm",
+                "r_ls1": "   • CH1 bottom (R_LS1):       {:.2f} kOhm",
+                "r_hs1": "   • CH1 top (R_HS1):          {:.2f} kOhm",
+                "r_ls2": "   • CH2 bottom (R_LS2):       {:.2f} kOhm",
+                "r_hs2": "   • CH2 top (R_HS2):          {:.2f} kOhm",
                 "fb_fixed": "   • Not required (internal fixed Vout = {:.2f} V)",
+                "fb_fixed_ch1": "   • CH1 (OUT1): internal fixed Vout1 = {:.2f} V",
+                "fb_fixed_ch2": "   • CH2 (OUT2): internal fixed Vout2 = {:.2f} V",
                 "cff_note": "   • Feedforward cap (C_FF):   22 pF across R_HS (Vout < 2 V)",
+                "trim_up": "   • TRIM UP (TRIM to -OUT):   {:.2f} kOhm (1%)",
+                "trim_down": "   • TRIM DOWN (TRIM to +OUT): {:.2f} kOhm (1%)",
+                "trim_os_down": "   • OS trim-down (OS-VOUT-):  {:.2f} kOhm (0.1%)",
+                "trim_open": "   • TRIM pin:                 Open / NC (nominal Vout = {:.2f} V)",
+                "trim_snubber": "   • TRIM RC snubber (<=3.5V): 820 Ohm + 220 pF (TRIM to -Vout)",
+                "pp_ilim": "   • Current limit (R_ILIM):   {:.2f} kOhm (1%, SS/ILIM)",
+                "pp_dc": "   • Duty cycle (R_DC):        {:.2f} kOhm (DC to GND)",
+                "pp_dc_open": "   • Duty cycle (DC pin):      Open / NC (48% fixed)",
                 "sec7": "2. OUTPUT INDUCTOR (L1):",
                 "l_min": "   • Min. inductance (Lo):     {:.2f} uH",
                 "l_int": "   • Integrated shielded L1:   {:.1f} uH (internal module)",
                 "l_ldo": "   • Not required (linear LDO regulator)",
                 "ldo_vdo": "   • Typ. dropout (Vdo):       {:.3f} V (at max. Iout)",
+                "l_iso": "   • Isolation stage:          Internal isolated transformer",
+                "iso_vdc": "   • Galvanic isolation:       {} VDC",
+                "xfmr_ext": "   • External transformer:     Center-tapped push-pull (T1)",
+                "xfmr_ratio": "   • Turns ratio (1 : N):      1 : {:.2f}",
+                "xfmr_vt": "   • Min. volt-sec (Vt_min):   >= {:.1f} V*us",
                 "i_l": "   • Max. current (Peak/RMS):  {:.2f} A / {:.2f} A",
                 "i_sat": "   • Saturation current (Isat): >= {:.2f} A",
                 "sec8": "3. INPUT CAPACITOR (Cin):",
                 "cin_cap": "   • Min. capacitance:         {:.2f} uF (I_rms={:.2f} A)",
                 "cin_ldo": "   • Min. capacitance:         {:.2f} uF (low-ESR ceramic)",
+                "cin_iso": "   • Min. capacitance:         {:.2f} uF ({})",
                 "v_rating": "   • Voltage rating:           >= {} V",
                 "diel_type": "   • Dielectric type:          {}",
                 "sec9": "4. OUTPUT CAPACITOR (Cout):",
                 "cout_cap": "   • Min. capacitance:         {:.2f} uF",
+                "cout_iso": "   • Min. capacitance:         {:.2f} uF ({})",
+                "y_cap_line": "   • EMI common-mode Y-cap:    {:.0f} nF (>= {} VDC, GI-Go)",
+                "aux_bypass_line": "   • Aux bypass caps:          {}",
+                "cout1_cap": "   • CH1 (Cout1):              {:.2f} uF, >= {} V",
+                "cout2_cap": "   • CH2 (Cout2):              {:.2f} uF, >= {} V",
                 "sec10": "5. OUTPUT SCHOTTKY DIODE (D1):",
                 "v_rev": "   • Reverse voltage:          >= {:.1f} V",
                 "i_diode": "   • Maximum current:          >= {:.2f} A",
                 "v_fd": "   • Forward voltage (Vf):     {:.2f} V",
+                "pp_diodes": "   • Configuration:            2 x Schottky (D1, D2 center-tap)",
                 "sync_rect": "   • Not required (internal sync LS-FET: {:.0f} mOhm)",
                 "ldo_diode": "   • Not required (linear LDO regulator)",
+                "iso_rect": "   • Not required (internal isolated rectifier)",
                 "sec11": "6. FREQUENCY RESISTOR (RT/CLK):",
                 "r_t": "   • Resistance (R_T):         {:.2f} kOhm",
+                "r_clk": "   • Clock resistor (R_CLK):   {:.2f} kOhm",
                 "fixed_fsw": "   • Not required (internal fixed fsw = {:.0f} kHz)",
                 "ldo_fsw": "   • Not required (linear LDO — DC operation)",
                 "sec12": "7. SOFT-START CAPACITOR (SS/TR):",
@@ -637,6 +1334,7 @@ class TPS54561CalculatorApp:
                 "sec13": "8. EFFICIENCY AND POWER AT MAX. LOAD:",
                 "eff_line": "   • Efficiency (at Vin={:.1f} V): {:.2f} %",
                 "pd_line": "   • Power dissipation (Tot/IC): {:.2f} W / {:.2f} W",
+                "pd_ch_line": "   • Channel loss (CH1 / CH2): {:.2f} W / {:.2f} W",
                 "sec17": "9. GROUND POLYGON AREA (GND):",
                 "pcb_line": "   • PCB: {}, copper {}",
                 "poly_area": "   • Recommended area:         {:.0f} mm² ({:.2f} cm²)",
@@ -649,30 +1347,74 @@ class TPS54561CalculatorApp:
                 "plot_iin_ylabel": "I_in (A)",
                 "plot_pd_ylabel": "Power Loss (W)",
                 "author_title": "Author Information",
-                "author_body": "VRXFILE-power-IC-calc.py — Power IC External Components Calculator\nSupported ICs (DC-DC): MPM3551CGQWE-AEC1, MPM3551GQWE-AEC1, RPL-10-T, RPX-1.5Q, RPX-4.0-R, TPS54561DPR, TPSM5601R5HRDAR\nSupported ICs (LDO): ADM7172ACPZ-3.3-R7, BD33HC5VEFJ-ME2, LT3030HUFD, TLE4473GV53AUMA2\n\nAuthor: {author}\nEmail: {emails}\nVersion: {version}",
+                "author_body": "VRXFILE-power-IC-calc.py — Power IC External Components Calculator\nSupported ICs (DC-DC): 51028500-S, MGDS-10-J-C, MPM3551CGQWE-AEC1, MPM3551GQWE-AEC1, RPL-10-T, RPX-1.5Q, RPX-4.0-R, RSDW08F-03, RSK-2412SRUW/H3/ADJ, SN6507DGQR, TPS54561DPR, TPSM5601R5HEXTRDAR, TPSM5601R5HRDAR, VDMC25B05, VDN5V05\nSupported ICs (LDO): ADM7150ACPZ-3.3, ADM7172ACPZ-3.3-R7, BD33HC5VEFJ-ME2, HX1118D-5033RG, LT3030HUFD, NCV8187AMLE330TCG, TLE4473GV53AUMA2, TPS70936QDBVRQ1\n\nAuthor: {author}\nEmail: {emails}\nVersion: {version}",
                 "pdf_dialog_title": "Save PDF Report",
                 "pdf_report_title": "{ic} Power IC Calculation Report",
                 "pdf_meta_line": "Author: {author} | Email: {emails} | Version: {version} | Date: {date}",
                 "pdf_inputs_header": "INPUT PARAMETERS:",
                 "pdf_results_header": "CALCULATION RESULTS:",
                 "pdf_plots_title": "{ic} Performance Curves (0% - 100% Load)",
+                "pdf_schematic_title": "{ic} Typical Application Schematic",
                 "pdf_saved_title": "PDF Report Saved",
                 "pdf_saved_msg": "PDF report successfully saved to:\n{}",
                 "pdf_error_title": "PDF Export Error",
-                "pdf_error_msg": "Failed to generate PDF report:\n{}"
+                "pdf_error_msg": "Failed to generate PDF report:\n{}",
+                "schematic_win_title": "Typical Application Schematic — {ic}",
+                "schematic_title": "{ic} — Typical Application Schematic",
+                "schematic_btn_save": "SAVE IMAGE (PNG)",
+                "schematic_btn_close": "CLOSE",
+                "schematic_dialog_title": "Save Schematic Image",
+                "schematic_saved_title": "Schematic Saved",
+                "schematic_saved_msg": "Schematic image successfully saved to:\n{}",
+                "schematic_error_title": "Schematic Export Error",
+                "schematic_error_msg": "Failed to generate schematic image:\n{}",
+                "sch_topo_async": "Async Buck (External L1 & D1)",
+                "sch_topo_module": "Sync Buck Module (Integrated L1)",
+                "sch_topo_ldo_fixed": "Linear LDO (Fixed Vout)",
+                "sch_topo_ldo_adj": "Linear LDO (Adjustable Vout)",
+                "sch_topo_ldo_dual_fixed": "Dual Linear LDO (Fixed Vout1 & Vout2)",
+                "sch_topo_ldo_dual_adj": "Dual Linear LDO (Adjustable Vout1 & Vout2)",
+                "sch_topo_iso_fixed": "Isolated DC-DC Module (Fixed Vout)",
+                "sch_topo_iso_trim": "Isolated DC-DC Module (TRIM Adjustable)",
+                "sch_topo_push_pull": "Isolated Push-Pull Driver (Ext. T1)",
+                "sch_gnd_note": "GND thermal polygon",
+                "sch_int_l": "Internal L1",
+                "sch_int_ss": "Internal SS",
+                "sch_fixed_vout": "Fixed Vout",
+                "sch_sync_fet": "Sync FET",
+                "sch_ceramic": "X7R/X5R",
+                "sch_iso_barrier": "GALVANIC ISOLATION",
+                "sch_trim_open": "Open (Nom.)",
+                "sch_unit_v": "V",
+                "sch_unit_mv": "mV",
+                "sch_unit_a": "A",
+                "sch_unit_khz": "kHz",
+                "sch_unit_ms": "ms",
+                "sch_unit_kohm": "kOhm",
+                "sch_unit_uh": "uH",
+                "sch_unit_uf": "uF",
+                "sch_unit_nf": "nF",
+                "sch_unit_w": "W",
+                "sch_unit_mm2": "mm²",
+                "sch_unit_cm2": "cm²"
             },
             "ru": {
                 "window_title": "Калькулятор ИС питания — {ic}",
                 "ic_frame": " Выбор микросхемы (DC-DC / LDO) ",
                 "ic_label": "Микросхема:",
                 "input_frame": " Входные параметры ",
+                "ch2_frame": " Выход 2 (VOUT2) ",
                 "pcb_frame": " Параметры печатной платы (PCB) ",
                 "res_frame": " Результаты расчета обвязки ",
                 "vin_min": "Мин. входное напряжение Vin_min (В):",
                 "vin_nom": "Ном. входное напряжение Vin_nom (В):",
                 "vin_max": "Макс. входное напряжение Vin_max (В):",
                 "vout": "Выходное напряжение Vout (В):",
+                "vout1": "Напряжение выхода 1 Vout1 (В):",
+                "vout2": "Напряжение выхода 2 Vout2 (В):",
                 "iout": "Макс. выходной ток Iout_max (А):",
+                "iout1": "Макс. ток выхода 1 Iout1_max (А):",
+                "iout2": "Макс. ток выхода 2 Iout2_max (А):",
                 "fsw": "Рабочая частота fsw (кГц):",
                 "tss": "Время софт-старта Tss (мс):",
                 "layers_label": "Количество слоев:",
@@ -688,6 +1430,7 @@ class TPS54561CalculatorApp:
                 "btn_lang": "ЯЗЫК: EN",
                 "btn_author": "АВТОР",
                 "btn_pdf": "ОТЧЕТ PDF",
+                "btn_schematic": "СХЕМА (PNG)",
                 "cleared_msg": "Поля результатов и графики очищены.\nНажмите «РАССЧИТАТЬ» для выполнения расчета.",
                 "err_input_title": "Ошибка ввода",
                 "err_vin_range": "Минимальное входное напряжение (Vin_min) не может быть больше максимального (Vin_max)!",
@@ -698,30 +1441,58 @@ class TPS54561CalculatorApp:
                 "sec6": "1. РЕЗИСТОРЫ ОБРАТНОЙ СВЯЗИ (FB):",
                 "r_ls": "   • Нижний резистор (R_LS):   {:.2f} кОм",
                 "r_hs": "   • Верхний резистор (R_HS):  {:.2f} кОм",
+                "r_ls1": "   • CH1 нижний (R_LS1):       {:.2f} кОм",
+                "r_hs1": "   • CH1 верхний (R_HS1):      {:.2f} кОм",
+                "r_ls2": "   • CH2 нижний (R_LS2):       {:.2f} кОм",
+                "r_hs2": "   • CH2 верхний (R_HS2):      {:.2f} кОм",
                 "fb_fixed": "   • Не требуется (фиксир. внутр. Vout = {:.2f} В)",
+                "fb_fixed_ch1": "   • CH1 (OUT1): фиксир. внутр. Vout1 = {:.2f} В",
+                "fb_fixed_ch2": "   • CH2 (OUT2): фиксир. внутр. Vout2 = {:.2f} В",
                 "cff_note": "   • Конденсатор опережения (C_FF): 22 пФ паралл. R_HS (Vout < 2 В)",
+                "trim_up": "   • TRIM UP (TRIM к -OUT):    {:.2f} кОм (1%)",
+                "trim_down": "   • TRIM DOWN (TRIM к +OUT):  {:.2f} кОм (1%)",
+                "trim_os_down": "   • Подстройка вниз (OS-VOUT-): {:.2f} кОм (0.1%)",
+                "trim_open": "   • Вывод TRIM:               Свободен (ном. Vout = {:.2f} В)",
+                "trim_snubber": "   • RC-снаббер TRIM (<=3.5В): 820 Ом + 220 пФ (TRIM к -Vout)",
+                "pp_ilim": "   • Ограничение тока (R_ILIM): {:.2f} кОм (1%, SS/ILIM)",
+                "pp_dc": "   • Скважность (R_DC):        {:.2f} кОм (DC к GND)",
+                "pp_dc_open": "   • Вывод DC:                 Свободен (фикс. 48%)",
                 "sec7": "2. ВЫХОДНОЙ ДРОССЕЛЬ (L1):",
                 "l_min": "   • Мин. индуктивность (Lo):  {:.2f} мкГн",
                 "l_int": "   • Встроенный дроссель L1:   {:.1f} мкГн (интегрирован в модуль)",
                 "l_ldo": "   • Не требуется (линейный стабилизатор LDO)",
                 "ldo_vdo": "   • Тип. падение (Vdo):       {:.3f} В (при макс. Iout)",
+                "l_iso": "   • Развязка:                 Встроенный изолир. трансформатор",
+                "iso_vdc": "   • Напряжение изоляции:      {} В DC",
+                "xfmr_ext": "   • Внешний трансформатор:    Двухтактный с отводом (T1)",
+                "xfmr_ratio": "   • Коэфф. трансформации:     1 : {:.2f}",
+                "xfmr_vt": "   • Мин. вольт-сек. (Vt_min): >= {:.1f} В*мкс",
                 "i_l": "   • Макс. ток (I_peak / RMS): {:.2f} А / {:.2f} А",
                 "i_sat": "   • Ток насыщения (I_sat):    >= {:.2f} А",
                 "sec8": "3. ВХОДНОЙ КОНДЕНСАТОР (Cin):",
                 "cin_cap": "   • Мин. емкость:             {:.2f} мкФ (I_rms={:.2f}А)",
                 "cin_ldo": "   • Мин. емкость:             {:.2f} мкФ (керамический low-ESR)",
+                "cin_iso": "   • Мин. емкость:             {:.2f} мкФ ({})",
                 "v_rating": "   • Рабочее напряжение:       >= {} В",
                 "diel_type": "   • Тип диэлектрика:          {}",
                 "sec9": "4. ВЫХОДНОЙ КОНДЕНСАТОР (Cout):",
                 "cout_cap": "   • Мин. емкость:             {:.2f} мкФ",
+                "cout_iso": "   • Мин. емкость:             {:.2f} мкФ ({})",
+                "y_cap_line": "   • Синфазный Y-конд. ЭМС:    {:.0f} нФ (>= {} В DC, GI-Go)",
+                "aux_bypass_line": "   • Доп. фильтрующие конд.:   {}",
+                "cout1_cap": "   • CH1 (Cout1):              {:.2f} мкФ, >= {} В",
+                "cout2_cap": "   • CH2 (Cout2):              {:.2f} мкФ, >= {} В",
                 "sec10": "5. ВЫХОДНОЙ ДИОД ШОТТКИ (D1):",
                 "v_rev": "   • Обратное напряжение:      >= {:.1f} В",
                 "i_diode": "   • Максимальный ток:         >= {:.2f} А",
                 "v_fd": "   • Падение напряжения (Vf):  {:.2f} В",
+                "pp_diodes": "   • Схема выпрямителя:        2 x Шоттки (D1, D2 со ср. точкой)",
                 "sync_rect": "   • Не требуется (встроенный синхронный LS-FET: {:.0f} мОм)",
                 "ldo_diode": "   • Не требуется (линейный стабилизатор LDO)",
+                "iso_rect": "   • Не требуется (встроенный выпрямитель модуля)",
                 "sec11": "6. РЕЗИСТОР ЧАСТОТЫ (RT/CLK):",
                 "r_t": "   • Сопротивление (R_T):      {:.2f} кОм",
+                "r_clk": "   • Резистор частоты (R_CLK): {:.2f} кОм",
                 "fixed_fsw": "   • Не требуется (фиксированная внутр. fsw = {:.0f} кГц)",
                 "ldo_fsw": "   • Не требуется (линейный LDO — постоянный ток)",
                 "sec12": "7. КОНДЕНСАТОР СОФТ-СТАРТА (SS/TR):",
@@ -730,6 +1501,7 @@ class TPS54561CalculatorApp:
                 "sec13": "8. КПД И МОЩНОСТЬ ПРИ МАКС. НАГРУЗКЕ:",
                 "eff_line": "   • КПД (при Vin={:.1f} В):      {:.2f} %",
                 "pd_line": "   • Тепловыделение (общ/IC):  {:.2f} Вт / {:.2f} Вт",
+                "pd_ch_line": "   • Потери по каналам (1/2):  {:.2f} Вт / {:.2f} Вт",
                 "sec17": "9. ПЛОЩАДЬ ЗЕМЛЯНОГО ПОЛИГОНА (GND):",
                 "pcb_line": "   • Плата: {}, медь {}",
                 "poly_area": "   • Рекомендуемая площадь:    {:.0f} мм² ({:.2f} см²)",
@@ -742,17 +1514,56 @@ class TPS54561CalculatorApp:
                 "plot_iin_ylabel": "I_in (А)",
                 "plot_pd_ylabel": "Мощность потерь (Вт)",
                 "author_title": "Информация об авторе",
-                "author_body": "VRXFILE-power-IC-calc.py — Калькулятор обвязки ИС питания\nПоддерживаемые ИС (DC-DC): MPM3551CGQWE-AEC1, MPM3551GQWE-AEC1, RPL-10-T, RPX-1.5Q, RPX-4.0-R, TPS54561DPR, TPSM5601R5HRDAR\nПоддерживаемые ИС (LDO): ADM7172ACPZ-3.3-R7, BD33HC5VEFJ-ME2, LT3030HUFD, TLE4473GV53AUMA2\n\nАвтор: {author}\nEmail: {emails}\nВерсия: {version}",
+                "author_body": "VRXFILE-power-IC-calc.py — Калькулятор обвязки ИС питания\nПоддерживаемые ИС (DC-DC): 51028500-S, MGDS-10-J-C, MPM3551CGQWE-AEC1, MPM3551GQWE-AEC1, RPL-10-T, RPX-1.5Q, RPX-4.0-R, RSDW08F-03, RSK-2412SRUW/H3/ADJ, SN6507DGQR, TPS54561DPR, TPSM5601R5HEXTRDAR, TPSM5601R5HRDAR, VDMC25B05, VDN5V05\nПоддерживаемые ИС (LDO): ADM7150ACPZ-3.3, ADM7172ACPZ-3.3-R7, BD33HC5VEFJ-ME2, HX1118D-5033RG, LT3030HUFD, NCV8187AMLE330TCG, TLE4473GV53AUMA2, TPS70936QDBVRQ1\n\nАвтор: {author}\nEmail: {emails}\nВерсия: {version}",
                 "pdf_dialog_title": "Сохранить отчет PDF",
                 "pdf_report_title": "Отчет по расчету ИС питания {ic}",
                 "pdf_meta_line": "Автор: {author} | Email: {emails} | Версия: {version} | Дата: {date}",
                 "pdf_inputs_header": "ВХОДНЫЕ ПАРАМЕТРЫ:",
                 "pdf_results_header": "РЕЗУЛЬТАТЫ РАСЧЕТА:",
                 "pdf_plots_title": "Графики характеристик {ic} (Нагрузка 0% - 100%)",
+                "pdf_schematic_title": "Типовая схема подключения {ic}",
                 "pdf_saved_title": "Отчет PDF сохранен",
                 "pdf_saved_msg": "Отчет PDF успешно сохранен в файл:\n{}",
                 "pdf_error_title": "Ошибка экспорта PDF",
-                "pdf_error_msg": "Не удалось сформировать отчет PDF:\n{}"
+                "pdf_error_msg": "Не удалось сформировать отчет PDF:\n{}",
+                "schematic_win_title": "Типовая схема подключения — {ic}",
+                "schematic_title": "{ic} — Типовая схема подключения",
+                "schematic_btn_save": "СОХРАНИТЬ PNG",
+                "schematic_btn_close": "ЗАКРЫТЬ",
+                "schematic_dialog_title": "Сохранить схему подключения",
+                "schematic_saved_title": "Схема сохранена",
+                "schematic_saved_msg": "Картинка со схемой успешно сохранена в файл:\n{}",
+                "schematic_error_title": "Ошибка сохранения схемы",
+                "schematic_error_msg": "Не удалось сформировать картинку со схемой:\n{}",
+                "sch_topo_async": "Асинхр. Buck (внешн. L1 и D1)",
+                "sch_topo_module": "Синхр. Buck модуль (встр. L1)",
+                "sch_topo_ldo_fixed": "Линейный LDO (фиксир. Vout)",
+                "sch_topo_ldo_adj": "Линейный LDO (регулир. Vout)",
+                "sch_topo_ldo_dual_fixed": "Двойной LDO (фиксир. Vout1 и Vout2)",
+                "sch_topo_ldo_dual_adj": "Двойной LDO (регулир. Vout1 и Vout2)",
+                "sch_topo_iso_fixed": "Изолир. DC-DC модуль (фиксир. Vout)",
+                "sch_topo_iso_trim": "Изолир. DC-DC модуль (подстройка TRIM)",
+                "sch_topo_push_pull": "Изолир. двухтактный драйвер (внешн. T1)",
+                "sch_gnd_note": "Земляной полигон GND",
+                "sch_int_l": "Встр. L1",
+                "sch_int_ss": "Встр. SS",
+                "sch_fixed_vout": "Фиксир. Vout",
+                "sch_sync_fet": "Синхр. FET",
+                "sch_ceramic": "X7R/X5R",
+                "sch_iso_barrier": "ГАЛЬВ. РАЗВЯЗКА",
+                "sch_trim_open": "Свободен (Ном.)",
+                "sch_unit_v": "В",
+                "sch_unit_mv": "мВ",
+                "sch_unit_a": "А",
+                "sch_unit_khz": "кГц",
+                "sch_unit_ms": "мс",
+                "sch_unit_kohm": "кОм",
+                "sch_unit_uh": "мкГн",
+                "sch_unit_uf": "мкФ",
+                "sch_unit_nf": "нФ",
+                "sch_unit_w": "Вт",
+                "sch_unit_mm2": "мм²",
+                "sch_unit_cm2": "см²"
             }
         }
 
@@ -789,6 +1600,9 @@ class TPS54561CalculatorApp:
         self.vout_var = tk.DoubleVar(value=5.0)
         # 3. Maximum output current (0.1 A - 5.0 A)
         self.iout_var = tk.DoubleVar(value=5.0)
+        # Dual-output Channel 2 parameters (used for HX1118D-5033RG, LT3030HUFD, TLE4473GV53AUMA2)
+        self.vout2_var = tk.DoubleVar(value=0.0)
+        self.iout2_var = tk.DoubleVar(value=0.0)
         # 4. Switching frequency (100 kHz - 2500 kHz)
         self.fsw_var = tk.DoubleVar(value=400.0)
         # 5. Soft-start time (0.5 ms - 50 ms)
@@ -886,6 +1700,18 @@ class TPS54561CalculatorApp:
         self.entries.append(self.create_slider_row(input_frame, t["fsw"], self.fsw_var, 100.0, 2500.0, 10.0, r)); r += 2
         self.entries.append(self.create_slider_row(input_frame, t["tss"], self.tss_var, 0.5, 50.0, 0.1, r)); r += 2
 
+        # Channel 2 output frame (shown dynamically for dual-output ICs)
+        ch2_frame = tk.LabelFrame(left_panel, text=t["ch2_frame"], bg=self.bg_color,
+                                  fg=self.fg_color, font=("Segoe UI", 10, "bold"),
+                                  bd=1, relief="solid", highlightbackground=self.blue_color)
+        self.ch2_frame = ch2_frame
+        saved_slider_labels_len = len(self.slider_labels)
+        self.ch2_entries = []
+        self.ch2_entries.append(self.create_slider_row(ch2_frame, t["vout2"], self.vout2_var, 1.22, 19.5, 0.1, 0))
+        self.ch2_entries.append(self.create_slider_row(ch2_frame, t["iout2"], self.iout2_var, 0.02, 0.5, 0.01, 2))
+        self.ch2_labels = self.slider_labels[saved_slider_labels_len:]
+        self.slider_labels = self.slider_labels[:saved_slider_labels_len]
+
         # PCB parameters (Item 17)
         pcb_frame = tk.LabelFrame(left_panel, text=t["pcb_frame"], bg=self.bg_color,
                                   fg=self.fg_color, font=("Segoe UI", 10, "bold"),
@@ -910,26 +1736,26 @@ class TPS54561CalculatorApp:
         cb_copper.grid(row=1, column=1, padx=8, pady=4, sticky="e")
         self.cb_copper = cb_copper
 
-        # Primary control buttons (Calculate, Clear, Exit) - Blue color
+        # Primary control buttons (Calculate - sky blue, Clear - red, Exit - red)
         btn_frame = tk.Frame(left_panel, bg=self.bg_color)
         btn_frame.pack(fill=tk.X, pady=(0, 6))
 
-        btn_calc = tk.Button(btn_frame, text=t["btn_calc"], bg=self.blue_color, fg=self.fg_color,
-                             activebackground=self.blue_active, activeforeground=self.fg_color,
+        btn_calc = tk.Button(btn_frame, text=t["btn_calc"], bg="#38BDF8", fg="#000000",
+                             activebackground="#0EA5E9", activeforeground="#000000",
                              font=("Segoe UI", 9, "bold"), bd=0, pady=6, cursor="hand2",
                              command=self.calculate)
         btn_calc.pack(side=tk.LEFT, expand=True, fill=tk.X, padx=(0, 4))
         self.btn_calc = btn_calc
 
-        btn_clear = tk.Button(btn_frame, text=t["btn_clear"], bg=self.blue_color, fg=self.fg_color,
-                              activebackground=self.blue_active, activeforeground=self.fg_color,
+        btn_clear = tk.Button(btn_frame, text=t["btn_clear"], bg="#DC2626", fg=self.fg_color,
+                              activebackground="#B91C1C", activeforeground=self.fg_color,
                               font=("Segoe UI", 9, "bold"), bd=0, pady=6, cursor="hand2",
                               command=self.clear_results)
         btn_clear.pack(side=tk.LEFT, expand=True, fill=tk.X, padx=4)
         self.btn_clear = btn_clear
 
-        btn_exit = tk.Button(btn_frame, text=t["btn_exit"], bg=self.blue_color, fg=self.fg_color,
-                             activebackground=self.blue_active, activeforeground=self.fg_color,
+        btn_exit = tk.Button(btn_frame, text=t["btn_exit"], bg="#DC2626", fg=self.fg_color,
+                             activebackground="#B91C1C", activeforeground=self.fg_color,
                              font=("Segoe UI", 9, "bold"), bd=0, pady=6, cursor="hand2",
                              command=self.root.destroy)
         btn_exit.pack(side=tk.LEFT, expand=True, fill=tk.X, padx=(4, 0))
@@ -956,6 +1782,16 @@ class TPS54561CalculatorApp:
                                  font=("Segoe UI", 9, "bold"), bd=0, pady=6, cursor="hand2",
                                  command=self.export_pdf_report)
         self.btn_pdf.pack(side=tk.LEFT, expand=True, fill=tk.X, padx=(4, 0))
+
+        # Schematic image generation button (yellow)
+        btn_frame_schematic = tk.Frame(left_panel, bg=self.bg_color)
+        btn_frame_schematic.pack(fill=tk.X, pady=(0, 8))
+
+        self.btn_schematic = tk.Button(btn_frame_schematic, text=t["btn_schematic"], bg="#FACC15", fg="#000000",
+                                       activebackground="#EAB308", activeforeground="#000000",
+                                       font=("Segoe UI", 9, "bold"), bd=0, pady=6, cursor="hand2",
+                                       command=self.show_schematic_window)
+        self.btn_schematic.pack(fill=tk.X)
 
         # Results output text box
         res_frame = tk.LabelFrame(left_panel, text=t["res_frame"], bg=self.bg_color,
@@ -1002,7 +1838,10 @@ class TPS54561CalculatorApp:
             entry, scale = self.entries[idx]
             entry.config(state=tk.NORMAL)
             scale.config(state=tk.NORMAL)
-            scale.config(from_=lo, to=hi)
+            if idx == 4:
+                scale.config(from_=lo, to=hi, resolution=0.01 if hi <= 0.5 else 0.05)
+            else:
+                scale.config(from_=lo, to=hi)
             var.set(default_val)
             scale.set(default_val)
             entry.delete(0, tk.END)
@@ -1010,6 +1849,35 @@ class TPS54561CalculatorApp:
             if locked:
                 entry.config(state=tk.DISABLED)
                 scale.config(state=tk.DISABLED)
+
+        is_dual = ic_cfg.get("is_dual_output", False)
+        self.slider_labels[3].config(text=t["vout1"] if is_dual else t["vout"])
+        self.slider_labels[4].config(text=t["iout1"] if is_dual else t["iout"])
+
+        if is_dual:
+            ch2_specs = [
+                (0, self.vout2_var, ic_cfg["vout2_min_lim"], ic_cfg["vout2_max_lim"], ic_cfg["def_vout2"], ic_cfg["fixed_vout"]),
+                (1, self.iout2_var, ic_cfg["iout2_min_lim"], ic_cfg["iout2_max_lim"], ic_cfg["def_iout2"], False),
+            ]
+            for idx, var, lo, hi, default_val, locked in ch2_specs:
+                entry, scale = self.ch2_entries[idx]
+                entry.config(state=tk.NORMAL)
+                scale.config(state=tk.NORMAL)
+                scale.config(from_=lo, to=hi)
+                var.set(default_val)
+                scale.set(default_val)
+                entry.delete(0, tk.END)
+                entry.insert(0, f"{default_val:.2f}")
+                if locked:
+                    entry.config(state=tk.DISABLED)
+                    scale.config(state=tk.DISABLED)
+            if not self.ch2_frame.winfo_ismapped():
+                self.ch2_frame.pack(fill=tk.X, pady=(0, 8), after=self.input_frame)
+        else:
+            self.vout2_var.set(0.0)
+            self.iout2_var.set(0.0)
+            if self.ch2_frame.winfo_ismapped():
+                self.ch2_frame.pack_forget()
 
         self.calculate()
 
@@ -1025,16 +1893,26 @@ class TPS54561CalculatorApp:
 
         self.lang = new_lang
         t = self.translations[self.lang]
+        ic_cfg = self.ic_profiles[self.get_selected_ic_name()]
+        is_dual = ic_cfg.get("is_dual_output", False)
 
         self.root.title(t["window_title"].format(ic=self.ic_var.get()))
         self.ic_frame.config(text=t["ic_frame"])
         self.lbl_ic.config(text=t["ic_label"])
         self.input_frame.config(text=t["input_frame"])
+        self.ch2_frame.config(text=t["ch2_frame"])
         self.pcb_frame.config(text=t["pcb_frame"])
         self.res_frame.config(text=t["res_frame"])
 
-        label_keys = ["vin_min", "vin_nom", "vin_max", "vout", "iout", "fsw", "tss"]
+        label_keys = [
+            "vin_min", "vin_nom", "vin_max",
+            "vout1" if is_dual else "vout",
+            "iout1" if is_dual else "iout",
+            "fsw", "tss"
+        ]
         for lbl, key in zip(self.slider_labels, label_keys):
+            lbl.config(text=t[key])
+        for lbl, key in zip(self.ch2_labels, ["vout2", "iout2"]):
             lbl.config(text=t[key])
 
         self.lbl_layers.config(text=t["layers_label"])
@@ -1050,6 +1928,7 @@ class TPS54561CalculatorApp:
         self.btn_lang.config(text=t["btn_lang"])
         self.btn_author.config(text=t["btn_author"])
         self.btn_pdf.config(text=t["btn_pdf"])
+        self.btn_schematic.config(text=t["btn_schematic"])
 
         if self.is_cleared:
             self.clear_results()
@@ -1089,17 +1968,26 @@ class TPS54561CalculatorApp:
             load_pct, eff_arr, iin_arr, pd_arr = self.last_plot_data
             timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
+            ic_cfg = self.ic_profiles[ic_name]
+            is_dual = ic_cfg.get("is_dual_output", False)
             input_summary = [
                 f"   • {t['ic_label']} {ic_label_full}",
                 f"   • {t['vin_min']} {self.vin_min_var.get():.2f}",
                 f"   • {t['vin_nom']} {self.vin_nom_var.get():.2f}",
                 f"   • {t['vin_max']} {self.vin_max_var.get():.2f}",
-                f"   • {t['vout']} {self.vout_var.get():.2f}",
-                f"   • {t['iout']} {self.iout_var.get():.2f}",
+                f"   • {t['vout1'] if is_dual else t['vout']} {self.vout_var.get():.2f}",
+                f"   • {t['iout1'] if is_dual else t['iout']} {self.iout_var.get():.2f}",
+            ]
+            if is_dual:
+                input_summary.extend([
+                    f"   • {t['vout2']} {self.vout2_var.get():.2f}",
+                    f"   • {t['iout2']} {self.iout2_var.get():.2f}",
+                ])
+            input_summary.extend([
                 f"   • {t['fsw']} {self.fsw_var.get():.2f}",
                 f"   • {t['tss']} {self.tss_var.get():.2f}",
                 f"   • {t['layers_label']} {self.layers_var.get()} | {t['copper_label']} {self.copper_var.get()}"
-            ]
+            ])
 
             with PdfPages(file_path) as pdf:
                 # Page 1: Summary, Input Parameters, and All Calculation Results
@@ -1133,7 +2021,7 @@ class TPS54561CalculatorApp:
                                    color="#000000", y=0.97, family="DejaVu Sans")
 
                 ax1 = fig_page2.add_subplot(311, facecolor="#FFFFFF")
-                ax1.plot(load_pct, eff_arr, color=self.blue_color, linewidth=2.0)
+                ax1.plot(load_pct, eff_arr, color="#16A34A", linewidth=2.0)
                 ax1.set_title(t["plot_eff_title"].format(ic=ic_name), fontsize=10, fontweight="bold", color="#000000")
                 ax1.set_xlabel(t["plot_xlabel"], fontsize=9, color="#000000")
                 ax1.set_ylabel(t["plot_eff_ylabel"], fontsize=9, color="#000000")
@@ -1150,7 +2038,7 @@ class TPS54561CalculatorApp:
                 ax2.grid(True, linestyle="--", alpha=0.6, color="#AAAAAA")
 
                 ax3 = fig_page2.add_subplot(313, facecolor="#FFFFFF")
-                ax3.plot(load_pct, pd_arr, color=self.blue_color, linewidth=2.0)
+                ax3.plot(load_pct, pd_arr, color="#DC2626", linewidth=2.0)
                 ax3.set_title(t["plot_pd_title"].format(ic=ic_name), fontsize=10, fontweight="bold", color="#000000")
                 ax3.set_xlabel(t["plot_xlabel"], fontsize=9, color="#000000")
                 ax3.set_ylabel(t["plot_pd_ylabel"], fontsize=9, color="#000000")
@@ -1160,15 +2048,965 @@ class TPS54561CalculatorApp:
                 fig_page2.tight_layout(rect=[0.03, 0.03, 0.97, 0.94], pad=2.0)
                 pdf.savefig(fig_page2)
 
+                # Page 3: Typical Application Schematic with Calculated Component Values
+                if self.last_schematic_data is not None:
+                    fig_page3 = Figure(figsize=(11.69, 8.27), dpi=150, facecolor="#FFFFFF")
+                    ax_sch = fig_page3.add_axes([0.02, 0.03, 0.96, 0.94])
+                    self.draw_schematic_on_axes(ax_sch, self.last_schematic_data, t)
+                    pdf.savefig(fig_page3)
+
             messagebox.showinfo(t["pdf_saved_title"], t["pdf_saved_msg"].format(file_path))
         except Exception as exc:
             messagebox.showerror(t["pdf_error_title"], t["pdf_error_msg"].format(exc))
+
+    def draw_schematic_on_axes(self, ax, data, t):
+        # Render typical application schematic diagram with calculated component values
+        ax.clear()
+        ax.set_xlim(0, 1600)
+        ax.set_ylim(0, 960)
+        ax.invert_yaxis()
+        ax.axis("off")
+        ax.set_facecolor("#FFFFFF")
+
+        ic_name = data["ic_name"]
+        ic_label_full = data["ic_label_full"]
+        ic_cfg = data["ic_cfg"]
+
+        c_wire = "#0F172A"
+        c_power = "#0055FF"
+        c_ic_fill = "#F1F5F9"
+        c_value = "#0044CC"
+        c_muted = "#475569"
+        c_fb = "#0284C7"
+
+        def wire(pts, color=c_wire, lw=2.0):
+            xs = [pt[0] for pt in pts]
+            ys = [pt[1] for pt in pts]
+            ax.plot(xs, ys, color=color, linewidth=lw, solid_capstyle="round", solid_joinstyle="round", zorder=2)
+
+        def junction(x, y, color=c_wire):
+            ax.add_patch(patches.Circle((x, y), 5.5, facecolor=color, edgecolor=color, zorder=5))
+
+        def port(x, y, color=c_power):
+            ax.add_patch(patches.Circle((x, y), 8.5, facecolor="#FFFFFF", edgecolor=color, linewidth=2.2, zorder=6))
+
+        def gnd(x, y):
+            wire([(x, y), (x, y + 14)], c_wire, 1.8)
+            wire([(x - 18, y + 14), (x + 18, y + 14)], c_wire, 1.8)
+            wire([(x - 12, y + 22), (x + 12, y + 22)], c_wire, 1.8)
+            wire([(x - 6, y + 30), (x + 6, y + 30)], c_wire, 1.8)
+
+        def cap_v(x, y_top, y_bot, side, des, val1, val2=None, y_center=None):
+            ym = y_center if y_center is not None else (y_top + y_bot) / 2.0
+            gap = 8.0
+            ph = 22.0
+            wire([(x, y_top), (x, ym - gap)], c_wire, 1.8)
+            wire([(x, ym + gap), (x, y_bot)], c_wire, 1.8)
+            wire([(x - ph, ym - gap), (x + ph, ym - gap)], c_wire, 2.4)
+            wire([(x - ph, ym + gap), (x + ph, ym + gap)], c_wire, 2.4)
+            tx = x - 28 if side == "left" else x + 28
+            ha = "right" if side == "left" else "left"
+            ax.text(tx, ym - 15, des, fontsize=8.8, fontweight="bold", color=c_wire, ha=ha, va="center", family="DejaVu Sans")
+            ax.text(tx, ym + 6, val1, fontsize=8.2, fontweight="bold", color=c_value, ha=ha, va="center", family="DejaVu Sans Mono")
+            if val2:
+                ax.text(tx, ym + 27, val2, fontsize=7.2, color=c_muted, ha=ha, va="center", family="DejaVu Sans Mono")
+
+        def cap_h(x_left, x_right, y, des, val1):
+            xm = (x_left + x_right) / 2.0
+            gap = 7.0
+            ph = 18.0
+            wire([(x_left, y), (xm - gap, y)], c_wire, 1.8)
+            wire([(xm + gap, y), (x_right, y)], c_wire, 1.8)
+            wire([(xm - gap, y - ph), (xm - gap, y + ph)], c_wire, 2.2)
+            wire([(xm + gap, y - ph), (xm + gap, y + ph)], c_wire, 2.2)
+            ax.text(xm, y - 40, des, fontsize=8.5, fontweight="bold", color=c_wire, ha="center", va="center", family="DejaVu Sans")
+            ax.text(xm, y - 22, val1, fontsize=8, fontweight="bold", color=c_value, ha="center", va="center", family="DejaVu Sans Mono")
+
+        def res_v(x, y_top, y_bot, side, des, val1, val2=None, body_h=66.0):
+            ym = (y_top + y_bot) / 2.0
+            bh = body_h
+            bw = 24.0
+            wire([(x, y_top), (x, ym - bh / 2.0)], c_wire, 1.8)
+            wire([(x, ym + bh / 2.0), (x, y_bot)], c_wire, 1.8)
+            ax.add_patch(patches.Rectangle((x - bw / 2.0, ym - bh / 2.0), bw, bh,
+                                           facecolor="#FFFFFF", edgecolor=c_wire, linewidth=1.9, zorder=3))
+            tx = x - 18 if side == "left" else x + 18
+            ha = "right" if side == "left" else "left"
+            ax.text(tx, ym - 11, des, fontsize=8.5, fontweight="bold", color=c_wire, ha=ha, va="center", family="DejaVu Sans")
+            ax.text(tx, ym + 10, val1, fontsize=8.2, fontweight="bold", color=c_value, ha=ha, va="center", family="DejaVu Sans Mono")
+            if val2:
+                ax.text(tx, ym + 29, val2, fontsize=7.2, color=c_muted, ha=ha, va="center", family="DejaVu Sans Mono")
+
+        def inductor_h(x_left, x_right, y, des, val1, val2=None):
+            coils = 4
+            rad = 16.0
+            total_w = coils * 2.0 * rad
+            xm = (x_left + x_right) / 2.0
+            sx = xm - total_w / 2.0
+            ex = xm + total_w / 2.0
+            wire([(x_left, y), (sx, y)], c_power, 2.3)
+            wire([(ex, y), (x_right, y)], c_power, 2.3)
+            for i in range(coils):
+                cx = sx + rad + i * 2.0 * rad
+                theta = np.linspace(np.pi, 0.0, 24)
+                ax.plot(cx + rad * np.cos(theta), y - rad * np.sin(theta), color=c_power, linewidth=2.3, zorder=3)
+            wire([(sx, y - rad - 8), (ex, y - rad - 8)], c_wire, 1.5)
+            wire([(sx, y - rad - 14), (ex, y - rad - 14)], c_wire, 1.5)
+            ax.text(xm, y - 62, des, fontsize=8.8, fontweight="bold", color=c_wire, ha="center", va="center", family="DejaVu Sans")
+            ax.text(xm, y - 41, val1, fontsize=8.2, fontweight="bold", color=c_value, ha="center", va="center", family="DejaVu Sans Mono")
+            if val2:
+                ax.text(xm, y + 28, val2, fontsize=7.2, color=c_muted, ha="center", va="center", family="DejaVu Sans Mono")
+
+        def schottky_up(x, y_top, y_bot, des, val1, val2=None):
+            ym = (y_top + y_bot) / 2.0
+            th = 30.0
+            tw = 19.0
+            wire([(x, y_top), (x, ym - th / 2.0)], c_wire, 1.8)
+            wire([(x, ym + th / 2.0), (x, y_bot)], c_wire, 1.8)
+            tri = patches.Polygon([(x, ym - th / 2.0), (x - tw, ym + th / 2.0), (x + tw, ym + th / 2.0)],
+                                  closed=True, facecolor="#FFFFFF", edgecolor=c_wire, linewidth=1.9, zorder=3)
+            ax.add_patch(tri)
+            ybar = ym - th / 2.0
+            wire([(x - tw, ybar + 6), (x - tw, ybar), (x + tw, ybar), (x + tw, ybar - 6)], c_wire, 1.9)
+            ax.text(x + 26, ym - 14, des, fontsize=8.5, fontweight="bold", color=c_wire, ha="left", va="center", family="DejaVu Sans")
+            ax.text(x + 26, ym + 7, val1, fontsize=7.8, fontweight="bold", color=c_value, ha="left", va="center", family="DejaVu Sans Mono")
+            if val2:
+                ax.text(x + 26, ym + 28, val2, fontsize=7.2, color=c_muted, ha="left", va="center", family="DejaVu Sans Mono")
+
+        def schottky_right(x_left, x_right, y, label_pos, des, val1):
+            xm = (x_left + x_right) / 2.0
+            tw = 30.0
+            th = 18.0
+            wire([(x_left, y), (xm - tw / 2.0, y)], c_power, 2.0)
+            wire([(xm + tw / 2.0, y), (x_right, y)], c_power, 2.0)
+            tri = patches.Polygon([(xm + tw / 2.0, y), (xm - tw / 2.0, y - th), (xm - tw / 2.0, y + th)],
+                                  closed=True, facecolor="#FFFFFF", edgecolor=c_wire, linewidth=1.9, zorder=3)
+            ax.add_patch(tri)
+            xbar = xm + tw / 2.0
+            wire([(xbar - 6, y - th), (xbar, y - th), (xbar, y + th), (xbar + 6, y + th)], c_wire, 1.9)
+            y_des = y - 48 if label_pos == "above" else y + 40
+            y_val = y - 26 if label_pos == "above" else y + 62
+            ax.text(xm, y_des, des, fontsize=8.5, fontweight="bold", color=c_wire, ha="center", va="center", family="DejaVu Sans")
+            ax.text(xm, y_val, val1, fontsize=7.5, fontweight="bold", color=c_value, ha="center", va="center", family="DejaVu Sans Mono")
+
+        def ic_box(x, y, w, h, title, sub, left_pins, right_pins, bot_pins, badges=None, badge_offset_y=106):
+            ax.add_patch(patches.Rectangle((x, y), w, h, facecolor=c_ic_fill, edgecolor=c_wire, linewidth=2.2, zorder=3))
+            ax.add_patch(patches.Rectangle((x, y), w, 52, facecolor="#0B1120", edgecolor=c_wire, linewidth=1.0, zorder=4))
+            ax.text(x + w / 2.0, y + 26, title, fontsize=9.2, fontweight="bold", color="#FFFFFF",
+                    ha="center", va="center", family="DejaVu Sans Mono", zorder=5)
+            ax.text(x + w / 2.0, y + 74, sub, fontsize=7.6, color=c_muted,
+                    ha="center", va="center", family="DejaVu Sans", zorder=5)
+            if badges:
+                pad_x = 84 if w >= 380 else 66
+                bx, bw, by = x + pad_x, w - pad_x * 2, y + badge_offset_y
+                bh = len(badges) * 30 + 20
+                ax.add_patch(patches.Rectangle((bx, by), bw, bh, facecolor="#FFFFFF", edgecolor="#94A3B8",
+                                               linewidth=1.2, linestyle="--", zorder=4))
+                for idx_b, line_b in enumerate(badges):
+                    ax.text(x + w / 2.0, by + 24 + idx_b * 30, line_b, fontsize=7.4, fontweight="bold",
+                            color=c_value, ha="center", va="center", family="DejaVu Sans Mono", zorder=5)
+            for lbl, py in left_pins:
+                ax.text(x + 10, py, lbl, fontsize=7.5, fontweight="bold", color=c_wire,
+                        ha="left", va="center", family="DejaVu Sans Mono", zorder=5)
+            for lbl, py in right_pins:
+                ax.text(x + w - 10, py, lbl, fontsize=7.5, fontweight="bold", color=c_wire,
+                        ha="right", va="center", family="DejaVu Sans Mono", zorder=5)
+            for lbl, px in bot_pins:
+                ax.text(px, y + h - 14, lbl, fontsize=7.5, fontweight="bold", color=c_wire,
+                        ha="center", va="center", family="DejaVu Sans Mono", zorder=5)
+
+        # Light drafting grid and border
+        for gx in range(40, 1600, 40):
+            ax.plot([gx, gx], [96, 858], color="#EEF2F7", linewidth=0.6, zorder=0)
+        for gy in range(120, 860, 40):
+            ax.plot([20, 1580], [gy, gy], color="#EEF2F7", linewidth=0.6, zorder=0)
+        ax.add_patch(patches.Rectangle((20, 20), 1560, 920, facecolor="none", edgecolor="#CBD5E1", linewidth=1.6, zorder=1))
+
+        # Determine topology
+        is_dual = data.get("is_dual_output", False)
+        is_isolated = data.get("is_isolated_module", False)
+        is_push_pull = data.get("is_push_pull_driver", False)
+        if ic_cfg["is_ldo"]:
+            if is_dual:
+                topo = "ldo-dual-fixed" if ic_cfg["fixed_vout"] else "ldo-dual-adj"
+            else:
+                topo = "ldo-fixed" if ic_cfg["fixed_vout"] else "ldo-adj"
+        elif is_push_pull:
+            topo = "push-pull-iso"
+        elif is_isolated:
+            topo = "isolated-fixed" if ic_cfg["fixed_vout"] else "isolated-trim"
+        elif ic_cfg["has_integrated_inductor"]:
+            topo = "sync-module"
+        else:
+            topo = "async-buck"
+
+        topo_label_map = {
+            "async-buck": t["sch_topo_async"],
+            "sync-module": t["sch_topo_module"],
+            "ldo-fixed": t["sch_topo_ldo_fixed"],
+            "ldo-adj": t["sch_topo_ldo_adj"],
+            "ldo-dual-fixed": t["sch_topo_ldo_dual_fixed"],
+            "ldo-dual-adj": t["sch_topo_ldo_dual_adj"],
+            "isolated-fixed": t["sch_topo_iso_fixed"],
+            "isolated-trim": t["sch_topo_iso_trim"],
+            "push-pull-iso": t["sch_topo_push_pull"],
+        }
+
+        # Top title banner
+        ax.add_patch(patches.Rectangle((20, 20), 1560, 72, facecolor="#0B1120", edgecolor="none", zorder=2))
+        ax.add_patch(patches.Rectangle((20, 92), 1560, 5, facecolor=c_power, edgecolor="none", zorder=2))
+        ax.text(44, 56, t["schematic_title"].format(ic=ic_label_full), fontsize=11.5, fontweight="bold",
+                color="#FFFFFF", ha="left", va="center", family="DejaVu Sans", zorder=3)
+        ax.text(1556, 56, topo_label_map[topo], fontsize=8.8, fontweight="bold",
+                color="#93C5FD", ha="right", va="center", family="DejaVu Sans Mono", zorder=3)
+
+        uv = t["sch_unit_v"]
+        umv = t["sch_unit_mv"]
+        ua = t["sch_unit_a"]
+        ukhz = t["sch_unit_khz"]
+        ums = t["sch_unit_ms"]
+        ukohm = t["sch_unit_kohm"]
+        uuh = t["sch_unit_uh"]
+        uuf = t["sch_unit_uf"]
+        unf = t["sch_unit_nf"]
+        uw = t["sch_unit_w"]
+        umm2 = t["sch_unit_mm2"]
+        ucm2 = t["sch_unit_cm2"]
+
+        y_rail = 265 if is_dual else (285 if is_push_pull else 300)
+        y_gnd = 740
+        x_vin = 76
+        x_vout = 1520
+
+        if not is_isolated:
+            port(x_vin, y_rail, c_power)
+            ax.text(x_vin - 14, y_rail - 44, "VIN", fontsize=9.5, fontweight="bold", color=c_power,
+                    ha="left", va="center", family="DejaVu Sans Mono")
+            ax.text(x_vin - 14, y_rail - 20, f"{data['vin_min']:.1f}-{data['vin_max']:.1f} {uv}",
+                    fontsize=8, color=c_wire, ha="left", va="center", family="DejaVu Sans Mono")
+
+        if topo == "async-buck":
+            ic_x, ic_y, ic_w, ic_h = 485, 185, 300, 385
+            x_cin = 188
+            y_en, y_rt, y_ss = 370, 445, 520
+            y_boot, y_sw, y_fb = 285, 350, 480
+            x_gnd_ic = ic_x + ic_w / 2.0
+
+            wire([(x_vin + 8, y_rail), (ic_x, y_rail)], c_power, 2.3)
+            junction(x_cin, y_rail, c_power)
+            cap_v(x_cin, y_rail, y_gnd, "left", "Cin", f"{data['cin_uf']:.2f} {uuf}",
+                  f">={data['cin_v_rating']}{uv} {t['sch_ceramic']}", 495)
+            gnd(x_cin, y_gnd)
+
+            x_en = 395
+            junction(x_en, y_rail, c_power)
+            wire([(x_en, y_rail), (x_en, y_en), (ic_x, y_en)], c_wire, 1.7)
+
+            x_rt = 328
+            wire([(ic_x, y_rt), (x_rt, y_rt)], c_wire, 1.8)
+            res_v(x_rt, y_rt, y_gnd, "left", "R_T", f"{data['rt_kohm']:.1f} {ukohm}", f"{data['fsw_khz']:.0f} {ukhz}")
+            gnd(x_rt, y_gnd)
+
+            x_ss = 415
+            wire([(ic_x, y_ss), (x_ss, y_ss)], c_wire, 1.8)
+            cap_v(x_ss, y_ss, y_gnd, "right", "C_SS", f"{data['css_nf']:.2f} {unf}", f"{data['tss_ms']:.1f} {ums}", 640)
+            gnd(x_ss, y_gnd)
+
+            wire([(x_gnd_ic, ic_y + ic_h), (x_gnd_ic, y_gnd)], c_wire, 1.9)
+            gnd(x_gnd_ic, y_gnd)
+
+            x_sw, x_l_r, x_cout, x_fb = 885, 1095, 1190, 1365
+            wire([(ic_x + ic_w, y_boot), (x_sw, y_boot)], c_wire, 1.7)
+            cap_h(ic_x + ic_w + 10, x_sw - 10, y_boot, "C_BOOT", "0.1 uF")
+            wire([(x_sw, y_boot), (x_sw, y_sw)], c_wire, 1.7)
+
+            wire([(ic_x + ic_w, y_sw), (x_sw, y_sw)], c_power, 2.3)
+            junction(x_sw, y_sw, c_power)
+            schottky_up(x_sw, y_sw, y_gnd, "D1",
+                        f">={data['v_diode_rev']:.0f}{uv}, >={data['i_diode_max']:.1f}{ua}",
+                        f"Vf={data['v_fd']:.2f}{uv}")
+            gnd(x_sw, y_gnd)
+
+            inductor_h(x_sw, x_l_r, y_sw, "L1", f"{data['l_min_uh']:.2f} {uuh}", f"Isat>={data['i_sat_rec']:.2f} {ua}")
+            wire([(x_l_r, y_sw), (x_vout - 8, y_sw)], c_power, 2.3)
+
+            junction(x_cout, y_sw, c_power)
+            cap_v(x_cout, y_sw, y_gnd, "left", "Cout", f"{data['cout_min_uf']:.2f} {uuf}",
+                  f">={data['cout_v_rating']}{uv} {t['sch_ceramic']}", 465)
+            gnd(x_cout, y_gnd)
+
+            y_fb_node = 535
+            junction(x_fb, y_sw, c_power)
+            res_v(x_fb, y_sw, y_fb_node, "right", "R_HS", f"{data['r_hs']:.2f} {ukohm}", "1%")
+            junction(x_fb, y_fb_node, c_wire)
+            res_v(x_fb, y_fb_node, y_gnd, "right", "R_LS", f"{data['r_ls']:.2f} {ukohm}", "1%")
+            gnd(x_fb, y_gnd)
+
+            wire([(x_fb, y_fb_node), (1300, y_fb_node), (1300, 672), (830, 672), (830, y_fb), (ic_x + ic_w, y_fb)], c_fb, 1.8)
+
+            ic_box(ic_x, ic_y, ic_w, ic_h, ic_name, "DC-DC Buck",
+                   [("VIN", y_rail), ("EN", y_en), ("RT/CLK", y_rt), ("SS/TR", y_ss)],
+                   [("BOOT", y_boot), ("SW", y_sw), ("FB", y_fb)],
+                   [("GND / EPAD", x_gnd_ic)],
+                   [f"Vref = {ic_cfg['vref']:.2f} {uv}", f"fsw = {data['fsw_khz']:.0f} {ukhz}"])
+
+            port(x_vout, y_sw, c_power)
+            ax.text(x_vout + 10, y_sw - 44, "VOUT", fontsize=9.5, fontweight="bold", color=c_power,
+                    ha="right", va="center", family="DejaVu Sans Mono")
+            ax.text(x_vout + 10, y_sw - 20, f"{data['vout']:.2f} {uv} / {data['iout_max']:.2f} {ua}",
+                    fontsize=8, color=c_wire, ha="right", va="center", family="DejaVu Sans Mono")
+
+        elif topo == "sync-module":
+            ic_x, ic_y, ic_w, ic_h = 460, 190, 400, 380
+            x_cin = 225
+            y_en, y_vout_pin, y_fb_pin = 400, 300, 465
+            x_gnd_ic = ic_x + ic_w / 2.0
+
+            wire([(x_vin + 8, y_rail), (ic_x, y_rail)], c_power, 2.3)
+            junction(x_cin, y_rail, c_power)
+            cap_v(x_cin, y_rail, y_gnd, "left", "Cin", f"{data['cin_uf']:.2f} {uuf}",
+                  f">={data['cin_v_rating']}{uv} {t['sch_ceramic']}", 500)
+            gnd(x_cin, y_gnd)
+
+            x_en = 370
+            junction(x_en, y_rail, c_power)
+            wire([(x_en, y_rail), (x_en, y_en), (ic_x, y_en)], c_wire, 1.7)
+
+            wire([(x_gnd_ic, ic_y + ic_h), (x_gnd_ic, y_gnd)], c_wire, 1.9)
+            gnd(x_gnd_ic, y_gnd)
+
+            x_cout, x_fb, y_fb_node = 1075, 1320, 520
+            wire([(ic_x + ic_w, y_vout_pin), (x_vout - 8, y_vout_pin)], c_power, 2.3)
+            junction(x_cout, y_vout_pin, c_power)
+            cap_v(x_cout, y_vout_pin, y_gnd, "left", "Cout", f"{data['cout_min_uf']:.2f} {uuf}",
+                  f">={data['cout_v_rating']}{uv} {t['sch_ceramic']}", 460)
+            gnd(x_cout, y_gnd)
+
+            junction(x_fb, y_vout_pin, c_power)
+            res_v(x_fb, y_vout_pin, y_fb_node, "right", "R_HS", f"{data['r_hs']:.2f} {ukohm}", "1%")
+            junction(x_fb, y_fb_node, c_wire)
+            res_v(x_fb, y_fb_node, y_gnd, "right", "R_LS", f"{data['r_ls']:.2f} {ukohm}", "1%")
+            gnd(x_fb, y_gnd)
+
+            if ic_cfg["cff_vout_thresh"] > 0.0 and data["vout"] < ic_cfg["cff_vout_thresh"]:
+                x_cff = x_fb - 95
+                wire([(x_fb, y_vout_pin + 28), (x_cff, y_vout_pin + 28)], c_wire, 1.6)
+                wire([(x_fb, y_fb_node - 28), (x_cff, y_fb_node - 28)], c_wire, 1.6)
+                junction(x_fb, y_vout_pin + 28, c_wire)
+                junction(x_fb, y_fb_node - 28, c_wire)
+                cap_v(x_cff, y_vout_pin + 28, y_fb_node - 28, "left", "C_FF", "22 pF")
+
+            wire([(x_fb, y_fb_node), (1245, y_fb_node), (1245, 660), (920, 660), (920, y_fb_pin), (ic_x + ic_w, y_fb_pin)], c_fb, 1.8)
+
+            ic_box(ic_x, ic_y, ic_w, ic_h, ic_name, "DC-DC Power Module",
+                   [("VIN", y_rail), ("EN", y_en)],
+                   [("VOUT", y_vout_pin), ("FB", y_fb_pin)],
+                   [("GND / EPAD", x_gnd_ic)],
+                   [f"{t['sch_int_l']}: {data['l_min_uh']:.1f} {uuh}",
+                    f"{t['sch_sync_fet']} | {data['fsw_khz']:.0f} {ukhz}",
+                    f"{t['sch_int_ss']} ~{data['tss_ms']:.1f} {ums}"])
+
+            port(x_vout, y_vout_pin, c_power)
+            ax.text(x_vout + 10, y_vout_pin - 44, "VOUT", fontsize=9.5, fontweight="bold", color=c_power,
+                    ha="right", va="center", family="DejaVu Sans Mono")
+            ax.text(x_vout + 10, y_vout_pin - 20, f"{data['vout']:.2f} {uv} / {data['iout_max']:.2f} {ua}",
+                    fontsize=8, color=c_wire, ha="right", va="center", family="DejaVu Sans Mono")
+
+        elif topo in ("ldo-fixed", "ldo-adj"):
+            is_fixed = (topo == "ldo-fixed")
+            has_aux_caps = bool(ic_cfg.get("ldo_aux_bypass_caps"))
+            has_pg_pin = bool(ic_cfg.get("ldo_pg_pin"))
+            is_en_floating = bool(ic_cfg.get("ldo_en_floating"))
+            has_no_sense = bool(ic_cfg.get("ldo_no_sense"))
+            has_no_epad = bool(ic_cfg.get("ldo_no_epad"))
+
+            ic_x, ic_y, ic_w, ic_h = 470, 190, 400, 380
+            x_cin = 195 if has_aux_caps else (205 if is_en_floating else 225)
+            y_en = 385 if has_aux_caps else 395
+            y_ss = 505
+            y_vout_pin = 300
+            y_sense = 395 if has_aux_caps else 460
+            x_gnd_ic = ic_x + ic_w / 2.0
+
+            wire([(x_vin + 8, y_rail), (ic_x, y_rail)], c_power, 2.3)
+            junction(x_cin, y_rail, c_power)
+            cap_v(x_cin, y_rail, y_gnd, "left", "Cin", f"{data['cin_uf']:.2f} {uuf}",
+                  f">={data['cin_v_rating']}{uv} {t['sch_ceramic']}", 500)
+            gnd(x_cin, y_gnd)
+
+            x_en = 370
+            if is_en_floating:
+                x_en_stub = 385
+                wire([(ic_x, y_en), (x_en_stub, y_en)], c_wire, 1.7)
+                port(x_en_stub, y_en, c_wire)
+                ax.text(x_en_stub - 14, y_en - 10, "Open=ON", fontsize=7.6, fontweight="bold",
+                        color=c_muted, ha="right", va="center", family="DejaVu Sans Mono")
+                ax.text(x_en_stub - 14, y_en + 12, "(<=6.5V)", fontsize=7.2,
+                        color=c_muted, ha="right", va="center", family="DejaVu Sans Mono")
+            else:
+                junction(x_en, y_rail, c_power)
+                wire([(x_en, y_rail), (x_en, y_en), (ic_x, y_en)], c_wire, 1.7)
+
+            left_pins = [("VIN", y_rail), ("EN", y_en)]
+            if has_aux_caps:
+                left_pins.append(("BYP", y_ss))
+                wire([(ic_x, y_ss), (x_en, y_ss)], c_wire, 1.8)
+                cap_v(x_en, y_ss, y_gnd, "right", "C_BYP", f"1.00 {uuf}", t["sch_ceramic"], 640)
+                gnd(x_en, y_gnd)
+            elif not ic_cfg["internal_ss"]:
+                left_pins.append(("SS", y_ss))
+                wire([(ic_x, y_ss), (x_en, y_ss)], c_wire, 1.8)
+                cap_v(x_en, y_ss, y_gnd, "right", "C_SS", f"{data['css_nf']:.2f} {unf}", f"{data['tss_ms']:.1f} {ums}", 635)
+                gnd(x_en, y_gnd)
+
+            wire([(x_gnd_ic, ic_y + ic_h), (x_gnd_ic, y_gnd)], c_wire, 1.9)
+            gnd(x_gnd_ic, y_gnd)
+
+            x_cout = 1335 if has_aux_caps else (1185 if has_pg_pin else (1155 if is_fixed else 1085))
+            wire([(ic_x + ic_w, y_vout_pin), (x_vout - 8, y_vout_pin)], c_power, 2.3)
+            junction(x_cout, y_vout_pin, c_power)
+            cap_v(x_cout, y_vout_pin, y_gnd, "right" if is_fixed else "left", "Cout",
+                  f"{data['cout_min_uf']:.2f} {uuf}", f">={data['cout_v_rating']}{uv} {t['sch_ceramic']}",
+                  470 if has_aux_caps else (500 if is_fixed else 460))
+            gnd(x_cout, y_gnd)
+
+            right_pins = [("VOUT", y_vout_pin)]
+            if is_fixed:
+                if not has_no_sense:
+                    x_sense = 950 if has_aux_caps else 980
+                    junction(x_sense, y_vout_pin, c_power)
+                    wire([(x_sense, y_vout_pin), (x_sense, y_sense), (ic_x + ic_w, y_sense)], c_fb, 1.8)
+                    sense_label = "VOUT_S" if has_aux_caps else ("SNS" if has_pg_pin else "SENSE")
+                    right_pins.append((sense_label, y_sense))
+                if has_aux_caps:
+                    y_vreg, y_ref = 470, 535
+                    x_vreg, x_ref = 950, 1110
+                    wire([(ic_x + ic_w, y_vreg), (x_vreg, y_vreg)], c_wire, 1.8)
+                    cap_v(x_vreg, y_vreg, y_gnd, "left", "C_REG", f"10.00 {uuf}", t["sch_ceramic"], 640)
+                    gnd(x_vreg, y_gnd)
+                    wire([(ic_x + ic_w, y_ref), (x_ref, y_ref)], c_wire, 1.8)
+                    cap_v(x_ref, y_ref, y_gnd, "right", "C_REF", f"1.00 {uuf}", t["sch_ceramic"], 640)
+                    gnd(x_ref, y_gnd)
+                    right_pins.append(("VREG", y_vreg))
+                    right_pins.append(("REF", y_ref))
+                if has_pg_pin:
+                    y_pg = 525
+                    x_pg_stub = 965
+                    wire([(ic_x + ic_w, y_pg), (x_pg_stub, y_pg)], c_wire, 1.7)
+                    port(x_pg_stub, y_pg, c_wire)
+                    ax.text(x_pg_stub + 14, y_pg, "PG (Open-Drain)", fontsize=7.4, fontweight="bold",
+                            color=c_muted, ha="left", va="center", family="DejaVu Sans Mono")
+                    right_pins.append(("PG", y_pg))
+            else:
+                x_fb, y_fb_node = 1320, 520
+                junction(x_fb, y_vout_pin, c_power)
+                res_v(x_fb, y_vout_pin, y_fb_node, "right", "R_HS", f"{data['r_hs']:.2f} {ukohm}", "1%")
+                junction(x_fb, y_fb_node, c_wire)
+                res_v(x_fb, y_fb_node, y_gnd, "right", "R_LS", f"{data['r_ls']:.2f} {ukohm}", "1%")
+                gnd(x_fb, y_gnd)
+                wire([(x_fb, y_fb_node), (1245, y_fb_node), (1245, 660), (930, 660), (930, y_sense), (ic_x + ic_w, y_sense)], c_fb, 1.8)
+                right_pins.append(("ADJ", y_sense))
+
+            badges = [
+                f"{t['sch_fixed_vout']}: {data['vout']:.2f} {uv}" if is_fixed else f"Vref = {ic_cfg['vref']:.2f} {uv}",
+                f"Vdo = {ic_cfg['v_dropout'] * 1000.0:.0f} {umv}",
+                f"{t['sch_int_ss']} ~{data['tss_ms']:.1f} {ums}" if ic_cfg["internal_ss"] else f"C_SS = {data['css_nf']:.2f} {unf}",
+            ]
+            ic_box(ic_x, ic_y, ic_w, ic_h, ic_name, "Linear LDO",
+                   left_pins,
+                   right_pins,
+                   [("GND" if has_no_epad else "GND / EPAD", x_gnd_ic)],
+                   badges)
+
+            port(x_vout, y_vout_pin, c_power)
+            ax.text(x_vout + 10, y_vout_pin - 44, "VOUT", fontsize=9.5, fontweight="bold", color=c_power,
+                    ha="right", va="center", family="DejaVu Sans Mono")
+            ax.text(x_vout + 10, y_vout_pin - 20, f"{data['vout']:.2f} {uv} / {data['iout_max']:.2f} {ua}",
+                    fontsize=8, color=c_wire, ha="right", va="center", family="DejaVu Sans Mono")
+
+        elif topo in ("ldo-dual-fixed", "ldo-dual-adj"):
+            # Dual-Output Linear LDO (both CH1 and CH2 circuits)
+            is_fixed = (topo == "ldo-dual-fixed")
+            is_dual_no_enable = bool(ic_cfg.get("dual_no_enable"))
+            ic_x, ic_y, ic_w, ic_h = 420, 145, 380, 560
+            x_cin, y_cin_gnd = 195, 465
+            x_gnd_ic = ic_x + ic_w / 2.0
+
+            wire([(x_vin + 8, y_rail), (ic_x, y_rail)], c_power, 2.3)
+            junction(x_cin, y_rail, c_power)
+            cap_v(x_cin, y_rail, y_cin_gnd, "left", "Cin", f"{data['cin_uf']:.2f} {uuf}",
+                  f">={data['cin_v_rating']}{uv} {t['sch_ceramic']}", 365)
+            gnd(x_cin, y_cin_gnd)
+
+            if is_dual_no_enable:
+                y_vin2 = 430
+                x_vin2 = 335
+                junction(x_vin2, y_rail, c_power)
+                wire([(x_vin2, y_rail), (x_vin2, y_vin2), (ic_x, y_vin2)], c_power, 2.1)
+                left_pins = [("VIN1", y_rail), ("VIN2", y_vin2)]
+            elif is_fixed:
+                y_inh1, y_inh2, x_en = 430, 530, 320
+                junction(x_en, y_rail, c_power)
+                wire([(x_en, y_rail), (x_en, y_inh2), (ic_x, y_inh2)], c_wire, 1.7)
+                junction(x_en, y_inh1, c_wire)
+                wire([(x_en, y_inh1), (ic_x, y_inh1)], c_wire, 1.7)
+                left_pins = [("VIN", y_rail), ("INH1", y_inh1), ("INH2", y_inh2)]
+            else:
+                y_in2, y_shdn1, y_shdn2 = 355, 540, 630
+                x_in2, x_en = 350, 290
+                junction(x_in2, y_rail, c_power)
+                wire([(x_in2, y_rail), (x_in2, y_in2), (ic_x, y_in2)], c_power, 2.1)
+                junction(x_en, y_rail, c_power)
+                wire([(x_en, y_rail), (x_en, y_shdn2), (ic_x, y_shdn2)], c_wire, 1.7)
+                junction(x_en, y_shdn1, c_wire)
+                wire([(x_en, y_shdn1), (ic_x, y_shdn1)], c_wire, 1.7)
+                left_pins = [("IN1", y_rail), ("IN2", y_in2), ("SHDN1", y_shdn1), ("SHDN2", y_shdn2)]
+
+            wire([(x_gnd_ic, ic_y + ic_h), (x_gnd_ic, 765)], c_wire, 1.9)
+            gnd(x_gnd_ic, 765)
+
+            def draw_vout_lbl(y_pos, name, v_val, i_val):
+                port(x_vout, y_pos, c_power)
+                ax.text(x_vout + 10, y_pos - 40, name, fontsize=9.2, fontweight="bold", color=c_power,
+                        ha="right", va="center", family="DejaVu Sans Mono")
+                ax.text(x_vout + 10, y_pos - 16, f"{v_val:.2f} {uv} / {i_val:.2f} {ua}",
+                        fontsize=7.8, color=c_wire, ha="right", va="center", family="DejaVu Sans Mono")
+
+            if is_fixed:
+                y_out1, y_sense1, y_gnd1 = 265, 365, 445
+                y_out2, y_sense2, y_gnd2 = 545, 645, 745
+                x_sense, x_cout = 925, 1135
+
+                wire([(ic_x + ic_w, y_out1), (x_vout - 8, y_out1)], c_power, 2.3)
+                if not is_dual_no_enable:
+                    junction(x_sense, y_out1, c_power)
+                    wire([(x_sense, y_out1), (x_sense, y_sense1), (ic_x + ic_w, y_sense1)], c_fb, 1.8)
+                junction(x_cout, y_out1, c_power)
+                cap_v(x_cout, y_out1, y_gnd1, "right", "Cout1", f"{data['cout_min_uf']:.2f} {uuf}",
+                      f">={data['cout_v_rating']}{uv} {t['sch_ceramic']}", 355)
+                gnd(x_cout, y_gnd1)
+                draw_vout_lbl(y_out1, "VOUT1", data["vout"], data["iout_max"])
+
+                wire([(ic_x + ic_w, y_out2), (x_vout - 8, y_out2)], c_power, 2.3)
+                if not is_dual_no_enable:
+                    junction(x_sense, y_out2, c_power)
+                    wire([(x_sense, y_out2), (x_sense, y_sense2), (ic_x + ic_w, y_sense2)], c_fb, 1.8)
+                junction(x_cout, y_out2, c_power)
+                cap_v(x_cout, y_out2, y_gnd2, "right", "Cout2", f"{data['cout2_min_uf']:.2f} {uuf}",
+                      f">={data['cout2_v_rating']}{uv} {t['sch_ceramic']}", 645)
+                gnd(x_cout, y_gnd2)
+                draw_vout_lbl(y_out2, "VOUT2", data["vout2"], data["iout2_max"])
+
+                if is_dual_no_enable:
+                    right_pins = [("VOUT1", y_out1), ("VOUT2", y_out2)]
+                else:
+                    right_pins = [("OUT1", y_out1), ("SENSE1", y_sense1), ("OUT2", y_out2), ("SENSE2", y_sense2)]
+            else:
+                x_cout, x_fb = 1045, 1290
+                y_out1, y_adj1, y_fb_node1, y_gnd1 = 245, 365, 340, 435
+                y_out2, y_adj2, y_fb_node2, y_gnd2 = 540, 655, 635, 735
+
+                wire([(ic_x + ic_w, y_out1), (x_vout - 8, y_out1)], c_power, 2.3)
+                junction(x_cout, y_out1, c_power)
+                cap_v(x_cout, y_out1, y_gnd1, "left", "Cout1", f"{data['cout_min_uf']:.2f} {uuf}",
+                      f">={data['cout_v_rating']}{uv} {t['sch_ceramic']}", 325)
+                gnd(x_cout, y_gnd1)
+
+                junction(x_fb, y_out1, c_power)
+                res_v(x_fb, y_out1, y_fb_node1, "right", "R_HS1", f"{data['r_hs']:.2f} {ukohm}", "1%", 48.0)
+                junction(x_fb, y_fb_node1, c_wire)
+                res_v(x_fb, y_fb_node1, y_gnd1, "right", "R_LS1", f"{data['r_ls']:.2f} {ukohm}", "1%", 48.0)
+                gnd(x_fb, y_gnd1)
+                wire([(x_fb, y_fb_node1), (1210, y_fb_node1), (1210, 412), (870, 412), (870, y_adj1), (ic_x + ic_w, y_adj1)], c_fb, 1.8)
+                draw_vout_lbl(y_out1, "VOUT1", data["vout"], data["iout_max"])
+
+                wire([(ic_x + ic_w, y_out2), (x_vout - 8, y_out2)], c_power, 2.3)
+                junction(x_cout, y_out2, c_power)
+                cap_v(x_cout, y_out2, y_gnd2, "left", "Cout2", f"{data['cout2_min_uf']:.2f} {uuf}",
+                      f">={data['cout2_v_rating']}{uv} {t['sch_ceramic']}", 618)
+                gnd(x_cout, y_gnd2)
+
+                junction(x_fb, y_out2, c_power)
+                res_v(x_fb, y_out2, y_fb_node2, "right", "R_HS2", f"{data['r_hs2']:.2f} {ukohm}", "1%", 48.0)
+                junction(x_fb, y_fb_node2, c_wire)
+                res_v(x_fb, y_fb_node2, y_gnd2, "right", "R_LS2", f"{data['r_ls2']:.2f} {ukohm}", "1%", 48.0)
+                gnd(x_fb, y_gnd2)
+                wire([(x_fb, y_fb_node2), (1210, y_fb_node2), (1210, 712), (870, 712), (870, y_adj2), (ic_x + ic_w, y_adj2)], c_fb, 1.8)
+                draw_vout_lbl(y_out2, "VOUT2", data["vout2"], data["iout2_max"])
+
+                right_pins = [("OUT1", y_out1), ("ADJ1", y_adj1), ("OUT2", y_out2), ("ADJ2", y_adj2)]
+
+            dual_badges = (
+                [
+                    f"CH1: {data['vout']:.2f} {uv}",
+                    f"CH2: {data['vout2']:.2f} {uv}",
+                    f"Vdo = {ic_cfg['v_dropout'] * 1000.0:.0f} {umv}",
+                    f"{t['sch_int_ss']} ~{data['tss_ms']:.1f} {ums}",
+                ]
+                if is_fixed
+                else [
+                    f"Vref = {ic_cfg['vref']:.2f} {uv}",
+                    f"CH1: {data['vout']:.2f} {uv}",
+                    f"CH2: {data['vout2']:.2f} {uv}",
+                    f"Vdo = {ic_cfg['v_dropout'] * 1000.0:.0f} {umv}",
+                ]
+            )
+            ic_box(ic_x, ic_y, ic_w, ic_h, ic_name, "Dual Linear LDO",
+                   left_pins, right_pins,
+                   [("GND1 / GND2" if is_dual_no_enable else "GND / EPAD", x_gnd_ic)],
+                   dual_badges, 190)
+
+        elif topo in ("isolated-fixed", "isolated-trim"):
+            # Galvanically isolated DC-DC converter module schematic
+            is_trim = (topo == "isolated-trim")
+            ic_x, ic_y, ic_w, ic_h = 500, 185, 460, 470
+            y_pos, y_ctrl, y_neg = 290, 440, 590
+            x_cin = 270
+            x_iso = ic_x + ic_w / 2.0
+            pins = ic_cfg.get("iso_pins", {"vin_pos": "+VIN", "vin_neg": "-VIN", "ctrl": "CTRL", "vout_pos": "+VOUT", "vout_neg": "-VOUT"})
+            iso_vdc = ic_cfg.get("isolation_vdc", 1500)
+
+            # Primary +VIN / -VIN ports and rails
+            port(x_vin, y_pos, c_power)
+            ax.text(x_vin - 14, y_pos - 42, pins["vin_pos"], fontsize=9.5, fontweight="bold", color=c_power,
+                    ha="left", va="center", family="DejaVu Sans Mono")
+            ax.text(x_vin - 14, y_pos - 18, f"{data['vin_min']:.1f}-{data['vin_max']:.1f} {uv}",
+                    fontsize=8, color=c_wire, ha="left", va="center", family="DejaVu Sans Mono")
+            wire([(x_vin + 8, y_pos), (ic_x, y_pos)], c_power, 2.3)
+
+            port(x_vin, y_neg, c_wire)
+            ax.text(x_vin - 14, y_neg + 26, f"{pins['vin_neg']} (PRI RTN)", fontsize=8.5, fontweight="bold", color=c_wire,
+                    ha="left", va="center", family="DejaVu Sans Mono")
+            wire([(x_vin + 8, y_neg), (ic_x, y_neg)], c_wire, 2.1)
+
+            # Input capacitor across +VIN and -VIN
+            junction(x_cin, y_pos, c_power)
+            junction(x_cin, y_neg, c_wire)
+            cap_v(x_cin, y_pos, y_neg, "left", "Cin", f"{data['cin_uf']:.2f} {uuf}",
+                  f">={data['cin_v_rating']}{uv} {t['sch_ceramic']}", 440)
+
+            # CTRL / ON-OFF pin
+            x_ctrl = 395
+            wire([(ic_x, y_ctrl), (x_ctrl, y_ctrl)], c_wire, 1.7)
+            port(x_ctrl, y_ctrl, c_muted)
+            ctrl_note = "Low=ON" if ic_cfg.get("iso_ctrl_active_low", False) else "Open=ON"
+            ax.text(x_ctrl - 14, y_ctrl, ctrl_note, fontsize=7.6, color=c_muted,
+                    ha="right", va="center", family="DejaVu Sans Mono")
+
+            # Secondary +VOUT / -VOUT rails and ports
+            wire([(ic_x + ic_w, y_pos), (x_vout - 8, y_pos)], c_power, 2.3)
+            wire([(ic_x + ic_w, y_neg), (x_vout - 8, y_neg)], c_wire, 2.1)
+
+            port(x_vout, y_pos, c_power)
+            ax.text(x_vout + 10, y_pos - 42, pins["vout_pos"], fontsize=9.5, fontweight="bold", color=c_power,
+                    ha="right", va="center", family="DejaVu Sans Mono")
+            ax.text(x_vout + 10, y_pos - 18, f"{data['vout']:.2f} {uv} / {data['iout_max']:.2f} {ua}",
+                    fontsize=8, color=c_wire, ha="right", va="center", family="DejaVu Sans Mono")
+
+            port(x_vout, y_neg, c_wire)
+            ax.text(x_vout + 10, y_neg + 26, f"{pins['vout_neg']} (ISO RTN)", fontsize=8.5, fontweight="bold", color=c_wire,
+                    ha="right", va="center", family="DejaVu Sans Mono")
+
+            # Output capacitor across +VOUT and -VOUT
+            x_cout = 1320 if is_trim else 1230
+            junction(x_cout, y_pos, c_power)
+            junction(x_cout, y_neg, c_wire)
+            cap_v(x_cout, y_pos, y_neg, "right", "Cout", f"{data['cout_min_uf']:.2f} {uuf}",
+                  f">={data['cout_v_rating']}{uv} {t['sch_ceramic']}", 440)
+
+            # TRIM / OS network (isolated-trim only)
+            is_frontgrade = ic_cfg.get("trim_mode") == "frontgrade"
+            right_pins = [(pins["vout_pos"], y_pos), (pins["vout_neg"], y_neg)]
+            if is_trim:
+                right_pins = [(pins["vout_pos"], y_pos), ("OS" if is_frontgrade else "TRIM", y_ctrl), (pins["vout_neg"], y_neg)]
+                trim_dir = data.get("trim_direction", "none")
+                trim_r = data.get("trim_resistor_kohm", 0.0)
+                x_trim = 1105
+                if trim_dir == "up":
+                    wire([(ic_x + ic_w, y_ctrl), (x_trim, y_ctrl)], c_fb, 1.8)
+                    junction(x_trim, y_neg, c_wire)
+                    res_v(x_trim, y_ctrl, y_neg, "right", "R_up", f"{trim_r:.2f} {ukohm}", "1%", 62.0)
+                elif trim_dir == "down":
+                    wire([(ic_x + ic_w, y_ctrl), (x_trim, y_ctrl)], c_fb, 1.8)
+                    if is_frontgrade:
+                        junction(x_trim, y_neg, c_wire)
+                        res_v(x_trim, y_ctrl, y_neg, "right", "R_os", f"{trim_r:.2f} {ukohm}", "0.1%", 62.0)
+                    else:
+                        junction(x_trim, y_pos, c_power)
+                        res_v(x_trim, y_pos, y_ctrl, "right", "R_down", f"{trim_r:.2f} {ukohm}", "1%", 62.0)
+                    if data.get("needs_snubber", False):
+                        ax.text(x_trim + 25, y_ctrl + 38, "+ R_SNUB 820 Ohm\n+ C_SNUB 220 pF -> -Vout",
+                                fontsize=7.2, fontweight="bold", color=c_muted, ha="center", va="center", family="DejaVu Sans Mono")
+                else:
+                    wire([(ic_x + ic_w, y_ctrl), (1055, y_ctrl)], c_fb, 1.8)
+                    port(1055, y_ctrl, c_fb)
+                    ax.text(1072, y_ctrl, t["sch_trim_open"], fontsize=7.8, fontweight="bold", color=c_fb,
+                            ha="left", va="center", family="DejaVu Sans Mono")
+
+            # Optional external soft-start capacitor on secondary side (51028500-S)
+            bot_pins = []
+            if not ic_cfg["internal_ss"]:
+                x_ss_pin, y_ss_bus, x_ss_ret = 855, 735, 1045
+                bot_pins.append(("SS", x_ss_pin))
+                wire([(x_ss_pin, ic_y + ic_h), (x_ss_pin, y_ss_bus), (875, y_ss_bus)], c_wire, 1.7)
+                cap_h(875, 995, y_ss_bus, "C_SS", f"{data['css_nf']:.1f} {unf}")
+                wire([(995, y_ss_bus), (x_ss_ret, y_ss_bus), (x_ss_ret, y_neg)], c_wire, 1.7)
+                junction(x_ss_ret, y_neg, c_wire)
+
+            # Optional EMI common-mode Y-cap bridging primary -VIN and secondary -VOUT (MGDS-10-J-C)
+            y_cap_nf = ic_cfg.get("y_cap_nf", 0.0)
+            if y_cap_nf > 0.0:
+                y_ycap = 735
+                x_y_l, x_y_r = 415, 1045
+                junction(x_y_l, y_neg, c_wire)
+                junction(x_y_r, y_neg, c_wire)
+                wire([(x_y_l, y_neg), (x_y_l, y_ycap), (x_iso - 60, y_ycap)], c_wire, 1.7)
+                cap_h(x_iso - 60, x_iso + 60, y_ycap, "C_c (Y-Cap)", f"{y_cap_nf:.0f} {unf} / {iso_vdc} VDC")
+                wire([(x_iso + 60, y_ycap), (x_y_r, y_ycap), (x_y_r, y_neg)], c_wire, 1.7)
+
+            # Isolated DC-DC module box + vertical galvanic isolation barrier
+            iso_badges = [
+                f"ISO: {iso_vdc} VDC",
+                f"fsw = {data['fsw_khz']:.0f} {ukhz}",
+                (f"{'OS' if is_frontgrade else 'TRIM'}: {ic_cfg['vout_min_lim']:.1f}-{ic_cfg['vout_max_lim']:.1f} {uv}"
+                 if is_trim else f"{t['sch_fixed_vout']}: {data['vout']:.2f} {uv}"),
+                (f"{t['sch_int_ss']} ~{data['tss_ms']:.0f} {ums}"
+                 if ic_cfg["internal_ss"] else f"C_SS = {data['css_nf']:.1f} {unf}"),
+            ]
+            ic_box(ic_x, ic_y, ic_w, ic_h, ic_name, "Isolated DC-DC Module",
+                   [(pins["vin_pos"], y_pos), (pins["ctrl"], y_ctrl), (pins["vin_neg"], y_neg)],
+                   right_pins, bot_pins, iso_badges, 170)
+            ax.plot([x_iso, x_iso], [ic_y + 92, ic_y + 162], color="#DC2626", linewidth=2.0, linestyle="--", zorder=5)
+            ax.plot([x_iso, x_iso], [ic_y + 322, ic_y + ic_h - 14], color="#DC2626", linewidth=2.0, linestyle="--", zorder=5)
+            ax.text(x_iso, ic_y + 126, t["sch_iso_barrier"], fontsize=7.2, fontweight="bold", color="#DC2626",
+                    ha="center", va="center", family="DejaVu Sans Mono",
+                    bbox=dict(boxstyle="round,pad=0.2", facecolor="#FEF2F2", edgecolor="#FCA5A5", linewidth=0.9), zorder=6)
+
+        elif topo == "push-pull-iso":
+            # Isolated push-pull transformer driver schematic (SN6507DGQR)
+            ic_x, ic_y, ic_w, ic_h = 455, 185, 270, 395
+            x_cin, y_cin_gnd = 185, 465
+            y_en, y_dc, y_clk, y_ss = 335, 385, 460, 530
+            y_sw1, y_sw2, y_ct = 305, 525, 415
+            x_gnd_ic = 650
+
+            # Input power rail and Cin
+            wire([(x_vin + 8, y_rail), (ic_x, y_rail)], c_power, 2.3)
+            junction(x_cin, y_rail, c_power)
+            cap_v(x_cin, y_rail, y_cin_gnd, "left", "Cin", f"{data['cin_uf']:.1f} {uuf}",
+                  f">={data['cin_v_rating']}{uv} {t['sch_ceramic']}", 375)
+            gnd(x_cin, y_cin_gnd)
+
+            # Tap for EN and transformer primary center-tap
+            x_tap, x_pri, x_sec, x_iso = 415, 875, 970, 923
+            junction(x_tap, y_rail, c_power)
+            wire([(x_tap, y_rail), (x_tap, y_en), (ic_x, y_en)], c_wire, 1.7)
+            wire([(x_tap, y_rail), (x_tap, 145), (800, 145), (800, y_ct), (x_pri, y_ct)], c_power, 2.2)
+
+            # DC pin resistor / open stub
+            x_dc_port = 375
+            wire([(ic_x, y_dc), (x_dc_port, y_dc)], c_wire, 1.6)
+            port(x_dc_port, y_dc, c_muted)
+            r_dc_val = data.get("r_dc_kohm", 0.0)
+            ax.text(x_dc_port - 15, y_dc - 8, "R_DC -> GND" if r_dc_val > 0.0 else "DC Pin",
+                    fontsize=7.3, fontweight="bold", color=c_wire, ha="right", va="center", family="DejaVu Sans")
+            ax.text(x_dc_port - 15, y_dc + 12,
+                    f"{r_dc_val:.1f} {ukohm}" if r_dc_val > 0.0 else "Open (48%)",
+                    fontsize=7.3, fontweight="bold", color=c_value if r_dc_val > 0.0 else c_muted,
+                    ha="right", va="center", family="DejaVu Sans Mono")
+
+            # CLK resistor R_CLK to GND
+            x_clk = 215
+            wire([(ic_x, y_clk), (x_clk, y_clk)], c_wire, 1.7)
+            res_v(x_clk, y_clk, y_gnd, "left", "R_CLK", f"{data['rt_kohm']:.2f} {ukohm}", f"{data['fsw_khz']:.0f} {ukhz}")
+            gnd(x_clk, y_gnd)
+
+            # SS/ILIM parallel R_ILIM and C_SS to GND
+            x_ilim, x_css = 355, 435
+            wire([(ic_x, y_ss), (x_ilim, y_ss)], c_wire, 1.7)
+            junction(x_css, y_ss, c_wire)
+            res_v(x_ilim, y_ss, y_gnd, "left", "R_ILIM", f"{data.get('r_ilim_kohm', 49.0):.1f} {ukohm}", "1%", 58.0)
+            gnd(x_ilim, y_gnd)
+            cap_v(x_css, y_ss, y_gnd, "right", "C_SS", f"{data['css_nf']:.0f} {unf}", f"{data['tss_ms']:.1f} {ums}", 655)
+            gnd(x_css, y_gnd)
+
+            # IC GND
+            wire([(x_gnd_ic, ic_y + ic_h), (x_gnd_ic, y_gnd)], c_wire, 1.9)
+            gnd(x_gnd_ic, y_gnd)
+
+            # SW1 / SW2 to primary winding ends
+            wire([(ic_x + ic_w, y_sw1), (x_pri, y_sw1)], c_power, 2.2)
+            wire([(ic_x + ic_w, y_sw2), (x_pri, y_sw2)], c_power, 2.2)
+
+            def vert_winding(x_w, y_start, y_end, curve_right):
+                coils = 3
+                rad = (y_end - y_start) / (coils * 2.0)
+                for idx_c in range(coils):
+                    cy = y_start + rad + idx_c * 2.0 * rad
+                    theta = np.linspace(-np.pi / 2.0, np.pi / 2.0, 24) if curve_right else np.linspace(np.pi / 2.0, 1.5 * np.pi, 24)
+                    ax.plot(x_w + rad * np.cos(theta), cy + rad * np.sin(theta), color=c_power, linewidth=2.2, zorder=3)
+
+            # Transformer primary and secondary windings
+            vert_winding(x_pri, y_sw1, 405, True)
+            wire([(x_pri, 405), (x_pri, 425)], c_power, 2.2)
+            junction(x_pri, y_ct, c_power)
+            vert_winding(x_pri, 425, y_sw2, True)
+
+            vert_winding(x_sec, y_sw1, 405, False)
+            wire([(x_sec, 405), (x_sec, 425)], c_power, 2.2)
+            junction(x_sec, y_ct, c_wire)
+            vert_winding(x_sec, 425, y_sw2, False)
+
+            # Transformer core bars and galvanic isolation barrier
+            wire([(910, 295), (910, 535)], c_wire, 2.0)
+            wire([(936, 295), (936, 535)], c_wire, 2.0)
+            ax.plot([x_iso, x_iso], [155, 280], color="#DC2626", linewidth=2.0, linestyle="--", zorder=5)
+            ax.plot([x_iso, x_iso], [550, 572], color="#DC2626", linewidth=2.0, linestyle="--", zorder=5)
+            ax.plot([x_iso, x_iso], [650, 760], color="#DC2626", linewidth=2.0, linestyle="--", zorder=5)
+            ax.text(x_iso, 129, t["sch_iso_barrier"], fontsize=7.2, fontweight="bold", color="#DC2626",
+                    ha="center", va="center", family="DejaVu Sans Mono",
+                    bbox=dict(boxstyle="round,pad=0.2", facecolor="#FEF2F2", edgecolor="#FCA5A5", linewidth=0.9), zorder=6)
+
+            n_ratio = data.get("turns_ratio_n", 1.0)
+            vt_min = data.get("vt_min_vus", 15.0)
+            ax.text(x_iso, 600, f"T1 (1 : {n_ratio:.2f})", fontsize=8.5, fontweight="bold", color=c_wire,
+                    ha="center", va="center", family="DejaVu Sans")
+            ax.text(x_iso, 626, f"Vt >= {vt_min:.1f} V*us", fontsize=7.6, fontweight="bold", color=c_value,
+                    ha="center", va="center", family="DejaVu Sans Mono")
+
+            # Secondary full-wave Schottky diodes (D1, D2) and Cout
+            x_d_l, x_d_r, x_cath, y_iso_rtn, x_cout = 1045, 1195, 1225, 650, 1320
+            wire([(x_sec, y_sw1), (x_d_l, y_sw1)], c_power, 2.0)
+            schottky_right(x_d_l, x_d_r, y_sw1, "above", "D1",
+                           f">={data['v_diode_rev']:.0f}{uv} / {data['i_diode_max']:.2f}{ua}")
+            wire([(x_d_r, y_sw1), (x_vout - 8, y_sw1)], c_power, 2.3)
+
+            wire([(x_sec, y_sw2), (x_d_l, y_sw2)], c_power, 2.0)
+            schottky_right(x_d_l, x_d_r, y_sw2, "below", "D2",
+                           f">={data['v_diode_rev']:.0f}{uv} / {data['i_diode_max']:.2f}{ua}")
+            wire([(x_d_r, y_sw2), (x_cath, y_sw2), (x_cath, y_sw1)], c_power, 2.2)
+            junction(x_cath, y_sw1, c_power)
+
+            wire([(x_sec, y_ct), (1015, y_ct), (1015, y_iso_rtn), (x_vout - 8, y_iso_rtn)], c_wire, 2.1)
+            junction(x_cout, y_sw1, c_power)
+            junction(x_cout, y_iso_rtn, c_wire)
+            cap_v(x_cout, y_sw1, y_iso_rtn, "right", "Cout", f"{data['cout_min_uf']:.2f} {uuf}",
+                  f">={data['cout_v_rating']}{uv} {t['sch_ceramic']}", 475)
+
+            ic_box(ic_x, ic_y, ic_w, ic_h, ic_name, "Push-Pull Driver",
+                   [("VCC", y_rail), ("EN", y_en), ("DC", y_dc), ("CLK", y_clk), ("SS/ILIM", y_ss)],
+                   [("SW1", y_sw1), ("SW2", y_sw2)],
+                   [("GND", x_gnd_ic)],
+                   [f"fsw={data['fsw_khz']:.0f} {ukhz}", f"1 : {n_ratio:.2f}"], 118)
+
+            port(x_vout, y_sw1, c_power)
+            ax.text(x_vout + 10, y_sw1 - 42, "+VOUT", fontsize=9.5, fontweight="bold", color=c_power,
+                    ha="right", va="center", family="DejaVu Sans Mono")
+            ax.text(x_vout + 10, y_sw1 - 18, f"{data['vout']:.2f} {uv} / {data['iout_max']:.2f} {ua}",
+                    fontsize=8, color=c_wire, ha="right", va="center", family="DejaVu Sans Mono")
+            port(x_vout, y_iso_rtn, c_wire)
+            ax.text(x_vout + 10, y_iso_rtn + 26, "-VOUT (ISO RTN)", fontsize=8.5, fontweight="bold", color=c_wire,
+                    ha="right", va="center", family="DejaVu Sans Mono")
+
+        # Bottom engineering summary strip (clean 2-column layout, zero overlap)
+        ax.add_patch(patches.Rectangle((21, 858), 1558, 81, facecolor="#F8FAFC", edgecolor="#CBD5E1", linewidth=1.2, zorder=2))
+        gnd_line = (
+            f"{t['sch_gnd_note']}: >= {data['polygon_area_mm2']:.0f} {umm2} ({data['polygon_area_cm2']:.2f} {ucm2}), "
+            f"{data['layers_text']}, {data['copper_text']} | Tj~{data['tj_est']:.1f} °C"
+        )
+        if is_dual:
+            summary_line = (
+                f"VIN={data['vin_min']:.1f}..{data['vin_max']:.1f} {uv} (Nom {data['vin_nom']:.1f}{uv}) | "
+                f"OUT1={data['vout']:.2f}{uv}@{data['iout_max']:.2f}{ua} | "
+                f"OUT2={data['vout2']:.2f}{uv}@{data['iout2_max']:.2f}{ua} | "
+                f"Eff={data['eff_max']:.1f}% | P_loss={data['pd_total_max']:.2f}{uw}"
+            )
+        else:
+            summary_line = (
+                f"VIN={data['vin_min']:.1f}..{data['vin_max']:.1f} {uv} (Nom {data['vin_nom']:.1f} {uv}) | "
+                f"VOUT={data['vout']:.2f} {uv} @ {data['iout_max']:.2f} {ua} | "
+                f"Eff={data['eff_max']:.1f}% | P_loss={data['pd_total_max']:.2f} {uw}"
+            )
+        ax.text(44, 886, gnd_line, fontsize=7.8, fontweight="bold", color=c_wire,
+                ha="left", va="center", family="DejaVu Sans Mono", zorder=3)
+        ax.text(44, 918, summary_line, fontsize=7.5, color=c_muted,
+                ha="left", va="center", family="DejaVu Sans Mono", zorder=3)
+        ax.text(1556, 886, f"VRXFILE-power-IC-calc v{self.app_version}",
+                fontsize=7.4, fontweight="bold", color=c_muted, ha="right", va="center", family="DejaVu Sans Mono", zorder=3)
+        ax.text(1556, 918, self.author_name,
+                fontsize=7.4, color=c_muted, ha="right", va="center", family="DejaVu Sans Mono", zorder=3)
+
+    def export_schematic_image(self, parent_window=None):
+        t = self.translations[self.lang]
+        if self.is_cleared or self.last_schematic_data is None:
+            self.calculate()
+            if self.is_cleared or self.last_schematic_data is None:
+                return
+
+        ic_name = self.last_schematic_data["ic_name"]
+        file_path = filedialog.asksaveasfilename(
+            parent=parent_window if parent_window is not None else self.root,
+            title=t["schematic_dialog_title"],
+            defaultextension=".png",
+            filetypes=[("PNG image", "*.png"), ("SVG vector", "*.svg")],
+            initialfile=f"{ic_name}_Schematic.png"
+        )
+        if not file_path:
+            return
+
+        try:
+            fig_sch = Figure(figsize=(12.0, 7.2), dpi=200, facecolor="#FFFFFF")
+            ax_sch = fig_sch.add_axes([0.0, 0.0, 1.0, 1.0])
+            self.draw_schematic_on_axes(ax_sch, self.last_schematic_data, t)
+            fig_sch.savefig(file_path, dpi=200, facecolor="#FFFFFF")
+            messagebox.showinfo(t["schematic_saved_title"], t["schematic_saved_msg"].format(file_path),
+                                parent=parent_window if parent_window is not None else self.root)
+        except Exception as exc:
+            messagebox.showerror(t["schematic_error_title"], t["schematic_error_msg"].format(exc),
+                                 parent=parent_window if parent_window is not None else self.root)
+
+    def show_schematic_window(self):
+        t = self.translations[self.lang]
+        if self.is_cleared or self.last_schematic_data is None:
+            self.calculate()
+            if self.is_cleared or self.last_schematic_data is None:
+                return
+
+        win = tk.Toplevel(self.root)
+        win.title(t["schematic_win_title"].format(ic=self.last_schematic_data["ic_label_full"]))
+        win.geometry("1120x730")
+        win.configure(bg=self.bg_color)
+        win.transient(self.root)
+
+        fig_sch = Figure(figsize=(11.0, 6.6), dpi=100, facecolor="#FFFFFF")
+        ax_sch = fig_sch.add_axes([0.0, 0.0, 1.0, 1.0])
+        self.draw_schematic_on_axes(ax_sch, self.last_schematic_data, t)
+
+        canvas_sch = FigureCanvasTkAgg(fig_sch, master=win)
+        canvas_sch.draw()
+        canvas_sch.get_tk_widget().pack(fill=tk.BOTH, expand=True, padx=10, pady=(10, 6))
+
+        btn_bar = tk.Frame(win, bg=self.bg_color)
+        btn_bar.pack(fill=tk.X, padx=10, pady=(0, 10))
+
+        btn_save = tk.Button(btn_bar, text=t["schematic_btn_save"], bg=self.blue_color, fg=self.fg_color,
+                             activebackground=self.blue_active, activeforeground=self.fg_color,
+                             font=("Segoe UI", 9, "bold"), bd=0, padx=16, pady=7, cursor="hand2",
+                             command=lambda: self.export_schematic_image(win))
+        btn_save.pack(side=tk.LEFT, padx=(0, 8))
+
+        btn_close = tk.Button(btn_bar, text=t["schematic_btn_close"], bg="#222233", fg=self.fg_color,
+                              activebackground="#333355", activeforeground=self.fg_color,
+                              font=("Segoe UI", 9, "bold"), bd=0, padx=16, pady=7, cursor="hand2",
+                              command=win.destroy)
+        btn_close.pack(side=tk.RIGHT)
 
     def clear_results(self):
         t = self.translations[self.lang]
         self.is_cleared = True
         self.last_output_lines = []
         self.last_plot_data = None
+        self.last_schematic_data = None
 
         self.res_text.config(state=tk.NORMAL)
         self.res_text.delete(1.0, tk.END)
@@ -1186,12 +3024,17 @@ class TPS54561CalculatorApp:
         t = self.translations[self.lang]
         ic_name = self.get_selected_ic_name()
         ic_cfg = self.ic_profiles[ic_name]
+        is_dual = ic_cfg.get("is_dual_output", False)
+        is_isolated = ic_cfg.get("is_isolated_module", False)
+        is_push_pull = ic_cfg.get("is_push_pull_driver", False)
 
         vin_min = self.vin_min_var.get()
         vin_nom = self.vin_nom_var.get()
         vin_max = self.vin_max_var.get()
         vout = ic_cfg["def_vout"] if ic_cfg["fixed_vout"] else self.vout_var.get()
         iout_max = self.iout_var.get()
+        vout2 = (ic_cfg["def_vout2"] if ic_cfg["fixed_vout"] else self.vout2_var.get()) if is_dual else 0.0
+        iout2_max = self.iout2_var.get() if is_dual else 0.0
         fsw_khz = ic_cfg["def_fsw"] if ic_cfg["fixed_fsw"] else self.fsw_var.get()
         tss_ms = ic_cfg["def_tss"] if ic_cfg["internal_ss"] else self.tss_var.get()
 
@@ -1203,11 +3046,13 @@ class TPS54561CalculatorApp:
             vin_nom = max(vin_min, min(vin_nom, vin_max))
             self.vin_nom_var.set(vin_nom)
         if ic_cfg["is_ldo"]:
-            min_required_vin = vout + ic_cfg["v_dropout"]
+            min_req_ch1 = vout + ic_cfg["v_dropout"]
+            min_req_ch2 = (vout2 + ic_cfg.get("v_dropout2", ic_cfg["v_dropout"])) if is_dual else 0.0
+            min_required_vin = max(min_req_ch1, min_req_ch2)
             if vin_min < min_required_vin:
                 messagebox.showwarning(t["warn_title"], t["warn_ldo_dropout"].format(min_required_vin))
                 return
-        elif vout >= vin_min:
+        elif (not is_isolated) and (not is_push_pull) and vout >= vin_min:
             messagebox.showwarning(t["warn_title"], t["warn_buck"])
             return
 
@@ -1215,13 +3060,95 @@ class TPS54561CalculatorApp:
         vref = ic_cfg["vref"]  # Internal reference voltage from selected IC datasheet
         std_voltages = [6.3, 10, 16, 25, 35, 50, 63, 100]
 
-        # 1. Feedback resistors calculation
+        # 1. Feedback resistors, isolated module TRIM/OS resistor, or push-pull R_ILIM / R_DC
         r_ls = ic_cfg["r_ls"]  # kOhm (standard lower divider resistor from datasheet)
-        r_hs = 0.0 if ic_cfg["fixed_vout"] else max(0.0, r_ls * ((vout - vref) / vref))
+        r_hs = 0.0
+        trim_direction = "none"
+        trim_resistor_kohm = 0.0
+        needs_snubber = False
+        turns_ratio_n = 0.0
+        vt_min_vus = 0.0
+        r_ilim_kohm = 0.0
+        r_dc_kohm = 0.0
 
-        # 2. Output inductor calculation (DC-DC only; linear LDO requires no inductor)
+        if is_isolated:
+            r_ls = 0.0
+            r_hs = 0.0
+            trim_mode = ic_cfg.get("trim_mode")
+            if (not ic_cfg["fixed_vout"]) and trim_mode == "rsk":
+                v_nom = ic_cfg.get("vout_nom", 12.0)
+                r1_trim = ic_cfg.get("trim_r1_kohm", 200.0)
+                r2_trim = ic_cfg.get("trim_r2_kohm", 10.5)
+                if abs(vout - v_nom) >= 0.06:
+                    if vout > v_nom:
+                        trim_direction = "up"
+                        denom = max(0.01, vout * r2_trim - r1_trim * vref - r2_trim * vref)
+                        trim_resistor_kohm = (vref * r1_trim * r2_trim) / denom
+                    else:
+                        trim_direction = "down"
+                        denom = max(0.01, r1_trim * vref - r2_trim * (vout - vref))
+                        trim_resistor_kohm = (r1_trim * r2_trim * (vout - vref)) / denom
+                needs_snubber = vout <= 3.5
+            elif (not ic_cfg["fixed_vout"]) and trim_mode == "vdmc":
+                v_nom = ic_cfg.get("vout_nom", 5.0)
+                k1 = ic_cfg.get("trim_k1", 3.83)
+                k2 = ic_cfg.get("trim_k2", 4.6)
+                k3 = ic_cfg.get("trim_k3", 7.87)
+                if abs(vout - v_nom) >= 0.02:
+                    if vout > v_nom:
+                        trim_direction = "up"
+                        trim_resistor_kohm = max(0.0, k2 / (vout - v_nom) - k3)
+                    else:
+                        trim_direction = "down"
+                        trim_resistor_kohm = max(0.0, (vout * k1 - k2) / (v_nom - vout) - k3)
+            elif (not ic_cfg["fixed_vout"]) and trim_mode == "frontgrade":
+                v_nom = ic_cfg.get("vout_nom", 5.0)
+                if vout < v_nom - 0.02:
+                    trim_direction = "down"
+                    rp_ohm = (vout * 200.0) / max(0.01, 1.01 * v_nom - vout)
+                    ros_ohm = (20000.0 * rp_ohm) / max(1.0, 20000.0 - rp_ohm)
+                    trim_resistor_kohm = ros_ohm / 1000.0
+        elif is_push_pull:
+            r_ls = 0.0
+            r_hs = 0.0
+        else:
+            r_hs = 0.0 if ic_cfg["fixed_vout"] else max(0.0, r_ls * ((vout - vref) / vref))
+
+        r_ls2 = ic_cfg.get("r_ls2", r_ls) if is_dual else 0.0
+        r_hs2 = 0.0 if (not is_dual or ic_cfg["fixed_vout"]) else max(0.0, r_ls2 * ((vout2 - vref) / vref))
+
+        # 6. RT/CLK timing resistor calculation (precomputed for SN6507 R_DC and C_SS)
+        rt_kohm = 0.0
+        if is_push_pull:
+            rt_kohm = max(4.0, min(111.0, 18248.0 / (fsw_khz ** 1.096)))
+            i_pri_est = (vout * iout_max) / max(1.0, vin_min * 0.85)
+            i_lim_target = max(0.10, min(1.30, max(i_pri_est * 1.6, 0.50)))
+            r_ilim_kohm = max(18.0, min(261.0, 24.5 / i_lim_target))
+            f_min_khz = 0.85 * fsw_khz
+            vt_min_vus = (vin_max * 1000.0) / (2.0 * f_min_khz)
+            v_p_min = max(0.5, vin_min - 1.0 * min(0.5, i_pri_est))
+            v_s_min = 0.5 + vout
+            turns_ratio_n = 1.03 * (v_s_min / v_p_min)
+            if vin_max / vin_min > 1.15:
+                r_dc_kohm = max(0.0, 0.816 * 0.25 * vin_nom * (rt_kohm + 1.0) - 1.0)
+        elif (not ic_cfg["is_ldo"]) and (not is_isolated) and fsw_khz > 0.0:
+            rt_kohm = 101756.0 / (fsw_khz ** 1.008)
+
+        # 7. SS/TR soft-start capacitor calculation (precomputed for SN6507 Cout < 10*Css rule)
+        i_ss_ua = 1.7  # Soft-start charging current 1.7 uA (TPS54561DPR)
+        ss_mode = ic_cfg.get("ss_mode")
+        if ss_mode == "frontgrade":
+            css_nf = max(0.0, (tss_ms / 4.4 - 0.47) * 1000.0)
+        elif ss_mode == "sn6507":
+            css_nf = max(50.0, min(5000.0, tss_ms * (275.0 - 600.0 / r_ilim_kohm)))
+        elif ic_cfg["ss_nf_per_ms"] > 0.0:
+            css_nf = tss_ms * ic_cfg["ss_nf_per_ms"]
+        else:
+            css_nf = (tss_ms * i_ss_ua) / (vref * 0.8) if vref > 0.0 else 0.0
+
+        # 2. Output inductor calculation (non-isolated DC-DC only)
         k_ind = 0.3  # Inductor ripple current ratio (0.3 for ceramic capacitors)
-        if ic_cfg["is_ldo"]:
+        if ic_cfg["is_ldo"] or is_isolated or is_push_pull:
             l_min_uh = 0.0
             i_ripple = 0.0
             i_l_rms = iout_max
@@ -1240,7 +3167,7 @@ class TPS54561CalculatorApp:
             i_sat_rec = max(i_l_peak * 1.25, ic_cfg["i_sat_floor"])
 
         # 3. Input capacitor calculation
-        if ic_cfg["is_ldo"]:
+        if ic_cfg["is_ldo"] or is_isolated or is_push_pull:
             cin_uf = ic_cfg["cin_min_floor"]
             i_cin_rms = 0.0
         else:
@@ -1248,12 +3175,17 @@ class TPS54561CalculatorApp:
             cin_calc_uf = (iout_max * 0.25) / (delta_vin_target * fsw_hz) * 1e6
             cin_uf = max(cin_calc_uf, ic_cfg["cin_min_floor"])
             i_cin_rms = iout_max * math.sqrt((vout / vin_min) * ((vin_min - vout) / vin_min))
-        cin_v_rating = next((v for v in std_voltages if v >= vin_max * 1.25), 100)
+        cin_v_min_target = max(16.0, vin_max * 1.25) if is_push_pull else vin_max * 1.25
+        cin_v_rating = next((v for v in std_voltages if v >= cin_v_min_target), 100)
         cin_dielectric = t["dielectric"]
 
-        # 4. Output capacitor calculation
+        # 4. Output capacitor calculation (CH1 and optional CH2 for dual-output ICs)
         if ic_cfg["is_ldo"]:
             cout_min_uf = ic_cfg["cout_min_floor"]
+        elif is_isolated:
+            cout_min_uf = 44.0 if (ic_cfg.get("trim_mode") == "rsk" and vout <= 3.5) else ic_cfg["cout_min_floor"]
+        elif is_push_pull:
+            cout_min_uf = min(10.0, max(1.0, (css_nf / 1000.0) * 8.0))
         else:
             delta_iout = 0.5 * iout_max
             delta_vout = 0.04 * vout
@@ -1267,23 +3199,15 @@ class TPS54561CalculatorApp:
             cout_eq37_uf = (1.0 / (8.0 * fsw_hz)) * (i_ripple / v_oripple) * 1e6
             cout_min_uf = max(cout_eq35_uf, cout_eq36_uf, cout_eq37_uf, ic_cfg["cout_min_floor"])
         cout_v_rating = next((v for v in std_voltages if v >= vout * 1.5), 100)
+        cout2_min_uf = ic_cfg.get("cout2_min_floor", ic_cfg["cout_min_floor"]) if is_dual else 0.0
+        cout2_v_rating = next((v for v in std_voltages if v >= vout2 * 1.5), 100) if is_dual else 0
         cout_dielectric = t["dielectric"]
 
-        # 5. Output Schottky diode calculation (asynchronous buck only)
-        v_diode_rev = max(60.0, vin_max * 1.2)
-        i_diode_max = i_l_peak
-        v_fd = 0.52  # Forward voltage drop of Schottky diode (PDS760-13: 0.52 V)
+        # 5. Output Schottky diode(s) calculation
+        v_diode_rev = max(40.0, 1.5 * 2.0 * turns_ratio_n * vin_max) if is_push_pull else max(60.0, vin_max * 1.2)
+        i_diode_max = iout_max if is_push_pull else i_l_peak
+        v_fd = 0.50 if is_push_pull else 0.52  # Forward voltage drop of Schottky diode
         c_j_diode = 180e-12
-
-        # 6. RT/CLK timing resistor calculation
-        rt_kohm = 0.0 if (ic_cfg["is_ldo"] or fsw_khz <= 0.0) else (101756.0 / (fsw_khz ** 1.008))
-
-        # 7. SS/TR soft-start capacitor calculation
-        i_ss_ua = 1.7  # Soft-start charging current 1.7 uA (TPS54561DPR)
-        if ic_cfg["ss_nf_per_ms"] > 0.0:
-            css_nf = tss_ms * ic_cfg["ss_nf_per_ms"]
-        else:
-            css_nf = (tss_ms * i_ss_ua) / (vref * 0.8)
 
         # 8. Losses, efficiency, input current, and power dissipation
         rds_on = ic_cfg["rds_on"]
@@ -1292,19 +3216,50 @@ class TPS54561CalculatorApp:
         r_dcr = ic_cfg["r_dcr"]
         t_rise_s = (vin_nom * ic_cfg["t_rise_slope"] + ic_cfg["t_rise_base"]) * 1e-9
 
-        def calc_converter_metrics(i_load):
-            if i_load <= 1e-6:
-                p_q_only = vin_nom * i_q
-                return 0.0, i_q, p_q_only, p_q_only
+        def calc_converter_metrics(i_load, i_load2=0.0):
+            i_total = i_load + (i_load2 if is_dual else 0.0)
+            if i_total <= 1e-6:
+                i_no_load = (0.002 + 0.003 * (fsw_khz / 1000.0)) if is_push_pull else i_q
+                p_q_only = vin_nom * i_no_load
+                return 0.0, i_no_load, p_q_only, p_q_only
 
             if ic_cfg["is_ldo"]:
-                # Linear LDO power dissipation: pass element drop + ground current loss
-                i_in = i_load + i_q
-                p_out = vout * i_load
+                # Linear LDO power dissipation: pass element drop across CH1 (+ CH2 if dual) + ground current loss
+                i_in = i_total + i_q
+                p_out = vout * i_load + (vout2 * i_load2 if is_dual else 0.0)
                 p_in = vin_nom * i_in
                 p_loss_total = max(0.0, p_in - p_out)
                 p_ic_total = p_loss_total
                 eff = (p_out / p_in) * 100.0 if p_in > 0.0 else 0.0
+                return eff, i_in, p_loss_total, p_ic_total
+
+            if is_isolated:
+                # Isolated DC-DC module empirical loss model calibrated to datasheet efficiency curves
+                p_out = vout * i_load
+                p_loss_total = (
+                    vin_nom * i_q
+                    + ic_cfg.get("iso_k_lin", 0.1) * p_out
+                    + ic_cfg.get("iso_r_eq", 0.1) * (i_load ** 2)
+                )
+                p_in = p_out + p_loss_total
+                eff = (p_out / p_in) * 100.0 if p_in > 0.0 else 0.0
+                i_in = p_in / vin_nom
+                return eff, i_in, p_loss_total, p_loss_total
+
+            if is_push_pull:
+                # Isolated push-pull driver + external transformer + 2x Schottky diode loss model
+                i_cc = 0.002 + 0.003 * (fsw_khz / 1000.0)
+                p_out = vout * i_load
+                i_pri = p_out / max(1.0, vin_nom * 0.92)
+                p_ic_total = (
+                    (i_pri ** 2) * rds_on
+                    + vin_nom * i_cc
+                    + 0.5 * vin_nom * i_pri * (vin_nom / 350e6) * fsw_hz
+                )
+                p_loss_total = p_ic_total + v_fd * i_load + 0.03 * p_out
+                p_in = p_out + p_loss_total
+                eff = (p_out / p_in) * 100.0 if p_in > 0.0 else 0.0
+                i_in = p_in / vin_nom
                 return eff, i_in, p_loss_total, p_ic_total
 
             p_cond_ic = (i_load ** 2) * rds_on * (vout / vin_nom)
@@ -1333,9 +3288,11 @@ class TPS54561CalculatorApp:
             i_in = p_in / vin_nom
             return eff, i_in, p_loss_total, p_ic_total
 
-        eff_max, iin_max, pd_total_max, pd_ic_max = calc_converter_metrics(iout_max)
+        eff_max, iin_max, pd_total_max, pd_ic_max = calc_converter_metrics(iout_max, iout2_max)
+        pd_ch1_max = max(0.0, (vin_nom - vout) * iout_max) if ic_cfg["is_ldo"] else pd_total_max
+        pd_ch2_max = max(0.0, (vin_nom - vout2) * iout2_max) if (is_dual and ic_cfg["is_ldo"]) else 0.0
 
-        # 9. Ground polygon area calculation for maximum load
+        # 9. Ground polygon area calculation for maximum load (combined CH1 + CH2 thermal dissipation)
         layers_factor = {
             "1 layer": 1.35, "2 layers": 1.0, "4 layers": 0.72, "6 layers": 0.60,
             "8 layers": 0.54, "12 layers": 0.48, "14 layers": 0.46, "16 layers": 0.44, "20 layers": 0.41,
@@ -1358,7 +3315,34 @@ class TPS54561CalculatorApp:
         self.res_text.delete(1.0, tk.END)
         output_lines = [t["sec6"]]
         if ic_cfg["fixed_vout"]:
-            output_lines.append(t["fb_fixed"].format(vout))
+            if is_dual:
+                output_lines.append(t["fb_fixed_ch1"].format(vout))
+                output_lines.append(t["fb_fixed_ch2"].format(vout2))
+            else:
+                output_lines.append(t["fb_fixed"].format(vout))
+        elif is_isolated:
+            if trim_direction == "up":
+                output_lines.append(t["trim_up"].format(trim_resistor_kohm))
+            elif trim_direction == "down":
+                if ic_cfg.get("trim_mode") == "frontgrade":
+                    output_lines.append(t["trim_os_down"].format(trim_resistor_kohm))
+                else:
+                    output_lines.append(t["trim_down"].format(trim_resistor_kohm))
+            else:
+                output_lines.append(t["trim_open"].format(vout))
+            if needs_snubber:
+                output_lines.append(t["trim_snubber"])
+        elif is_push_pull:
+            output_lines.append(t["pp_ilim"].format(r_ilim_kohm))
+            if r_dc_kohm > 0.0:
+                output_lines.append(t["pp_dc"].format(r_dc_kohm))
+            else:
+                output_lines.append(t["pp_dc_open"])
+        elif is_dual:
+            output_lines.append(t["r_ls1"].format(r_ls))
+            output_lines.append(t["r_hs1"].format(r_hs))
+            output_lines.append(t["r_ls2"].format(r_ls2))
+            output_lines.append(t["r_hs2"].format(r_hs2))
         else:
             output_lines.append(t["r_ls"].format(r_ls))
             output_lines.append(t["r_hs"].format(r_hs))
@@ -1370,6 +3354,13 @@ class TPS54561CalculatorApp:
         if ic_cfg["is_ldo"]:
             output_lines.append(t["l_ldo"])
             output_lines.append(t["ldo_vdo"].format(ic_cfg["v_dropout"]))
+        elif is_isolated:
+            output_lines.append(t["l_iso"])
+            output_lines.append(t["iso_vdc"].format(ic_cfg.get("isolation_vdc", 1500)))
+        elif is_push_pull:
+            output_lines.append(t["xfmr_ext"])
+            output_lines.append(t["xfmr_ratio"].format(turns_ratio_n))
+            output_lines.append(t["xfmr_vt"].format(vt_min_vus))
         elif ic_cfg["has_integrated_inductor"]:
             output_lines.append(t["l_int"].format(l_min_uh))
             output_lines.append(t["i_l"].format(i_l_peak, i_l_rms))
@@ -1382,6 +3373,8 @@ class TPS54561CalculatorApp:
         output_lines.append(t["sec8"])
         if ic_cfg["is_ldo"]:
             output_lines.append(t["cin_ldo"].format(cin_uf))
+        elif is_isolated or is_push_pull:
+            output_lines.append(t["cin_iso"].format(cin_uf, ic_cfg.get("cin_iso_note", "low-ESR")))
         else:
             output_lines.append(t["cin_cap"].format(cin_uf, i_cin_rms))
         output_lines.extend([
@@ -1389,17 +3382,37 @@ class TPS54561CalculatorApp:
             t["diel_type"].format(cin_dielectric),
             "",
             t["sec9"],
-            t["cout_cap"].format(cout_min_uf),
-            t["v_rating"].format(cout_v_rating),
-            t["diel_type"].format(cout_dielectric),
-            "",
-            t["sec10"],
         ])
+        if is_dual:
+            output_lines.extend([
+                t["cout1_cap"].format(cout_min_uf, cout_v_rating),
+                t["cout2_cap"].format(cout2_min_uf, cout2_v_rating),
+                t["diel_type"].format(cout_dielectric),
+            ])
+        else:
+            if is_isolated or is_push_pull:
+                cout_note = "2 x 22 uF" if (ic_cfg.get("trim_mode") == "rsk" and vout <= 3.5) else ic_cfg.get("cout_iso_note", "low-ESR")
+                output_lines.append(t["cout_iso"].format(cout_min_uf, cout_note))
+            else:
+                output_lines.append(t["cout_cap"].format(cout_min_uf))
+            output_lines.extend([
+                t["v_rating"].format(cout_v_rating),
+                t["diel_type"].format(cout_dielectric),
+            ])
+            if ic_cfg.get("y_cap_nf", 0.0) > 0.0:
+                output_lines.append(t["y_cap_line"].format(ic_cfg["y_cap_nf"], ic_cfg.get("isolation_vdc", 1500)))
+            if ic_cfg.get("ldo_aux_bypass_note"):
+                output_lines.append(t["aux_bypass_line"].format(ic_cfg["ldo_aux_bypass_note"]))
+        output_lines.extend(["", t["sec10"]])
         if ic_cfg["is_ldo"]:
             output_lines.append(t["ldo_diode"])
+        elif is_isolated:
+            output_lines.append(t["iso_rect"])
         elif ic_cfg["is_synchronous"]:
             output_lines.append(t["sync_rect"].format(ic_cfg["rds_ls"] * 1000.0))
         else:
+            if is_push_pull:
+                output_lines.append(t["pp_diodes"])
             output_lines.extend([
                 t["v_rev"].format(v_diode_rev),
                 t["i_diode"].format(i_diode_max),
@@ -1412,6 +3425,8 @@ class TPS54561CalculatorApp:
             output_lines.append(t["ldo_fsw"])
         elif ic_cfg["fixed_fsw"]:
             output_lines.append(t["fixed_fsw"].format(fsw_khz))
+        elif is_push_pull:
+            output_lines.append(t["r_clk"].format(rt_kohm))
         else:
             output_lines.append(t["r_t"].format(rt_kohm))
 
@@ -1427,6 +3442,10 @@ class TPS54561CalculatorApp:
             t["sec13"],
             t["eff_line"].format(vin_nom, eff_max),
             t["pd_line"].format(pd_total_max, pd_ic_max),
+        ])
+        if is_dual:
+            output_lines.append(t["pd_ch_line"].format(pd_ch1_max, pd_ch2_max))
+        output_lines.extend([
             "",
             t["sec17"],
             t["pcb_line"].format(self.layers_var.get(), self.copper_var.get()),
@@ -1436,15 +3455,17 @@ class TPS54561CalculatorApp:
         self.res_text.insert(tk.END, "\n".join(output_lines))
         self.res_text.config(state=tk.DISABLED)
 
-        # Generate plots for load from 0% to 100%
+        # Generate plots for load from 0% to 100% (scaling both channels for dual-output ICs)
         load_pct = np.linspace(0, 100, 101)
         eff_arr = []
         iin_arr = []
         pd_arr = []
 
         for pct in load_pct:
-            i_load = (pct / 100.0) * iout_max
-            e, iin, pd_tot, _ = calc_converter_metrics(i_load)
+            frac = pct / 100.0
+            i_load = frac * iout_max
+            i_load2 = frac * iout2_max if is_dual else 0.0
+            e, iin, pd_tot, _ = calc_converter_metrics(i_load, i_load2)
             eff_arr.append(e)
             iin_arr.append(iin)
             pd_arr.append(pd_tot)
@@ -1452,11 +3473,64 @@ class TPS54561CalculatorApp:
         self.is_cleared = False
         self.last_output_lines = output_lines
         self.last_plot_data = (load_pct, eff_arr, iin_arr, pd_arr)
+        self.last_schematic_data = {
+            "ic_name": ic_name,
+            "ic_label_full": self.ic_var.get(),
+            "ic_cfg": ic_cfg,
+            "is_dual_output": is_dual,
+            "is_isolated_module": is_isolated,
+            "is_push_pull_driver": is_push_pull,
+            "trim_direction": trim_direction,
+            "trim_resistor_kohm": trim_resistor_kohm,
+            "needs_snubber": needs_snubber,
+            "turns_ratio_n": turns_ratio_n,
+            "vt_min_vus": vt_min_vus,
+            "r_ilim_kohm": r_ilim_kohm,
+            "r_dc_kohm": r_dc_kohm,
+            "vin_min": vin_min,
+            "vin_nom": vin_nom,
+            "vin_max": vin_max,
+            "vout": vout,
+            "iout_max": iout_max,
+            "vout2": vout2,
+            "iout2_max": iout2_max,
+            "fsw_khz": fsw_khz,
+            "tss_ms": tss_ms,
+            "r_ls": r_ls,
+            "r_hs": r_hs,
+            "r_ls2": r_ls2,
+            "r_hs2": r_hs2,
+            "l_min_uh": l_min_uh,
+            "i_l_peak": i_l_peak,
+            "i_l_rms": i_l_rms,
+            "i_sat_rec": i_sat_rec,
+            "cin_uf": cin_uf,
+            "cin_v_rating": cin_v_rating,
+            "cout_min_uf": cout_min_uf,
+            "cout_v_rating": cout_v_rating,
+            "cout2_min_uf": cout2_min_uf,
+            "cout2_v_rating": cout2_v_rating,
+            "v_diode_rev": v_diode_rev,
+            "i_diode_max": i_diode_max,
+            "v_fd": v_fd,
+            "rt_kohm": rt_kohm,
+            "css_nf": css_nf,
+            "eff_max": eff_max,
+            "pd_total_max": pd_total_max,
+            "pd_ic_max": pd_ic_max,
+            "pd_ch1_max": pd_ch1_max,
+            "pd_ch2_max": pd_ch2_max,
+            "polygon_area_mm2": polygon_area_mm2,
+            "polygon_area_cm2": polygon_area_cm2,
+            "tj_est": tj_est,
+            "layers_text": self.layers_var.get(),
+            "copper_text": self.copper_var.get(),
+        }
 
         # Efficiency plot
         self.ax_eff.clear()
         self.ax_eff.set_facecolor("#FFFFFF")
-        self.ax_eff.plot(load_pct, eff_arr, color=self.blue_color, linewidth=2.2)
+        self.ax_eff.plot(load_pct, eff_arr, color="#16A34A", linewidth=2.2)
         self.ax_eff.set_title(t["plot_eff_title"].format(ic=ic_name), fontsize=10, fontweight="bold", color="#000000")
         self.ax_eff.set_xlabel(t["plot_xlabel"], fontsize=9, color="#000000")
         self.ax_eff.set_ylabel(t["plot_eff_ylabel"], fontsize=9, color="#000000")
@@ -1477,7 +3551,7 @@ class TPS54561CalculatorApp:
         # Converter power dissipation plot
         self.ax_pd.clear()
         self.ax_pd.set_facecolor("#FFFFFF")
-        self.ax_pd.plot(load_pct, pd_arr, color=self.blue_color, linewidth=2.2)
+        self.ax_pd.plot(load_pct, pd_arr, color="#DC2626", linewidth=2.2)
         self.ax_pd.set_title(t["plot_pd_title"].format(ic=ic_name), fontsize=10, fontweight="bold", color="#000000")
         self.ax_pd.set_xlabel(t["plot_xlabel"], fontsize=9, color="#000000")
         self.ax_pd.set_ylabel(t["plot_pd_ylabel"], fontsize=9, color="#000000")
