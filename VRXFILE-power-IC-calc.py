@@ -6,6 +6,7 @@
 import tkinter as tk
 from tkinter import ttk, messagebox, filedialog
 import math
+import textwrap
 from datetime import datetime
 import numpy as np
 import matplotlib
@@ -30,6 +31,7 @@ class TPS54561CalculatorApp:
         self.last_plot_data = None
         self.last_schematic_data = None
         self.ic_profiles = self.build_ic_profiles()
+        self.ic_datasheet_meta = self.build_ic_datasheet_meta()
         self.translations = self.build_translations()
 
         self.root.title(self.translations[self.lang]["window_title"].format(ic="TPS54561DPR (DC-DC)"))
@@ -1745,6 +1747,44 @@ class TPS54561CalculatorApp:
                 "btn_author": "AUTHOR",
                 "btn_pdf": "PDF REPORT",
                 "btn_schematic": "SCHEMATIC (PNG)",
+                "btn_specs": "IC SPECS",
+                "specs_win_title": "Technical Specifications — {ic}",
+                "specs_col_param": "Parameter",
+                "specs_col_value": "Specification",
+                "specs_btn_close": "CLOSE",
+                "pdf_specs_title": "{ic} — Technical Specifications",
+                "specs_labels": {
+                    "part_number": "Part Number",
+                    "manufacturer": "Manufacturer",
+                    "regulator_type": "Regulator Type",
+                    "topology": "Topology",
+                    "package": "Package",
+                    "temp_range": "Operating Temperature",
+                    "vin_range": "Input Voltage Range (Vin)",
+                    "vout_range": "Output Voltage (Vout)",
+                    "iout_max": "Max. Output Current (Iout)",
+                    "pout_nom_max": "Nominal Max. Output Power",
+                    "fsw": "Switching Frequency (fsw)",
+                    "v_dropout": "Typ. Dropout Voltage (Vdo)",
+                    "isolation": "Galvanic Isolation",
+                    "integrated_l": "Integrated Inductor (L1)",
+                    "vref": "Reference Voltage (Vref)",
+                    "rds_on": "MOSFET Rds(on)",
+                    "quiescent_current": "Quiescent Current (Iq)",
+                    "soft_start": "Soft-Start (Tss)",
+                    "min_caps": "Min. Recommended Cin / Cout",
+                    "r_theta_ja": "Base Thermal Resistance (RthetaJA)",
+                    "features": "Key Features",
+                    "fixed": "fixed",
+                    "adjustable": "adjustable",
+                    "nominal": "nom.",
+                    "programmable": "programmable",
+                    "internal": "internal",
+                    "calculated": "calc. by ripple",
+                    "ldo_dc": "Linear LDO (DC)",
+                    "unit_mohm": "mOhm",
+                    "unit_degc": "°C"
+                },
                 "cleared_msg": "Results and plots have been cleared.\nPress \"CALCULATE\" to run the calculation.",
                 "err_input_title": "Input Error",
                 "err_vin_range": "Minimum input voltage (Vin_min) cannot be greater than maximum input voltage (Vin_max)!",
@@ -1912,6 +1952,44 @@ class TPS54561CalculatorApp:
                 "btn_author": "АВТОР",
                 "btn_pdf": "ОТЧЕТ PDF",
                 "btn_schematic": "СХЕМА (PNG)",
+                "btn_specs": "ХАРАКТЕРИСТИКИ",
+                "specs_win_title": "Технические характеристики — {ic}",
+                "specs_col_param": "Параметр",
+                "specs_col_value": "Значение",
+                "specs_btn_close": "ЗАКРЫТЬ",
+                "pdf_specs_title": "{ic} — Технические характеристики",
+                "specs_labels": {
+                    "part_number": "Модель микросхемы",
+                    "manufacturer": "Производитель",
+                    "regulator_type": "Тип стабилизатора",
+                    "topology": "Топология",
+                    "package": "Корпус",
+                    "temp_range": "Рабочая температура",
+                    "vin_range": "Входное напряжение (Vin)",
+                    "vout_range": "Выходное напряжение (Vout)",
+                    "iout_max": "Макс. выходной ток (Iout)",
+                    "pout_nom_max": "Номинальная макс. мощность",
+                    "fsw": "Частота переключения (fsw)",
+                    "v_dropout": "Тип. падение напряжения (Vdo)",
+                    "isolation": "Гальваническая изоляция",
+                    "integrated_l": "Встроенный дроссель (L1)",
+                    "vref": "Опорное напряжение (Vref)",
+                    "rds_on": "Сопротивление ключей Rds(on)",
+                    "quiescent_current": "Ток потребления (Iq)",
+                    "soft_start": "Мягкий пуск (Tss)",
+                    "min_caps": "Мин. рекомендуемые Cin / Cout",
+                    "r_theta_ja": "Баз. тепловое сопр. (RthetaJA)",
+                    "features": "Основные особенности",
+                    "fixed": "фиксир.",
+                    "adjustable": "регулир.",
+                    "nominal": "ном.",
+                    "programmable": "программир.",
+                    "internal": "встроенный",
+                    "calculated": "по расчету пульсаций",
+                    "ldo_dc": "Линейный LDO (DC)",
+                    "unit_mohm": "мОм",
+                    "unit_degc": "°C"
+                },
                 "cleared_msg": "Поля результатов и графики очищены.\nНажмите «РАССЧИТАТЬ» для выполнения расчета.",
                 "err_input_title": "Ошибка ввода",
                 "err_vin_range": "Минимальное входное напряжение (Vin_min) не может быть больше максимального (Vin_max)!",
@@ -2062,6 +2140,19 @@ class TPS54561CalculatorApp:
                   fieldbackground=[("readonly", self.entry_bg)],
                   selectbackground=[("readonly", self.blue_color)],
                   selectforeground=[("readonly", self.fg_color)])
+        style.configure("Specs.Treeview",
+                        background="#0E1320",
+                        fieldbackground="#0E1320",
+                        foreground="#FFFFFF",
+                        rowheight=28,
+                        font=("Consolas", 9))
+        style.configure("Specs.Treeview.Heading",
+                        background="#131C31",
+                        foreground="#38BDF8",
+                        font=("Segoe UI", 9, "bold"))
+        style.map("Specs.Treeview",
+                  background=[("selected", "#1D4ED8")],
+                  foreground=[("selected", "#FFFFFF")])
 
     def create_variables(self):
         """Create sorted IC display entries and initialize Tkinter input and PCB state variables."""
@@ -2270,7 +2361,7 @@ class TPS54561CalculatorApp:
                                  command=self.export_pdf_report)
         self.btn_pdf.pack(side=tk.LEFT, expand=True, fill=tk.X, padx=(4, 0))
 
-        # Schematic image generation button (yellow)
+        # Schematic image generation button (yellow) and IC technical specifications table button (blue)
         btn_frame_schematic = tk.Frame(left_panel, bg=self.bg_color)
         btn_frame_schematic.pack(fill=tk.X, pady=(0, 8))
 
@@ -2278,7 +2369,13 @@ class TPS54561CalculatorApp:
                                        activebackground="#EAB308", activeforeground="#000000",
                                        font=("Segoe UI", 9, "bold"), bd=0, pady=6, cursor="hand2",
                                        command=self.show_schematic_window)
-        self.btn_schematic.pack(fill=tk.X)
+        self.btn_schematic.pack(side=tk.LEFT, expand=True, fill=tk.X, padx=(0, 4))
+
+        self.btn_specs = tk.Button(btn_frame_schematic, text=t["btn_specs"], bg=self.blue_color, fg=self.fg_color,
+                                   activebackground=self.blue_active, activeforeground=self.fg_color,
+                                   font=("Segoe UI", 9, "bold"), bd=0, pady=6, cursor="hand2",
+                                   command=self.show_ic_specs_window)
+        self.btn_specs.pack(side=tk.LEFT, expand=True, fill=tk.X, padx=(4, 0))
 
         # Results output text box
         res_frame = tk.LabelFrame(left_panel, text=t["res_frame"], bg=self.bg_color,
@@ -2419,6 +2516,7 @@ class TPS54561CalculatorApp:
         self.btn_author.config(text=t["btn_author"])
         self.btn_pdf.config(text=t["btn_pdf"])
         self.btn_schematic.config(text=t["btn_schematic"])
+        self.btn_specs.config(text=t["btn_specs"])
 
         if self.is_cleared:
             self.clear_results()
@@ -2437,8 +2535,535 @@ class TPS54561CalculatorApp:
             )
         )
 
+    def build_ic_datasheet_meta(self):
+        """Return static manufacturer, package, temperature, topology, and feature metadata for all 32 ICs."""
+        return {
+            "51028500-S": {
+                "manufacturer": "Frontgrade",
+                "package": "Hermetic Metal Flange (Space-Grade)",
+                "temp_range": "-55°C to +125°C",
+                "topology_en": "Isolated DC-DC Converter Module (OS Trim-Down)",
+                "topology_ru": "Изолированный DC-DC модуль (подстройка OS вниз)",
+                "features_en": "Radiation hardened, 200 VDC isolation, external C_SS, remote sense, inhibit",
+                "features_ru": "Радиационно стойкий, изоляция 200 В DC, внешн. C_SS, remote sense, inhibit"
+            },
+            "MGDS-10-J-C": {
+                "manufacturer": "GAIA Converter",
+                "package": "Low-Profile Metallic Case (10 W)",
+                "temp_range": "-40°C to +105°C",
+                "topology_en": "Isolated Fixed-Output DC-DC Module",
+                "topology_ru": "Изолированный DC-DC модуль (фиксированный выход)",
+                "features_en": "1500 VDC isolation, EMI Y-cap support, ON/OFF control, OCP & short-circuit protection",
+                "features_ru": "Изоляция 1500 В DC, поддержка Y-конд. ЭМС, вход ON/OFF, защита от КЗ и перегрузки"
+            },
+            "MPM3551CGQWE-AEC1": {
+                "manufacturer": "MPS",
+                "package": "QFN-19 (3 mm x 5 mm, Wettable Flank)",
+                "temp_range": "-40°C to +125°C (AEC-Q100)",
+                "topology_en": "Synchronous Buck Module (FCCM, Integrated Inductor)",
+                "topology_ru": "Синхронный Buck модуль (FCCM, встроенный дроссель)",
+                "features_en": "AEC-Q100, forced continuous conduction mode (low ripple), integrated 1.0 uH L1, PG",
+                "features_ru": "AEC-Q100, режим FCCM (низкие пульсации), встроенный дроссель 1.0 мкГн, выход PG"
+            },
+            "MPM3551GQWE-AEC1": {
+                "manufacturer": "MPS",
+                "package": "QFN-19 (3 mm x 5 mm, Wettable Flank)",
+                "temp_range": "-40°C to +125°C (AEC-Q100)",
+                "topology_en": "Synchronous Buck Module (AAM, Integrated Inductor)",
+                "topology_ru": "Синхронный Buck модуль (AAM, встроенный дроссель)",
+                "features_en": "AEC-Q100, high light-load efficiency (AAM), integrated 1.0 uH L1, PG, internal SS",
+                "features_ru": "AEC-Q100, высокий КПД на малой нагрузке (AAM), встроенный дроссель 1.0 мкГн, PG"
+            },
+            "RPL-10-T": {
+                "manufacturer": "RECOM Power",
+                "package": "LGA-21 (5 mm x 5 mm x 1.6 mm)",
+                "temp_range": "-40°C to +125°C",
+                "topology_en": "Synchronous Buck Power Module (Integrated Inductor)",
+                "topology_ru": "Синхронный Buck модуль (встроенный дроссель)",
+                "features_en": "10 A high-density LGA module, integrated 1.0 uH inductor, OCP, OVP, OTP, PG",
+                "features_ru": "Высокоплотный модуль 10 А в LGA, встроенный дроссель 1.0 мкГн, OCP/OVP/OTP, PG"
+            },
+            "RPX-1.5Q": {
+                "manufacturer": "RECOM Power",
+                "package": "QFN-11 (3 mm x 5 mm x 1.6 mm)",
+                "temp_range": "-40°C to +125°C (AEC-Q100)",
+                "topology_en": "Synchronous Buck Module (Integrated Inductor)",
+                "topology_ru": "Синхронный Buck модуль (встроенный дроссель)",
+                "features_en": "AEC-Q100, integrated 2.2 uH shielded inductor, C_FF for Vout < 2 V, PG, EN",
+                "features_ru": "AEC-Q100, встроенный экранированный дроссель 2.2 мкГн, C_FF при Vout < 2 В, PG"
+            },
+            "RPX-4.0-R": {
+                "manufacturer": "RECOM Power",
+                "package": "QFN-24 (5 mm x 5.5 mm x 4.1 mm)",
+                "temp_range": "-40°C to +105°C",
+                "topology_en": "Synchronous Buck Module (Integrated Inductor)",
+                "topology_ru": "Синхронный Buck модуль (встроенный дроссель)",
+                "features_en": "4 A output, integrated 2.2 uH inductor, COT control, PG, UVLO, OCP, OTP",
+                "features_ru": "Ток 4 А, встроенный дроссель 2.2 мкГн, управление COT, PG, UVLO, OCP, OTP"
+            },
+            "RSDW08F-03": {
+                "manufacturer": "MEAN WELL",
+                "package": "DIP-24 (31.8 mm x 20.3 mm)",
+                "temp_range": "-40°C to +85°C (EN50155 Railway)",
+                "topology_en": "Isolated Railway DC-DC Module (Fixed 3.3 V)",
+                "topology_ru": "Изолированный ж/д DC-DC модуль (фиксир. 3.3 В)",
+                "features_en": "EN50155 railway certified, 4:1 input, 1500 VDC isolation, remote ON/OFF, OCP/OVP",
+                "features_ru": "Ж/д стандарт EN50155, вход 4:1, изоляция 1500 В DC, вход ON/OFF, защита OCP/OVP"
+            },
+            "RSK-2412SRUW/H3/ADJ": {
+                "manufacturer": "RECOM Power",
+                "package": "SIP-8 (21.8 mm x 9.2 mm x 11.1 mm)",
+                "temp_range": "-40°C to +95°C",
+                "topology_en": "Isolated 8:1 Wide-Input DC-DC Module (TRIM)",
+                "topology_ru": "Изолированный DC-DC модуль 8:1 (подстройка TRIM)",
+                "features_en": "8:1 ultra-wide input (4.5-36 V), 3000 VDC isolation, TRIM 3.3-17 V, remote CTRL",
+                "features_ru": "Сверхширокий вход 8:1 (4.5-36 В), изоляция 3000 В DC, TRIM 3.3-17 В, вход CTRL"
+            },
+            "SN6507DGQR": {
+                "manufacturer": "Texas Instruments",
+                "package": "HVSSOP-10 (DGQ, Thermal Pad)",
+                "temp_range": "-40°C to +125°C",
+                "topology_en": "Isolated Push-Pull Transformer Driver",
+                "topology_ru": "Изолированный Push-Pull драйвер трансформатора",
+                "features_en": "36 V / 0.5 A push-pull driver, programmable R_CLK, R_ILIM, C_SS, duty-cycle R_DC",
+                "features_ru": "Драйвер 36 В / 0.5 А, программируемые R_CLK, R_ILIM, C_SS и скважность R_DC"
+            },
+            "TPS54561DPR": {
+                "manufacturer": "Texas Instruments",
+                "package": "WSON-10 (DPR, 4 mm x 4 mm Thermal Pad)",
+                "temp_range": "-40°C to +150°C (Tj)",
+                "topology_en": "Asynchronous Step-Down Buck (External L1 & D1)",
+                "topology_ru": "Асинхронный понижающий Buck (внешн. L1 и D1)",
+                "features_en": "Eco-mode pulse skipping, programmable fsw (RT/CLK) & Tss (SS/TR), 60 V / 5 A",
+                "features_ru": "Режим Eco-mode, программируемые fsw (RT/CLK) и Tss (SS/TR), 60 В / 5 А"
+            },
+            "TPSM33606S3QRDNRQ1": {
+                "manufacturer": "Texas Instruments",
+                "package": "HotRod QFN-11 (RDN, 3.5 mm x 4.5 mm)",
+                "temp_range": "-40°C to +125°C (AEC-Q100)",
+                "topology_en": "Automotive Synchronous Buck Module (Integrated L1)",
+                "topology_ru": "Автомобильный синхронный Buck модуль (встр. L1)",
+                "features_en": "AEC-Q100, ultra-low 1.2 uA Iq, integrated 3.3 uH L1, 2.2 MHz, C_VCC=1 uF, PG",
+                "features_ru": "AEC-Q100, сверхнизкий Iq 1.2 мкА, встр. дроссель 3.3 мкГн, 2.2 МГц, C_VCC=1 мкФ"
+            },
+            "TPSM5601R5HEXTRDAR": {
+                "manufacturer": "Texas Instruments",
+                "package": "QFN-15 (RDA, 5 mm x 5.5 mm)",
+                "temp_range": "-55°C to +125°C (Extended Temp)",
+                "topology_en": "Synchronous Buck Module (Extended Temp, Integrated L1)",
+                "topology_ru": "Синхронный Buck модуль (расш. темп., встр. L1)",
+                "features_en": "-55°C..+125°C extended temp, 60 V input, integrated 15 uH L1, 1 MHz, PG",
+                "features_ru": "Расширенный диапазон -55..+125°C, вход 60 В, встроенный дроссель 15 мкГн, 1 МГц"
+            },
+            "TPSM5601R5HRDAR": {
+                "manufacturer": "Texas Instruments",
+                "package": "HotRod QFN-15 (RDA, 5 mm x 5.5 mm)",
+                "temp_range": "-40°C to +125°C",
+                "topology_en": "Synchronous Buck HotRod Module (Integrated L1)",
+                "topology_ru": "Синхронный Buck модуль HotRod (встр. L1)",
+                "features_en": "60 V / 1.5 A HotRod module, integrated 10 uH shielded L1, low EMI, 1 MHz, PG",
+                "features_ru": "Модуль HotRod 60 В / 1.5 А, встр. дроссель 10 мкГн, низкие ЭМП, 1 МГц, PG"
+            },
+            "VDMC25B05": {
+                "manufacturer": "Voltbricks",
+                "package": "1/32 Brick (23.4 mm x 19.1 mm)",
+                "temp_range": "-40°C to +100°C",
+                "topology_en": "Isolated DC-DC Brick Module (TRIM Adjustable)",
+                "topology_ru": "Изолированный DC-DC модуль 1/32 Brick (TRIM)",
+                "features_en": "25 W output, 2000 VDC isolation, TRIM 4.0-5.5 V, remote ON/OFF, OCP/OVP/OTP",
+                "features_ru": "Мощность 25 Вт, изоляция 2000 В DC, подстройка 4.0-5.5 В, ON/OFF, OCP/OVP/OTP"
+            },
+            "VDN5V05": {
+                "manufacturer": "Voltbricks",
+                "package": "SIP-8 (21.8 mm x 9.6 mm x 11.2 mm)",
+                "temp_range": "-40°C to +105°C",
+                "topology_en": "Isolated Fixed-Output DC-DC Module (5 V)",
+                "topology_ru": "Изолированный DC-DC модуль (фиксир. 5 В)",
+                "features_en": "5 W output, 1500 VDC isolation, compact SIP-8, ON/OFF control, short-circuit protection",
+                "features_ru": "Мощность 5 Вт, изоляция 1500 В DC, компактный SIP-8, вход ON/OFF, защита от КЗ"
+            },
+            "VDN5V09": {
+                "manufacturer": "Voltbricks",
+                "package": "SIP-8 (21.8 mm x 9.6 mm x 11.2 mm)",
+                "temp_range": "-40°C to +105°C",
+                "topology_en": "Isolated Fixed-Output DC-DC Module (9 V)",
+                "topology_ru": "Изолированный DC-DC модуль (фиксир. 9 В)",
+                "features_en": "5 W output, 1500 VDC isolation, 600 kHz, compact SIP-8, ON/OFF control",
+                "features_ru": "Мощность 5 Вт, изоляция 1500 В DC, 600 кГц, компактный SIP-8, вход ON/OFF"
+            },
+            "VDR10V05": {
+                "manufacturer": "Voltbricks",
+                "package": "DIP-24 / Shielded Metal Case (10 W)",
+                "temp_range": "-40°C to +100°C",
+                "topology_en": "Isolated Fixed-Output DC-DC Module (5 V)",
+                "topology_ru": "Изолированный DC-DC модуль (фиксир. 5 В)",
+                "features_en": "10 W output, 750 VDC isolation, 10 nF EMI Y-cap, remote ON/OFF, OCP/SCP",
+                "features_ru": "Мощность 10 Вт, изоляция 750 В DC, Y-конд. 10 нФ, вход ON/OFF, защита от КЗ"
+            },
+            "VDR250V09": {
+                "manufacturer": "Voltbricks",
+                "package": "High-Power Copper-Flange Case (250 W)",
+                "temp_range": "-40°C to +100°C (Baseplate)",
+                "topology_en": "High-Power Isolated DC-DC Module (9 V)",
+                "topology_ru": "Мощный изолированный DC-DC модуль (9 В)",
+                "features_en": "250 W / 27.7 A output, 750 VDC isolation, copper flange heatsink mount, 10 nF Y-cap",
+                "features_ru": "Мощность 250 Вт / 27.7 А, изоляция 750 В DC, медный фланец под радиатор, Y-конд. 10 нФ"
+            },
+            "VDRI10W05": {
+                "manufacturer": "Voltbricks",
+                "package": "DIP-16 (23.8 mm x 13.7 mm)",
+                "temp_range": "-40°C to +100°C",
+                "topology_en": "Isolated 4:1 Wide-Input DC-DC Module (5 V)",
+                "topology_ru": "Изолированный DC-DC модуль 4:1 (фиксир. 5 В)",
+                "features_en": "18-75 V wide input (4:1), 10 W, 1500 VDC isolation, 3.3 nF Y-cap, ON/OFF",
+                "features_ru": "Широкий вход 18-75 В (4:1), 10 Вт, изоляция 1500 В DC, Y-конд. 3.3 нФ, ON/OFF"
+            },
+            "VDV50-1E12": {
+                "manufacturer": "Voltbricks",
+                "package": "Low-Profile Metal Case (50 W)",
+                "temp_range": "-40°C to +100°C",
+                "topology_en": "Ultra-Wide Input Isolated DC-DC Module (TRIM)",
+                "topology_ru": "Изолированный DC-DC модуль со сверхшироким входом (TRIM)",
+                "features_en": "9-70 V input, 50 W / 4.16 A, 500 VAC isolation, TRIM ±5% (11.4-12.6 V), 4.7 nF Y-cap",
+                "features_ru": "Вход 9-70 В, 50 Вт / 4.16 А, изоляция 500 В AC, TRIM ±5% (11.4-12.6 В), Y-конд. 4.7 нФ"
+            },
+            "ADM7150ACPZ-3.3": {
+                "manufacturer": "Analog Devices",
+                "package": "LFCSP-8 (3 mm x 3 mm, Exposed Pad)",
+                "temp_range": "-40°C to +125°C",
+                "topology_en": "Ultralow-Noise High-PSRR RF Linear LDO",
+                "topology_ru": "Ультрамалошумящий RF линейный LDO (высокий PSRR)",
+                "features_en": "1.0 uVrms output noise, >90 dB PSRR, requires C_REG/C_BYP=10 uF and C_REF=1 uF",
+                "features_ru": "Шум 1.0 мкВrms, PSRR >90 дБ, требуются C_REG/C_BYP=10 мкФ и C_REF=1 мкФ"
+            },
+            "ADM7172ACPZ-3.3-R7": {
+                "manufacturer": "Analog Devices",
+                "package": "LFCSP-8 (3 mm x 3 mm, Exposed Pad)",
+                "temp_range": "-40°C to +125°C",
+                "topology_en": "High-PSRR Low-Noise Linear LDO (Adj. Soft-Start)",
+                "topology_ru": "Малошумящий линейный LDO (настраиваемый мягкий пуск)",
+                "features_en": "2 A output, 172 mV dropout, programmable C_SS soft-start, SENSE pin, 5 uVrms noise",
+                "features_ru": "Ток 2 А, падение 172 мВ, внешний C_SS, вывод SENSE, низкий шум 5 мкВrms"
+            },
+            "BD33HC5VEFJ-ME2": {
+                "manufacturer": "ROHM Semiconductor",
+                "package": "HTSOP-J8 (Exposed Thermal Pad)",
+                "temp_range": "-40°C to +125°C (AEC-Q100)",
+                "topology_en": "Automotive Fixed-Output Linear LDO",
+                "topology_ru": "Автомобильный линейный LDO (фиксир. выход)",
+                "features_en": "AEC-Q100 automotive grade, 1.5 A output, EN pin, OCP and thermal shutdown (TSD)",
+                "features_ru": "Автомобильный AEC-Q100, ток 1.5 А, вход EN, защита от перегрузки по току и перегрева"
+            },
+            "HX1118D-5033RG": {
+                "manufacturer": "HGC",
+                "package": "ESOP-8 (Exposed Thermal Pad)",
+                "temp_range": "-40°C to +125°C",
+                "topology_en": "Dual Fixed-Output Linear LDO (5.0 V & 3.3 V)",
+                "topology_ru": "Двойной линейный LDO (фиксир. 5.0 В и 3.3 В)",
+                "features_en": "Two independent 1 A fixed rails (5.0 V / 3.3 V), current limit & thermal protection",
+                "features_ru": "Два независимых канала по 1 А (5.0 В / 3.3 В), ограничение тока и термозащита"
+            },
+            "LT3030HUFD": {
+                "manufacturer": "Analog Devices",
+                "package": "QFN-28 (4 mm x 5 mm, Exposed Pad)",
+                "temp_range": "-40°C to +150°C (H-Grade)",
+                "topology_en": "Dual Adjustable Low-Noise Linear LDO",
+                "topology_ru": "Двойной регулируемый малошумящий линейный LDO",
+                "features_en": "Dual independent 750 mA / 250 mA channels, Vref=1.22 V, independent SHDN1/SHDN2",
+                "features_ru": "Два независимых канала 750 мА / 250 мА, Vref=1.22 В, раздельные SHDN1/SHDN2"
+            },
+            "MCP1700T-1802E/TT": {
+                "manufacturer": "Microchip",
+                "package": "SOT-23-3 (3-Pin)",
+                "temp_range": "-40°C to +125°C",
+                "topology_en": "Ultralow-Iq Fixed Linear LDO (1.8 V)",
+                "topology_ru": "Линейный LDO со сверхнизким Iq (фиксир. 1.8 В)",
+                "features_en": "1.6 uA quiescent current, 150 mV dropout, stable with 1 uF ceramic Cin/Cout, 3-pin",
+                "features_ru": "Ток потребления 1.6 мкА, падение 150 мВ, стабилен с 1 мкФ керамикой, 3 вывода"
+            },
+            "MCP1700T-3302E/TT": {
+                "manufacturer": "Microchip",
+                "package": "SOT-23-3 (3-Pin)",
+                "temp_range": "-40°C to +125°C",
+                "topology_en": "Ultralow-Iq Fixed Linear LDO (3.3 V)",
+                "topology_ru": "Линейный LDO со сверхнизким Iq (фиксир. 3.3 В)",
+                "features_en": "1.6 uA quiescent current, 178 mV dropout, 250 mA max, stable with 1 uF ceramic caps",
+                "features_ru": "Ток потребления 1.6 мкА, падение 178 мВ, до 250 мА, стабилен с 1 мкФ керамикой"
+            },
+            "NCV8187AMLE330TCG": {
+                "manufacturer": "onsemi",
+                "package": "DFNW8 (3 mm x 3 mm, Wettable Flank)",
+                "temp_range": "-40°C to +125°C (AEC-Q100)",
+                "topology_en": "Automotive Ultra-Low-Dropout Linear LDO (3.3 V)",
+                "topology_ru": "Автомобильный LDO со сверхмалым падением (3.3 В)",
+                "features_en": "AEC-Q100, 135 mV dropout @ 1 A, 30 uA Iq, open-drain Power Good (PG), EN pin",
+                "features_ru": "AEC-Q100, падение 135 мВ при 1 А, Iq 30 мкА, выход Power Good (PG), вход EN"
+            },
+            "TLE4473GV53AUMA2": {
+                "manufacturer": "Infineon Technologies",
+                "package": "PG-DSO-12 (Exposed Thermal Pad)",
+                "temp_range": "-40°C to +150°C (AEC-Q100)",
+                "topology_en": "Automotive Dual Fixed-Output Linear LDO (3.3 V / 5.0 V)",
+                "topology_ru": "Автомобильный двойной LDO (фиксир. 3.3 В / 5.0 В)",
+                "features_en": "42 V automotive input, dual rails (3.3 V @ 300 mA & 5.0 V @ 180 mA), independent EN",
+                "features_ru": "Автом. вход до 42 В, 2 выхода (3.3 В / 300 мА и 5.0 В / 180 мА), раздельные EN"
+            },
+            "TPS70936QDBVRQ1": {
+                "manufacturer": "Texas Instruments",
+                "package": "SOT-23-5 (DBV)",
+                "temp_range": "-40°C to +125°C (AEC-Q100)",
+                "topology_en": "High-Voltage Ultra-Low-Iq Automotive Linear LDO",
+                "topology_ru": "Высоковольтный автом. LDO со сверхнизким Iq",
+                "features_en": "30 V input rating, 1.4 uA Iq, reverse-current protection, EN internal pull-up (<=6.5 V)",
+                "features_ru": "Вход до 30 В, Iq 1.4 мкА, защита от обратного тока, EN с внутр. подтяжкой (<=6.5 В)"
+            },
+            "XC6206P182MR": {
+                "manufacturer": "UMW",
+                "package": "SOT-23-3 (3-Pin)",
+                "temp_range": "-40°C to +85°C",
+                "topology_en": "Low-Power CMOS Fixed Linear LDO (1.8 V)",
+                "topology_ru": "Малопотребляющий КМОП линейный LDO (фиксир. 1.8 В)",
+                "features_en": "Ultra-compact 3-pin SOT-23, 7 uA Iq, 200 mV dropout, 250 mA max, current limiting",
+                "features_ru": "Компактный 3-выв. SOT-23, Iq 7 мкА, падение 200 мВ, до 250 мА, защита по току"
+            }
+        }
+
+    def build_ic_specs_rows(self, ic_name, lang=None):
+        """Build an ordered list of (parameter, value) technical specification tuples for an IC."""
+        active_lang = lang or self.lang
+        t = self.translations[active_lang]
+        sp = t["specs_labels"]
+        cfg = self.ic_profiles[ic_name]
+        meta = self.ic_datasheet_meta[ic_name]
+
+        u_v = t["sch_unit_v"]
+        u_mv = t["sch_unit_mv"]
+        u_a = t["sch_unit_a"]
+        u_khz = t["sch_unit_khz"]
+        u_ms = t["sch_unit_ms"]
+        u_uh = t["sch_unit_uh"]
+        u_uf = t["sch_unit_uf"]
+        u_w = t["sch_unit_w"]
+        u_mohm = sp["unit_mohm"]
+        u_degc = sp["unit_degc"]
+
+        is_dual = cfg.get("is_dual_output", False)
+        is_iso = cfg.get("is_isolated_module", False)
+        is_pp = cfg.get("is_push_pull_driver", False)
+
+        rows = [
+            (sp["part_number"], f"{ic_name} ({cfg['regulator_type']})"),
+            (sp["manufacturer"], meta["manufacturer"]),
+            (sp["regulator_type"], cfg["regulator_type"]),
+            (sp["topology"], meta["topology_ru"] if active_lang == "ru" else meta["topology_en"]),
+            (sp["package"], meta["package"]),
+            (sp["temp_range"], meta["temp_range"]),
+            (sp["vin_range"], f"{cfg['vin_min_lim']} - {cfg['vin_max_lim']} {u_v}")
+        ]
+
+        if is_dual:
+            if cfg["fixed_vout"]:
+                vout_val = (
+                    f"CH1: {cfg['def_vout']:.2f} {u_v} ({sp['fixed']}) | "
+                    f"CH2: {cfg['def_vout2']:.2f} {u_v} ({sp['fixed']})"
+                )
+            else:
+                vout_val = (
+                    f"CH1: {cfg['vout_min_lim']}-{cfg['vout_max_lim']} {u_v} | "
+                    f"CH2: {cfg['vout2_min_lim']}-{cfg['vout2_max_lim']} {u_v}"
+                )
+        elif cfg["fixed_vout"]:
+            vout_val = f"{cfg['def_vout']:.2f} {u_v} ({sp['fixed']})"
+        elif is_iso and cfg.get("trim_mode"):
+            vout_val = f"{cfg['vout_min_lim']} - {cfg['vout_max_lim']} {u_v} ({sp['nominal']}: {cfg['def_vout']} {u_v}, TRIM)"
+        else:
+            vout_val = f"{cfg['vout_min_lim']} - {cfg['vout_max_lim']} {u_v} ({sp['adjustable']})"
+        rows.append((sp["vout_range"], vout_val))
+
+        if is_dual:
+            iout_val = f"CH1: {cfg['iout_max_lim']} {u_a} | CH2: {cfg['iout2_max_lim']} {u_a}"
+            p_max_nom = cfg["def_vout"] * cfg["iout_max_lim"] + cfg["def_vout2"] * cfg["iout2_max_lim"]
+        else:
+            iout_val = f"{cfg['iout_max_lim']} {u_a}"
+            p_max_nom = cfg["def_vout"] * cfg["iout_max_lim"]
+        rows.append((sp["iout_max"], iout_val))
+        rows.append((sp["pout_nom_max"], f"{p_max_nom:.1f} {u_w}" if p_max_nom >= 10 else f"{p_max_nom:.2f} {u_w}"))
+
+        if cfg["is_ldo"]:
+            fsw_val = sp["ldo_dc"]
+        elif cfg["fixed_fsw"]:
+            fsw_val = f"{cfg['def_fsw']:.0f} {u_khz} ({sp['fixed']})"
+        else:
+            fsw_val = f"{cfg['fsw_min_lim']:.0f} - {cfg['fsw_max_lim']:.0f} {u_khz} ({sp['programmable']})"
+        rows.append((sp["fsw"], fsw_val))
+
+        if cfg["is_ldo"]:
+            vdo = cfg["v_dropout"]
+            rows.append((sp["v_dropout"], f"{round(vdo * 1000)} {u_mv} ({vdo:.3f} {u_v})"))
+
+        if is_iso:
+            iso_v = cfg.get("isolation_vdc", 1500)
+            iso_u = cfg.get("isolation_unit", "VDC")
+            rows.append((sp["isolation"], f"{iso_v} {iso_u}"))
+
+        if cfg["has_integrated_inductor"]:
+            rows.append((sp["integrated_l"], f"{cfg['l_int_uh']:.1f} {u_uh} ({sp['internal']})"))
+
+        if not cfg["fixed_vout"] and not is_iso and not is_pp and cfg["vref"] > 0:
+            rows.append((sp["vref"], f"{cfg['vref']} {u_v}"))
+
+        if not cfg["is_ldo"] and not is_iso and cfg["rds_on"] > 0:
+            if cfg["is_synchronous"] and cfg["rds_ls"] > 0:
+                rds_txt = f"HS: {round(cfg['rds_on'] * 1000)} {u_mohm} / LS: {round(cfg['rds_ls'] * 1000)} {u_mohm}"
+            else:
+                rds_txt = f"{round(cfg['rds_on'] * 1000)} {u_mohm}"
+            rows.append((sp["rds_on"], rds_txt))
+
+        iq = cfg["i_q"]
+        if iq < 1e-3:
+            iq_ua = iq * 1e6
+            iq_str = f"{iq_ua:.1f} {'мкА' if active_lang == 'ru' else 'uA'}" if iq_ua < 10 else f"{round(iq_ua)} {'мкА' if active_lang == 'ru' else 'uA'}"
+        else:
+            iq_ma = iq * 1e3
+            iq_str = f"{iq_ma:.1f} {'мА' if active_lang == 'ru' else 'mA'}" if iq_ma < 10 else f"{iq_ma:.0f} {'мА' if active_lang == 'ru' else 'mA'}"
+        rows.append((sp["quiescent_current"], iq_str))
+
+        if cfg["internal_ss"]:
+            ss_val = f"{sp['internal']} (~{cfg['def_tss']} {u_ms})"
+        else:
+            ss_val = f"{cfg['tss_min_lim']} - {cfg['tss_max_lim']} {u_ms} ({sp['programmable']})"
+        rows.append((sp["soft_start"], ss_val))
+
+        if is_dual:
+            cout_str = f"{cfg['cout_min_floor']} / {cfg.get('cout2_min_floor', cfg['cout_min_floor'])} {u_uf}"
+        elif cfg["cout_min_floor"] > 0:
+            cout_str = f"{cfg['cout_min_floor']} {u_uf}"
+        else:
+            cout_str = sp["calculated"]
+        rows.append((sp["min_caps"], f"Cin >= {cfg['cin_min_floor']} {u_uf} | Cout >= {cout_str}"))
+
+        rows.append((sp["r_theta_ja"], f"{cfg['r_theta_base']:.1f} {u_degc}/{u_w}"))
+        rows.append((sp["features"], meta["features_ru"] if active_lang == "ru" else meta["features_en"]))
+        return rows
+
+    def show_ic_specs_window(self):
+        """Open a dark-themed dialog window displaying the technical specifications table for the selected IC."""
+        t = self.translations[self.lang]
+        ic_name = self.get_selected_ic_name()
+        ic_label_full = self.ic_var.get()
+        rows = self.build_ic_specs_rows(ic_name, self.lang)
+
+        win = tk.Toplevel(self.root)
+        win.title(t["specs_win_title"].format(ic=ic_label_full))
+        win.geometry("760x580+80+60")
+        win.configure(bg=self.bg_color)
+        win.transient(self.root)
+
+        header = tk.Label(
+            win,
+            text=t["specs_win_title"].format(ic=ic_label_full),
+            bg="#0B1120",
+            fg="#FFFFFF",
+            font=("Segoe UI", 11, "bold"),
+            anchor="w",
+            padx=14,
+            pady=10
+        )
+        header.pack(fill=tk.X)
+
+        table_frame = tk.Frame(win, bg=self.bg_color)
+        table_frame.pack(fill=tk.BOTH, expand=True, padx=12, pady=10)
+
+        tree = ttk.Treeview(
+            table_frame,
+            columns=("param", "value"),
+            show="headings",
+            style="Specs.Treeview"
+        )
+        tree.heading("param", text=t["specs_col_param"], anchor="w")
+        tree.heading("value", text=t["specs_col_value"], anchor="w")
+        tree.column("param", width=270, anchor="w", stretch=False)
+        tree.column("value", width=445, anchor="w", stretch=True)
+
+        yscroll = ttk.Scrollbar(table_frame, orient=tk.VERTICAL, command=tree.yview)
+        tree.configure(yscrollcommand=yscroll.set)
+        tree.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
+        yscroll.pack(side=tk.RIGHT, fill=tk.Y)
+
+        tree.tag_configure("even", background="#0B101C", foreground="#FFFFFF")
+        tree.tag_configure("odd", background="#111827", foreground="#FFFFFF")
+
+        for idx, (param, val) in enumerate(rows):
+            tag = "even" if idx % 2 == 0 else "odd"
+            tree.insert("", tk.END, values=(param, val), tags=(tag,))
+
+        footer = tk.Frame(win, bg=self.bg_color)
+        footer.pack(fill=tk.X, padx=12, pady=(0, 12))
+        btn_close = tk.Button(
+            footer,
+            text=t["specs_btn_close"],
+            bg=self.blue_color,
+            fg=self.fg_color,
+            activebackground=self.blue_active,
+            activeforeground=self.fg_color,
+            font=("Segoe UI", 9, "bold"),
+            bd=0,
+            padx=18,
+            pady=6,
+            cursor="hand2",
+            command=win.destroy
+        )
+        btn_close.pack(side=tk.RIGHT)
+        win.bind("<Escape>", lambda _e: win.destroy())
+
+    def draw_ic_specs_page(self, fig, ic_name, ic_label_full, t):
+        """Render the IC technical specifications table onto an A4 Matplotlib figure for PDF export."""
+        rows = self.build_ic_specs_rows(ic_name, self.lang)
+        fig.text(
+            0.06, 0.955,
+            t["pdf_specs_title"].format(ic=ic_label_full),
+            fontsize=13, fontweight="bold", color="#000000", family="DejaVu Sans"
+        )
+        ax_tbl = fig.add_axes([0.06, 0.06, 0.88, 0.865])
+        ax_tbl.axis("off")
+
+        cell_text = []
+        for param, val in rows:
+            wrapped_param = "\n".join(textwrap.wrap(param, width=28))
+            wrapped_val = "\n".join(textwrap.wrap(val, width=48))
+            cell_text.append([wrapped_param, wrapped_val])
+
+        table = ax_tbl.table(
+            cellText=cell_text,
+            colLabels=[t["specs_col_param"], t["specs_col_value"]],
+            colWidths=[0.36, 0.64],
+            cellLoc="left",
+            colLoc="left",
+            loc="upper center"
+        )
+        table.auto_set_font_size(False)
+        table.set_fontsize(8.5)
+
+        for (r_idx, c_idx), cell in table.get_celld().items():
+            cell.set_edgecolor("#CBD5E1")
+            cell.set_linewidth(0.8)
+            if r_idx == 0:
+                cell.set_facecolor("#0F172A")
+                cell.get_text().set_color("#FFFFFF")
+                cell.get_text().set_fontweight("bold")
+                cell.get_text().set_family("DejaVu Sans")
+                cell.set_height(0.042)
+            else:
+                cell.set_facecolor("#FFFFFF" if r_idx % 2 == 1 else "#F8FAFC")
+                cell.get_text().set_color("#0F172A" if c_idx == 1 else "#334155")
+                cell.get_text().set_family("DejaVu Sans Mono" if c_idx == 1 else "DejaVu Sans")
+                if c_idx == 0:
+                    cell.get_text().set_fontweight("bold")
+                n_lines = max(cell_text[r_idx - 1][0].count("\n"), cell_text[r_idx - 1][1].count("\n")) + 1
+                cell.set_height(0.038 if n_lines == 1 else 0.038 + 0.018 * (n_lines - 1))
+
     def export_pdf_report(self):
-        """Generate and save a 3-page PDF engineering report containing results, plots, and schematic."""
+        """Generate and save a 4-page PDF engineering report containing results, IC technical specs, plots, and schematic."""
         t = self.translations[self.lang]
         if self.is_cleared or not self.last_output_lines or self.last_plot_data is None:
             self.calculate()
@@ -2507,7 +3132,12 @@ class TPS54561CalculatorApp:
                                family="DejaVu Sans Mono", va="top")
                 pdf.savefig(fig_page1)
 
-                # Page 2: All 3 Converter Performance Plots
+                # Page 2: IC Technical Specifications Table
+                fig_page_specs = Figure(figsize=(8.27, 11.69), dpi=150, facecolor="#FFFFFF")
+                self.draw_ic_specs_page(fig_page_specs, ic_name, ic_label_full, t)
+                pdf.savefig(fig_page_specs)
+
+                # Page 3: All 3 Converter Performance Plots
                 fig_page2 = Figure(figsize=(8.27, 11.69), dpi=150, facecolor="#FFFFFF")
                 fig_page2.suptitle(t["pdf_plots_title"].format(ic=ic_name), fontsize=12, fontweight="bold",
                                    color="#000000", y=0.97, family="DejaVu Sans")
@@ -2540,7 +3170,7 @@ class TPS54561CalculatorApp:
                 fig_page2.tight_layout(rect=[0.03, 0.03, 0.97, 0.94], pad=2.0)
                 pdf.savefig(fig_page2)
 
-                # Page 3: Typical Application Schematic with Calculated Component Values
+                # Page 4: Typical Application Schematic with Calculated Component Values
                 if self.last_schematic_data is not None:
                     fig_page3 = Figure(figsize=(11.69, 8.27), dpi=150, facecolor="#FFFFFF")
                     ax_sch = fig_page3.add_axes([0.02, 0.03, 0.96, 0.94])

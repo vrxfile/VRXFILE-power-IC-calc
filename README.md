@@ -54,12 +54,13 @@ Sorted by regulator type (**DC-DC** first, then **LDO**) and alphabetically with
 
 ## Key Features
 
+- **IC Technical Specifications Table:** Dedicated **IC Specifications / Характеристики ИС** button opens a structured technical specifications table (manufacturer, topology, package, operating temperature, `Vin`/`Vout`/`Iout`, nominal max power, `fsw`, `Vdo`/isolation/integrated inductor/`Rds(on)`, `Iq`, soft-start, recommended `Cin`/`Cout`, `RθJA`, and datasheet features) for any of the 32 supported ICs.
 - **External Component Sizing (Sections 1–9):** Feedback dividers / TRIM resistors, inductor / transformer parameters, input and output capacitors (`Cin`, `Cout`, EMI Y-caps, auxiliary bypass caps), Schottky rectifiers, timing resistors (`R_T` / `R_CLK`), soft-start capacitors (`C_SS`), power loss & efficiency, and GND thermal polygon area.
 - **Dual-Output Support:** Independent calculations and dual-channel schematic rendering for dual-output LDOs (`HX1118D-5033RG`, `LT3030HUFD`, `TLE4473GV53AUMA2`).
 - **PCB Stackup Modeling:** Supports `1`, `2`, `4`, `6`, `8`, `12`, `14`, `16`, and `20` layers with `0.5 oz`, `1 oz`, `2 oz`, and `3 oz` copper thickness.
 - **Performance Curves:** Real-time 0–100% load curves for Efficiency (green), Input Current (blue), and Power Dissipation (red).
 - **Typical Application Schematics:** Generates annotated schematic images (`PNG` / `SVG`) with calculated component values for all supported topologies.
-- **Multi-Page PDF Reports:** Exports input parameters, full calculation breakdown, all 3 performance plots, and the application schematic into a single PDF document.
+- **4-Page PDF Reports:** Exports input parameters and full calculation breakdown (Page 1), the complete IC technical specifications table (Page 2), all 3 performance plots (Page 3), and the typical application schematic (Page 4) into a single PDF document.
 - **Bilingual UI:** Instant English / Russian (`EN` / `RU`) language toggle.
 
 ---
