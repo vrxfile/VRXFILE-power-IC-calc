@@ -16,7 +16,10 @@ from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 from matplotlib.backends.backend_pdf import PdfPages
 
 class TPS54561CalculatorApp:
+    """Tkinter desktop application for sizing external components of DC-DC and LDO power ICs."""
+
     def __init__(self, root):
+        """Initialize application state, IC profiles, translations, window geometry, and widgets."""
         self.root = root
         self.author_name = "Rostislav Varzar"
         self.author_emails = "vrxfile@mail.ru, vrxfile1987@gmail.com"
@@ -48,6 +51,7 @@ class TPS54561CalculatorApp:
         self.calculate()
 
     def build_ic_profiles(self):
+        """Return datasheet parameter profiles for all 32 supported DC-DC and LDO power ICs."""
         return {
             "TPS54561DPR": {
                 "regulator_type": "DC-DC",
@@ -1706,6 +1710,7 @@ class TPS54561CalculatorApp:
         }
 
     def build_translations(self):
+        """Return English (en) and Russian (ru) UI strings, labels, and report templates."""
         return {
             "en": {
                 "window_title": "Power IC Calculator — {ic}",
@@ -2044,6 +2049,7 @@ class TPS54561CalculatorApp:
         }
 
     def setup_styles(self):
+        """Configure custom dark-theme ttk combobox styles matching the black/blue/white palette."""
         style = ttk.Style()
         style.theme_use("clam")
         style.configure("TCombobox",
@@ -2058,6 +2064,7 @@ class TPS54561CalculatorApp:
                   selectforeground=[("readonly", self.fg_color)])
 
     def create_variables(self):
+        """Create sorted IC display entries and initialize Tkinter input and PCB state variables."""
         # Selected power IC list sorted by regulator type (DC-DC, then LDO) and alphabetically
         sorted_ic_items = sorted(
             self.ic_profiles.items(),
@@ -2089,6 +2096,7 @@ class TPS54561CalculatorApp:
         self.copper_var = tk.StringVar(value=self.translations[self.lang]["copper_values"][2])
 
     def create_slider_row(self, parent, label_text, var, min_val, max_val, step, row):
+        """Build a synchronized numeric entry and horizontal slider row for a parameter."""
         lbl = tk.Label(parent, text=label_text, bg=self.bg_color, fg=self.fg_color,
                        font=("Segoe UI", 9, "bold"), anchor="w")
         lbl.grid(row=row, column=0, columnspan=2, sticky="w", padx=8, pady=(4, 0))
@@ -2102,6 +2110,7 @@ class TPS54561CalculatorApp:
         entry.insert(0, f"{var.get():.2f}")
 
         def on_scale_change(val):
+            """Synchronize the numeric text entry when the slider position changes."""
             v = float(val)
             var.set(round(v, 2))
             entry.delete(0, tk.END)
@@ -2115,6 +2124,7 @@ class TPS54561CalculatorApp:
         scale.grid(row=row+1, column=1, padx=8, pady=(0, 4), sticky="ew")
 
         def on_entry_change(event=None):
+            """Validate, clamp, and apply manual text input to both the variable and slider."""
             try:
                 cur_min = float(scale.cget("from"))
                 cur_max = float(scale.cget("to"))
@@ -2136,6 +2146,7 @@ class TPS54561CalculatorApp:
         return entry, scale
 
     def create_widgets(self):
+        """Construct the main two-column Tkinter layout, input controls, action buttons, and plot canvas."""
         t = self.translations[self.lang]
 
         # Left panel: Input parameters and Calculation results
@@ -2292,9 +2303,11 @@ class TPS54561CalculatorApp:
         self.canvas.get_tk_widget().pack(fill=tk.BOTH, expand=True)
 
     def get_selected_ic_name(self):
+        """Extract the raw IC part number from the combobox display string."""
         return self.ic_var.get().split(" (")[0]
 
     def on_ic_change(self, event=None):
+        """Load datasheet limits and defaults for the newly selected IC and trigger recalculation."""
         ic_name = self.get_selected_ic_name()
         ic_cfg = self.ic_profiles[ic_name]
         t = self.translations[self.lang]
@@ -2358,6 +2371,7 @@ class TPS54561CalculatorApp:
         self.calculate()
 
     def toggle_language(self):
+        """Switch the interface language between English and Russian while preserving current selections."""
         old_lang = self.lang
         new_lang = "ru" if self.lang == "en" else "en"
 
@@ -2412,6 +2426,7 @@ class TPS54561CalculatorApp:
             self.calculate()
 
     def show_author_info(self):
+        """Display the author, contact emails, version, and supported IC catalog dialog."""
         t = self.translations[self.lang]
         messagebox.showinfo(
             t["author_title"],
@@ -2423,6 +2438,7 @@ class TPS54561CalculatorApp:
         )
 
     def export_pdf_report(self):
+        """Generate and save a 3-page PDF engineering report containing results, plots, and schematic."""
         t = self.translations[self.lang]
         if self.is_cleared or not self.last_output_lines or self.last_plot_data is None:
             self.calculate()
@@ -2536,7 +2552,7 @@ class TPS54561CalculatorApp:
             messagebox.showerror(t["pdf_error_title"], t["pdf_error_msg"].format(exc))
 
     def draw_schematic_on_axes(self, ax, data, t):
-        # Render typical application schematic diagram with calculated component values
+        """Render the typical application schematic diagram with calculated values onto a Matplotlib axes."""
         ax.clear()
         ax.set_xlim(0, 1600)
         ax.set_ylim(0, 960)
@@ -2556,23 +2572,28 @@ class TPS54561CalculatorApp:
         c_fb = "#0284C7"
 
         def wire(pts, color=c_wire, lw=2.0):
+            """Draw a polyline schematic wire connecting the given (x, y) coordinates."""
             xs = [pt[0] for pt in pts]
             ys = [pt[1] for pt in pts]
             ax.plot(xs, ys, color=color, linewidth=lw, solid_capstyle="round", solid_joinstyle="round", zorder=2)
 
         def junction(x, y, color=c_wire):
+            """Draw a filled electrical connection node dot at (x, y)."""
             ax.add_patch(patches.Circle((x, y), 5.5, facecolor=color, edgecolor=color, zorder=5))
 
         def port(x, y, color=c_power):
+            """Draw a hollow terminal port circle at (x, y)."""
             ax.add_patch(patches.Circle((x, y), 8.5, facecolor="#FFFFFF", edgecolor=color, linewidth=2.2, zorder=6))
 
         def gnd(x, y):
+            """Draw a standard three-bar ground symbol anchored at (x, y)."""
             wire([(x, y), (x, y + 14)], c_wire, 1.8)
             wire([(x - 18, y + 14), (x + 18, y + 14)], c_wire, 1.8)
             wire([(x - 12, y + 22), (x + 12, y + 22)], c_wire, 1.8)
             wire([(x - 6, y + 30), (x + 6, y + 30)], c_wire, 1.8)
 
         def cap_v(x, y_top, y_bot, side, des, val1, val2=None, y_center=None):
+            """Draw a vertical capacitor symbol with designator and value annotations."""
             ym = y_center if y_center is not None else (y_top + y_bot) / 2.0
             gap = 8.0
             ph = 22.0
@@ -2588,6 +2609,7 @@ class TPS54561CalculatorApp:
                 ax.text(tx, ym + 27, val2, fontsize=7.2, color=c_muted, ha=ha, va="center", family="DejaVu Sans Mono")
 
         def cap_h(x_left, x_right, y, des, val1):
+            """Draw a horizontal capacitor symbol with centered labels above the plates."""
             xm = (x_left + x_right) / 2.0
             gap = 7.0
             ph = 18.0
@@ -2599,6 +2621,7 @@ class TPS54561CalculatorApp:
             ax.text(xm, y - 22, val1, fontsize=8, fontweight="bold", color=c_value, ha="center", va="center", family="DejaVu Sans Mono")
 
         def res_v(x, y_top, y_bot, side, des, val1, val2=None, body_h=66.0):
+            """Draw a vertical IEC rectangular resistor symbol with side labels."""
             ym = (y_top + y_bot) / 2.0
             bh = body_h
             bw = 24.0
@@ -2614,6 +2637,7 @@ class TPS54561CalculatorApp:
                 ax.text(tx, ym + 29, val2, fontsize=7.2, color=c_muted, ha=ha, va="center", family="DejaVu Sans Mono")
 
         def inductor_h(x_left, x_right, y, des, val1, val2=None):
+            """Draw a horizontal shielded power inductor symbol with coil arcs and core bars."""
             coils = 4
             rad = 16.0
             total_w = coils * 2.0 * rad
@@ -2634,6 +2658,7 @@ class TPS54561CalculatorApp:
                 ax.text(xm, y + 28, val2, fontsize=7.2, color=c_muted, ha="center", va="center", family="DejaVu Sans Mono")
 
         def schottky_up(x, y_top, y_bot, des, val1, val2=None):
+            """Draw a vertical upward-pointing freewheeling Schottky diode symbol."""
             ym = (y_top + y_bot) / 2.0
             th = 30.0
             tw = 19.0
@@ -2650,6 +2675,7 @@ class TPS54561CalculatorApp:
                 ax.text(x + 26, ym + 28, val2, fontsize=7.2, color=c_muted, ha="left", va="center", family="DejaVu Sans Mono")
 
         def schottky_right(x_left, x_right, y, label_pos, des, val1):
+            """Draw a horizontal right-pointing secondary rectifier Schottky diode symbol."""
             xm = (x_left + x_right) / 2.0
             tw = 30.0
             th = 18.0
@@ -2666,6 +2692,7 @@ class TPS54561CalculatorApp:
             ax.text(xm, y_val, val1, fontsize=7.5, fontweight="bold", color=c_value, ha="center", va="center", family="DejaVu Sans Mono")
 
         def ic_box(x, y, w, h, title, sub, left_pins, right_pins, bot_pins, badges=None, badge_offset_y=106):
+            """Draw the main IC package rectangle with header bar, pin names, and internal spec badges."""
             ax.add_patch(patches.Rectangle((x, y), w, h, facecolor=c_ic_fill, edgecolor=c_wire, linewidth=2.2, zorder=3))
             ax.add_patch(patches.Rectangle((x, y), w, 52, facecolor="#0B1120", edgecolor=c_wire, linewidth=1.0, zorder=4))
             ax.text(x + w / 2.0, y + 26, title, fontsize=9.2, fontweight="bold", color="#FFFFFF",
@@ -3054,6 +3081,7 @@ class TPS54561CalculatorApp:
             gnd(x_gnd_ic, 765)
 
             def draw_vout_lbl(y_pos, name, v_val, i_val):
+                """Draw a right-side output terminal port and voltage/current annotation for a dual-LDO rail."""
                 port(x_vout, y_pos, c_power)
                 ax.text(x_vout + 10, y_pos - 40, name, fontsize=9.2, fontweight="bold", color=c_power,
                         ha="right", va="center", family="DejaVu Sans Mono")
@@ -3329,6 +3357,7 @@ class TPS54561CalculatorApp:
             wire([(ic_x + ic_w, y_sw2), (x_pri, y_sw2)], c_power, 2.2)
 
             def vert_winding(x_w, y_start, y_end, curve_right):
+                """Draw a vertical three-coil transformer winding section facing left or right."""
                 coils = 3
                 rad = (y_end - y_start) / (coils * 2.0)
                 for idx_c in range(coils):
@@ -3427,6 +3456,7 @@ class TPS54561CalculatorApp:
                 fontsize=7.4, color=c_muted, ha="right", va="center", family="DejaVu Sans Mono", zorder=3)
 
     def export_schematic_image(self, parent_window=None):
+        """Prompt for a file path and save the rendered schematic diagram as PNG or SVG."""
         t = self.translations[self.lang]
         if self.is_cleared or self.last_schematic_data is None:
             self.calculate()
@@ -3456,6 +3486,7 @@ class TPS54561CalculatorApp:
                                  parent=parent_window if parent_window is not None else self.root)
 
     def show_schematic_window(self):
+        """Open a modal preview window displaying the generated schematic with PNG/SVG export controls."""
         t = self.translations[self.lang]
         if self.is_cleared or self.last_schematic_data is None:
             self.calculate()
@@ -3492,6 +3523,7 @@ class TPS54561CalculatorApp:
         btn_close.pack(side=tk.RIGHT)
 
     def clear_results(self):
+        """Reset displayed calculation text, clear all three Matplotlib plots, and discard cached report data."""
         t = self.translations[self.lang]
         self.is_cleared = True
         self.last_output_lines = []
@@ -3511,6 +3543,7 @@ class TPS54561CalculatorApp:
         self.canvas.draw()
 
     def calculate(self):
+        """Validate user inputs, compute external component values and loss curves, and refresh UI plots."""
         t = self.translations[self.lang]
         ic_name = self.get_selected_ic_name()
         ic_cfg = self.ic_profiles[ic_name]
@@ -3716,6 +3749,7 @@ class TPS54561CalculatorApp:
         t_rise_s = (vin_nom * ic_cfg["t_rise_slope"] + ic_cfg["t_rise_base"]) * 1e-9
 
         def calc_converter_metrics(i_load, i_load2=0.0):
+            """Compute efficiency, input current, total power loss, and IC loss at a given load point."""
             i_total = i_load + (i_load2 if is_dual else 0.0)
             if i_total <= 1e-6:
                 i_no_load = (0.002 + 0.003 * (fsw_khz / 1000.0)) if is_push_pull else i_q
