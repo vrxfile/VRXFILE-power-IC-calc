@@ -61,6 +61,7 @@ Sorted by regulator type (**DC-DC** first, then **LDO**) and alphabetically with
 - **Performance Curves:** Real-time 0–100% load curves for Efficiency (green), Input Current (blue), and Power Dissipation (red).
 - **Typical Application Schematics:** Generates annotated schematic images (`PNG` / `SVG`) with calculated component values for all supported topologies.
 - **4-Page PDF Reports:** Exports input parameters and full calculation breakdown (Page 1), the complete IC technical specifications table (Page 2), all 3 performance plots (Page 3), and the typical application schematic (Page 4) into a single PDF document.
+- **Dark / Light Theme Toggle:** Instant switching between dark and light interface themes in both the web app (persisted in `localStorage`) and the Python desktop application (`THEME: LIGHT` / `THEME: DARK`).
 - **Bilingual UI:** Instant English / Russian (`EN` / `RU`) language toggle.
 
 ---

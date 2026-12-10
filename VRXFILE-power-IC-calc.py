@@ -26,6 +26,7 @@ class TPS54561CalculatorApp:
         self.author_emails = "vrxfile@mail.ru, vrxfile1987@gmail.com"
         self.app_version = "2.0.0"
         self.lang = "en"
+        self.theme = "dark"
         self.is_cleared = False
         self.last_output_lines = []
         self.last_plot_data = None
@@ -38,19 +39,67 @@ class TPS54561CalculatorApp:
         self.root.geometry("1260x920+10+10")
         # 1. Standard Windows window, disable maximize and resizing
         self.root.resizable(False, False)
-        self.root.configure(bg="#000000")
 
-        # Color scheme: black, blue, white
-        self.bg_color = "#000000"
-        self.fg_color = "#FFFFFF"
-        self.blue_color = "#0055FF"
-        self.blue_active = "#0033AA"
-        self.entry_bg = "#111122"
+        # Initialize active theme palette (defaults to dark theme)
+        palette = self.get_theme_palette(self.theme)
+        self.bg_color = palette["bg"]
+        self.fg_color = palette["fg"]
+        self.blue_color = palette["blue"]
+        self.blue_active = palette["blue_active"]
+        self.entry_bg = palette["entry_bg"]
+        self.root.configure(bg=self.bg_color)
 
         self.setup_styles()
         self.create_variables()
         self.create_widgets()
         self.calculate()
+
+    def get_theme_palette(self, theme_name=None):
+        """Return the color palette dictionary for the requested dark or light UI theme."""
+        mode = self.theme if theme_name is None else theme_name
+        if mode == "light":
+            return {
+                "bg": "#F1F5F9",
+                "fg": "#0F172A",
+                "blue": "#0055FF",
+                "blue_active": "#0033AA",
+                "entry_bg": "#FFFFFF",
+                "disabled_bg": "#E2E8F0",
+                "disabled_fg": "#64748B",
+                "trough_bg": "#CBD5E1",
+                "btn_secondary_bg": "#CBD5E1",
+                "btn_secondary_fg": "#0F172A",
+                "btn_secondary_active": "#94A3B8",
+                "specs_header_bg": "#E2E8F0",
+                "specs_header_fg": "#0F172A",
+                "tree_bg": "#FFFFFF",
+                "tree_fg": "#0F172A",
+                "tree_head_bg": "#E2E8F0",
+                "tree_head_fg": "#0055FF",
+                "tree_even_bg": "#FFFFFF",
+                "tree_odd_bg": "#F8FAFC",
+            }
+        return {
+            "bg": "#000000",
+            "fg": "#FFFFFF",
+            "blue": "#0055FF",
+            "blue_active": "#0033AA",
+            "entry_bg": "#111122",
+            "disabled_bg": "#1A1A2E",
+            "disabled_fg": "#94A3B8",
+            "trough_bg": "#111122",
+            "btn_secondary_bg": "#222233",
+            "btn_secondary_fg": "#FFFFFF",
+            "btn_secondary_active": "#333355",
+            "specs_header_bg": "#0B1120",
+            "specs_header_fg": "#FFFFFF",
+            "tree_bg": "#0E1320",
+            "tree_fg": "#FFFFFF",
+            "tree_head_bg": "#131C31",
+            "tree_head_fg": "#38BDF8",
+            "tree_even_bg": "#0B101C",
+            "tree_odd_bg": "#111827",
+        }
 
     def build_ic_profiles(self):
         """Return datasheet parameter profiles for all 32 supported DC-DC and LDO power ICs."""
@@ -1748,6 +1797,8 @@ class TPS54561CalculatorApp:
                 "btn_pdf": "PDF REPORT",
                 "btn_schematic": "SCHEMATIC (PNG)",
                 "btn_specs": "IC SPECS",
+                "btn_theme_light": "THEME: LIGHT",
+                "btn_theme_dark": "THEME: DARK",
                 "specs_win_title": "Technical Specifications — {ic}",
                 "specs_col_param": "Parameter",
                 "specs_col_value": "Specification",
@@ -1953,6 +2004,8 @@ class TPS54561CalculatorApp:
                 "btn_pdf": "ОТЧЕТ PDF",
                 "btn_schematic": "СХЕМА (PNG)",
                 "btn_specs": "ХАРАКТЕРИСТИКИ",
+                "btn_theme_light": "ТЕМА: СВЕТЛАЯ",
+                "btn_theme_dark": "ТЕМА: ТЕМНАЯ",
                 "specs_win_title": "Технические характеристики — {ic}",
                 "specs_col_param": "Параметр",
                 "specs_col_value": "Значение",
@@ -2127,28 +2180,30 @@ class TPS54561CalculatorApp:
         }
 
     def setup_styles(self):
-        """Configure custom dark-theme ttk combobox styles matching the black/blue/white palette."""
+        """Configure ttk combobox and Treeview styles matching the active dark or light theme."""
+        palette = self.get_theme_palette()
         style = ttk.Style()
         style.theme_use("clam")
         style.configure("TCombobox",
-                        fieldbackground=self.entry_bg,
-                        background=self.blue_color,
-                        foreground=self.fg_color,
-                        arrowcolor=self.fg_color,
-                        bordercolor=self.blue_color)
+                        fieldbackground=palette["entry_bg"],
+                        background=palette["blue"],
+                        foreground=palette["fg"],
+                        arrowcolor="#FFFFFF",
+                        bordercolor=palette["blue"])
         style.map("TCombobox",
-                  fieldbackground=[("readonly", self.entry_bg)],
-                  selectbackground=[("readonly", self.blue_color)],
-                  selectforeground=[("readonly", self.fg_color)])
+                  fieldbackground=[("readonly", palette["entry_bg"])],
+                  foreground=[("readonly", palette["fg"])],
+                  selectbackground=[("readonly", palette["blue"])],
+                  selectforeground=[("readonly", "#FFFFFF")])
         style.configure("Specs.Treeview",
-                        background="#0E1320",
-                        fieldbackground="#0E1320",
-                        foreground="#FFFFFF",
+                        background=palette["tree_bg"],
+                        fieldbackground=palette["tree_bg"],
+                        foreground=palette["tree_fg"],
                         rowheight=28,
                         font=("Consolas", 9))
         style.configure("Specs.Treeview.Heading",
-                        background="#131C31",
-                        foreground="#38BDF8",
+                        background=palette["tree_head_bg"],
+                        foreground=palette["tree_head_fg"],
                         font=("Segoe UI", 9, "bold"))
         style.map("Specs.Treeview",
                   background=[("selected", "#1D4ED8")],
@@ -2193,7 +2248,10 @@ class TPS54561CalculatorApp:
         lbl.grid(row=row, column=0, columnspan=2, sticky="w", padx=8, pady=(4, 0))
         self.slider_labels.append(lbl)
 
+        palette = self.get_theme_palette()
         entry = tk.Entry(parent, bg=self.entry_bg, fg=self.fg_color,
+                         disabledbackground=palette["disabled_bg"],
+                         disabledforeground=palette["disabled_fg"],
                          insertbackground=self.fg_color, font=("Consolas", 10, "bold"),
                          width=8, justify="right", bd=1, relief="solid",
                          highlightbackground=self.blue_color, highlightcolor=self.blue_color, highlightthickness=1)
@@ -2209,7 +2267,7 @@ class TPS54561CalculatorApp:
 
         scale = tk.Scale(parent, variable=var, from_=min_val, to=max_val, resolution=step,
                          orient=tk.HORIZONTAL, bg=self.bg_color, fg=self.fg_color,
-                         troughcolor=self.entry_bg, activebackground=self.blue_color,
+                         troughcolor=palette["trough_bg"], activebackground=self.blue_color,
                          highlightthickness=0, bd=0, showvalue=False, length=230,
                          command=on_scale_change)
         scale.grid(row=row+1, column=1, padx=8, pady=(0, 4), sticky="ew")
@@ -2244,6 +2302,7 @@ class TPS54561CalculatorApp:
         left_panel = tk.Frame(self.root, bg=self.bg_color, width=420)
         left_panel.pack(side=tk.LEFT, fill=tk.Y, padx=10, pady=10)
         left_panel.pack_propagate(False)
+        self.left_panel = left_panel
 
         # IC selection frame
         ic_frame = tk.LabelFrame(left_panel, text=t["ic_frame"], bg=self.bg_color,
@@ -2317,6 +2376,7 @@ class TPS54561CalculatorApp:
         # Primary control buttons (Calculate - sky blue, Clear - red, Exit - red)
         btn_frame = tk.Frame(left_panel, bg=self.bg_color)
         btn_frame.pack(fill=tk.X, pady=(0, 6))
+        self.btn_frame = btn_frame
 
         btn_calc = tk.Button(btn_frame, text=t["btn_calc"], bg="#38BDF8", fg="#000000",
                              activebackground="#0EA5E9", activeforeground="#000000",
@@ -2325,15 +2385,15 @@ class TPS54561CalculatorApp:
         btn_calc.pack(side=tk.LEFT, expand=True, fill=tk.X, padx=(0, 4))
         self.btn_calc = btn_calc
 
-        btn_clear = tk.Button(btn_frame, text=t["btn_clear"], bg="#DC2626", fg=self.fg_color,
-                              activebackground="#B91C1C", activeforeground=self.fg_color,
+        btn_clear = tk.Button(btn_frame, text=t["btn_clear"], bg="#DC2626", fg="#FFFFFF",
+                              activebackground="#B91C1C", activeforeground="#FFFFFF",
                               font=("Segoe UI", 9, "bold"), bd=0, pady=6, cursor="hand2",
                               command=self.clear_results)
         btn_clear.pack(side=tk.LEFT, expand=True, fill=tk.X, padx=4)
         self.btn_clear = btn_clear
 
-        btn_exit = tk.Button(btn_frame, text=t["btn_exit"], bg="#DC2626", fg=self.fg_color,
-                             activebackground="#B91C1C", activeforeground=self.fg_color,
+        btn_exit = tk.Button(btn_frame, text=t["btn_exit"], bg="#DC2626", fg="#FFFFFF",
+                             activebackground="#B91C1C", activeforeground="#FFFFFF",
                              font=("Segoe UI", 9, "bold"), bd=0, pady=6, cursor="hand2",
                              command=self.root.destroy)
         btn_exit.pack(side=tk.LEFT, expand=True, fill=tk.X, padx=(4, 0))
@@ -2342,15 +2402,16 @@ class TPS54561CalculatorApp:
         # Secondary control buttons (Language switch - blue, Author info - blue, PDF report - Lime)
         btn_frame_extra = tk.Frame(left_panel, bg=self.bg_color)
         btn_frame_extra.pack(fill=tk.X, pady=(0, 8))
+        self.btn_frame_extra = btn_frame_extra
 
-        self.btn_lang = tk.Button(btn_frame_extra, text=t["btn_lang"], bg=self.blue_color, fg=self.fg_color,
-                                  activebackground=self.blue_active, activeforeground=self.fg_color,
+        self.btn_lang = tk.Button(btn_frame_extra, text=t["btn_lang"], bg=self.blue_color, fg="#FFFFFF",
+                                  activebackground=self.blue_active, activeforeground="#FFFFFF",
                                   font=("Segoe UI", 9, "bold"), bd=0, pady=6, cursor="hand2",
                                   command=self.toggle_language)
         self.btn_lang.pack(side=tk.LEFT, expand=True, fill=tk.X, padx=(0, 4))
 
-        self.btn_author = tk.Button(btn_frame_extra, text=t["btn_author"], bg=self.blue_color, fg=self.fg_color,
-                                    activebackground=self.blue_active, activeforeground=self.fg_color,
+        self.btn_author = tk.Button(btn_frame_extra, text=t["btn_author"], bg=self.blue_color, fg="#FFFFFF",
+                                    activebackground=self.blue_active, activeforeground="#FFFFFF",
                                     font=("Segoe UI", 9, "bold"), bd=0, pady=6, cursor="hand2",
                                     command=self.show_author_info)
         self.btn_author.pack(side=tk.LEFT, expand=True, fill=tk.X, padx=4)
@@ -2361,9 +2422,10 @@ class TPS54561CalculatorApp:
                                  command=self.export_pdf_report)
         self.btn_pdf.pack(side=tk.LEFT, expand=True, fill=tk.X, padx=(4, 0))
 
-        # Schematic image generation button (yellow) and IC technical specifications table button (blue)
+        # Schematic (yellow), IC technical specifications (blue), and Dark/Light theme toggle (blue)
         btn_frame_schematic = tk.Frame(left_panel, bg=self.bg_color)
         btn_frame_schematic.pack(fill=tk.X, pady=(0, 8))
+        self.btn_frame_schematic = btn_frame_schematic
 
         self.btn_schematic = tk.Button(btn_frame_schematic, text=t["btn_schematic"], bg="#FACC15", fg="#000000",
                                        activebackground="#EAB308", activeforeground="#000000",
@@ -2371,11 +2433,18 @@ class TPS54561CalculatorApp:
                                        command=self.show_schematic_window)
         self.btn_schematic.pack(side=tk.LEFT, expand=True, fill=tk.X, padx=(0, 4))
 
-        self.btn_specs = tk.Button(btn_frame_schematic, text=t["btn_specs"], bg=self.blue_color, fg=self.fg_color,
-                                   activebackground=self.blue_active, activeforeground=self.fg_color,
+        self.btn_specs = tk.Button(btn_frame_schematic, text=t["btn_specs"], bg=self.blue_color, fg="#FFFFFF",
+                                   activebackground=self.blue_active, activeforeground="#FFFFFF",
                                    font=("Segoe UI", 9, "bold"), bd=0, pady=6, cursor="hand2",
                                    command=self.show_ic_specs_window)
-        self.btn_specs.pack(side=tk.LEFT, expand=True, fill=tk.X, padx=(4, 0))
+        self.btn_specs.pack(side=tk.LEFT, expand=True, fill=tk.X, padx=4)
+
+        theme_btn_text = t["btn_theme_light"] if self.theme == "dark" else t["btn_theme_dark"]
+        self.btn_theme = tk.Button(btn_frame_schematic, text=theme_btn_text, bg=self.blue_color, fg="#FFFFFF",
+                                   activebackground=self.blue_active, activeforeground="#FFFFFF",
+                                   font=("Segoe UI", 9, "bold"), bd=0, pady=6, cursor="hand2",
+                                   command=self.toggle_theme)
+        self.btn_theme.pack(side=tk.LEFT, expand=True, fill=tk.X, padx=(4, 0))
 
         # Results output text box
         res_frame = tk.LabelFrame(left_panel, text=t["res_frame"], bg=self.bg_color,
@@ -2390,6 +2459,7 @@ class TPS54561CalculatorApp:
         # Right panel: 3 plots with white background
         right_panel = tk.Frame(self.root, bg=self.bg_color)
         right_panel.pack(side=tk.RIGHT, fill=tk.BOTH, expand=True, padx=(0, 10), pady=10)
+        self.right_panel = right_panel
 
         self.fig = Figure(figsize=(8.0, 8.0), dpi=100, facecolor="#FFFFFF")
         self.ax_eff = self.fig.add_subplot(311, facecolor="#FFFFFF")
@@ -2517,11 +2587,65 @@ class TPS54561CalculatorApp:
         self.btn_pdf.config(text=t["btn_pdf"])
         self.btn_schematic.config(text=t["btn_schematic"])
         self.btn_specs.config(text=t["btn_specs"])
+        self.btn_theme.config(text=t["btn_theme_light"] if self.theme == "dark" else t["btn_theme_dark"])
 
         if self.is_cleared:
             self.clear_results()
         else:
             self.calculate()
+
+    def apply_theme(self):
+        """Apply the active dark or light palette to all main window containers, inputs, labels, and ttk styles."""
+        palette = self.get_theme_palette()
+        self.bg_color = palette["bg"]
+        self.fg_color = palette["fg"]
+        self.blue_color = palette["blue"]
+        self.blue_active = palette["blue_active"]
+        self.entry_bg = palette["entry_bg"]
+
+        self.root.configure(bg=self.bg_color)
+        for frame in (
+            self.left_panel,
+            self.right_panel,
+            self.btn_frame,
+            self.btn_frame_extra,
+            self.btn_frame_schematic,
+        ):
+            frame.configure(bg=self.bg_color)
+
+        for lframe in (self.ic_frame, self.input_frame, self.ch2_frame, self.pcb_frame, self.res_frame):
+            lframe.configure(bg=self.bg_color, fg=self.fg_color)
+
+        for lbl in [self.lbl_ic, self.lbl_layers, self.lbl_copper] + self.slider_labels + self.ch2_labels:
+            lbl.configure(bg=self.bg_color, fg=self.fg_color)
+
+        for entry, scale in self.entries + self.ch2_entries:
+            entry.configure(
+                bg=self.entry_bg,
+                fg=self.fg_color,
+                disabledbackground=palette["disabled_bg"],
+                disabledforeground=palette["disabled_fg"],
+                insertbackground=self.fg_color,
+                highlightbackground=self.blue_color,
+                highlightcolor=self.blue_color,
+            )
+            scale.configure(
+                bg=self.bg_color,
+                fg=self.fg_color,
+                troughcolor=palette["trough_bg"],
+                activebackground=self.blue_color,
+            )
+
+        self.res_text.configure(bg=self.entry_bg, fg=self.fg_color)
+        self.setup_styles()
+
+        t = self.translations[self.lang]
+        self.btn_theme.config(text=t["btn_theme_light"] if self.theme == "dark" else t["btn_theme_dark"])
+
+    def toggle_theme(self):
+        """Toggle the desktop interface between dark and light themes."""
+        self.theme = "light" if self.theme == "dark" else "dark"
+        self.apply_theme()
 
     def show_author_info(self):
         """Display the author, contact emails, version, and supported IC catalog dialog."""
@@ -2947,8 +3071,9 @@ class TPS54561CalculatorApp:
         return rows
 
     def show_ic_specs_window(self):
-        """Open a dark-themed dialog window displaying the technical specifications table for the selected IC."""
+        """Open a themed dialog window displaying the technical specifications table for the selected IC."""
         t = self.translations[self.lang]
+        palette = self.get_theme_palette()
         ic_name = self.get_selected_ic_name()
         ic_label_full = self.ic_var.get()
         rows = self.build_ic_specs_rows(ic_name, self.lang)
@@ -2956,14 +3081,14 @@ class TPS54561CalculatorApp:
         win = tk.Toplevel(self.root)
         win.title(t["specs_win_title"].format(ic=ic_label_full))
         win.geometry("760x580+80+60")
-        win.configure(bg=self.bg_color)
+        win.configure(bg=palette["bg"])
         win.transient(self.root)
 
         header = tk.Label(
             win,
             text=t["specs_win_title"].format(ic=ic_label_full),
-            bg="#0B1120",
-            fg="#FFFFFF",
+            bg=palette["specs_header_bg"],
+            fg=palette["specs_header_fg"],
             font=("Segoe UI", 11, "bold"),
             anchor="w",
             padx=14,
@@ -2971,7 +3096,7 @@ class TPS54561CalculatorApp:
         )
         header.pack(fill=tk.X)
 
-        table_frame = tk.Frame(win, bg=self.bg_color)
+        table_frame = tk.Frame(win, bg=palette["bg"])
         table_frame.pack(fill=tk.BOTH, expand=True, padx=12, pady=10)
 
         tree = ttk.Treeview(
@@ -2990,22 +3115,22 @@ class TPS54561CalculatorApp:
         tree.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
         yscroll.pack(side=tk.RIGHT, fill=tk.Y)
 
-        tree.tag_configure("even", background="#0B101C", foreground="#FFFFFF")
-        tree.tag_configure("odd", background="#111827", foreground="#FFFFFF")
+        tree.tag_configure("even", background=palette["tree_even_bg"], foreground=palette["tree_fg"])
+        tree.tag_configure("odd", background=palette["tree_odd_bg"], foreground=palette["tree_fg"])
 
         for idx, (param, val) in enumerate(rows):
             tag = "even" if idx % 2 == 0 else "odd"
             tree.insert("", tk.END, values=(param, val), tags=(tag,))
 
-        footer = tk.Frame(win, bg=self.bg_color)
+        footer = tk.Frame(win, bg=palette["bg"])
         footer.pack(fill=tk.X, padx=12, pady=(0, 12))
         btn_close = tk.Button(
             footer,
             text=t["specs_btn_close"],
-            bg=self.blue_color,
-            fg=self.fg_color,
-            activebackground=self.blue_active,
-            activeforeground=self.fg_color,
+            bg=palette["blue"],
+            fg="#FFFFFF",
+            activebackground=palette["blue_active"],
+            activeforeground="#FFFFFF",
             font=("Segoe UI", 9, "bold"),
             bd=0,
             padx=18,
@@ -4137,17 +4262,20 @@ class TPS54561CalculatorApp:
         canvas_sch.draw()
         canvas_sch.get_tk_widget().pack(fill=tk.BOTH, expand=True, padx=10, pady=(10, 6))
 
-        btn_bar = tk.Frame(win, bg=self.bg_color)
+        palette = self.get_theme_palette()
+        btn_bar = tk.Frame(win, bg=palette["bg"])
         btn_bar.pack(fill=tk.X, padx=10, pady=(0, 10))
 
-        btn_save = tk.Button(btn_bar, text=t["schematic_btn_save"], bg=self.blue_color, fg=self.fg_color,
-                             activebackground=self.blue_active, activeforeground=self.fg_color,
+        btn_save = tk.Button(btn_bar, text=t["schematic_btn_save"], bg=palette["blue"], fg="#FFFFFF",
+                             activebackground=palette["blue_active"], activeforeground="#FFFFFF",
                              font=("Segoe UI", 9, "bold"), bd=0, padx=16, pady=7, cursor="hand2",
                              command=lambda: self.export_schematic_image(win))
         btn_save.pack(side=tk.LEFT, padx=(0, 8))
 
-        btn_close = tk.Button(btn_bar, text=t["schematic_btn_close"], bg="#222233", fg=self.fg_color,
-                              activebackground="#333355", activeforeground=self.fg_color,
+        btn_close = tk.Button(btn_bar, text=t["schematic_btn_close"], bg=palette["btn_secondary_bg"],
+                              fg=palette["btn_secondary_fg"],
+                              activebackground=palette["btn_secondary_active"],
+                              activeforeground=palette["btn_secondary_fg"],
                               font=("Segoe UI", 9, "bold"), bd=0, padx=16, pady=7, cursor="hand2",
                               command=win.destroy)
         btn_close.pack(side=tk.RIGHT)
