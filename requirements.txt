@@ -1,4 +1,4 @@
-# Dependencies for VRXFILE-power-IC-calc.py (v2.0.0 — Dark/Light Theme, 32 ICs, 4-Page PDF Report)
+# Dependencies for VRXFILE-power-IC-calc.py (v2.0.0 — 6 UI Themes, 32 ICs, 4-Page PDF Report)
 # Third-party Python packages (installed via pip)
 matplotlib>=3.8.0
 numpy>=1.26.0
@@ -13,7 +13,7 @@ python-dateutil>=2.8.2
 six>=1.16.0
 
 # Built-in Python standard library modules (included with Python, no pip install needed):
-# - tkinter (tkinter, tkinter.ttk for Dark/Light styling, tkinter.messagebox, tkinter.filedialog)
+# - tkinter (tkinter, tkinter.ttk for 6-theme styling, tkinter.messagebox, tkinter.filedialog)
 # - math
 # - textwrap
 # - datetime
