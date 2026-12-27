@@ -7,6 +7,9 @@ Engineering calculator for external passive components, thermal copper polygon s
 - **Author:** Rostislav Varzar
 - **Email:** `vrxfile@mail.ru`, `vrxfile1987@gmail.com`
 - **Version:** `2.0.0`
+- **User Manuals:**
+  - Russian: [manuals/USER_MANUAL_RU.md](./manuals/USER_MANUAL_RU.md) | [manuals/USER_MANUAL_RU.pdf](./manuals/USER_MANUAL_RU.pdf)
+  - English: [manuals/USER_MANUAL_EN.md](./manuals/USER_MANUAL_EN.md) | [manuals/USER_MANUAL_EN.pdf](./manuals/USER_MANUAL_EN.pdf)
 
 ---
 
@@ -91,4 +94,3 @@ npm run build
 npm run lint
 npx tsx --test src/utils/tps54561.test.ts
 ```
-
